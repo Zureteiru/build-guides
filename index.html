@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Circuit Build Guides</title>
+<meta name="description" content="Soldering and build guides for our milled circuit boards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap">
+<style>
+/* Layout: a drawer of bench sheets. One card per board, newest first. */
+:root{
+  --bg:#f3f4f2; --panel:#ffffff; --ink:#1d2321; --muted:#5d6763; --line:#cfd5d1;
+  --fr4:#e2e6c9; --fr4-edge:#9aa279; --cu:#c8773e; --accent:#b2551d;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --cond:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141917; --panel:#1c2220; --ink:#e6ebe8; --muted:#9aa5a0; --line:#323b38;
+  --fr4:#3a3f2c; --fr4-edge:#7d8562; --cu:#d98a52; --accent:#e58a4f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --panel:#1c2220; --ink:#e6ebe8; --muted:#9aa5a0; --line:#323b38;
+  --fr4:#3a3f2c; --fr4-edge:#7d8562; --cu:#d98a52; --accent:#e58a4f; color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:28px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1,h2{font-family:var(--cond);font-weight:700;margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,42px)}
+h2{font-size:21px}
+p{margin:0;max-width:66ch}
+.lead{color:var(--muted)}
+header{display:grid;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+a.card{display:grid;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;color:inherit;text-decoration:none;min-width:0}
+a.card:hover{border-color:var(--accent)}
+a.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.thumb{aspect-ratio:69.85/40.64;max-width:100%;background:var(--fr4);border:1px solid var(--fr4-edge);border-radius:3px;position:relative;overflow:hidden}
+.thumb img{display:block;width:100%;height:100%}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.empty{border:1px dashed var(--line);border-radius:6px;padding:16px;display:grid;gap:6px;align-content:center;color:var(--muted)}
+footer{font-size:13px;color:var(--muted)}
+</style>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Milled on LPKF ProtoMat E44 · single-sided</div>
+  <h1>Circuit build guides</h1>
+  <p class="lead">One guide per board. Each guide shows the component side and the copper side, the build order, polarity notes and the checks to do before you apply power.</p>
+</header>
+
+<div class="grid">
+  <a class="card" href="pressure-amp/">
+    <div class="thumb"><img src="pressure-amp/thumb.svg" alt="Copper side of the pressure amp board" width="698" height="406"></div>
+    <div class="tag">Ready to build</div>
+    <h2>Textile pressure sensor amp v1</h2>
+    <p class="lead">LM324 non-inverting amplifier for a textile pressure sensor. Feedback resistor selectable with a 4-way DIP switch.</p>
+    <div class="meta"><span>69.85 × 40.64 mm</span><span>12 parts</span><span>0 jumpers</span></div>
+  </a>
+  <div class="empty">
+    <h2 style="font-size:17px">Impulse v1</h2>
+    <p>Guide comes after the board revision for milling.</p>
+  </div>
+</div>
+
+<footer>To add a guide: put its page in a new folder (for example <code>impulse/index.html</code>) and add a card here.</footer>
+</div>
+</html>
