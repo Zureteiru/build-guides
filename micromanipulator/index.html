@@ -3,62 +3,85 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Micro-Manipulator Assembly</title>
-<meta name="description" content="Animated 3D assembly guide for the open-source MicroManipulatorStepper v4, built from the original FreeCAD assembly.">
+<meta name="description" content="Step-by-step 3D assembly guide for the open-source MicroManipulatorStepper v4, built from the original FreeCAD assembly.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap">
 <style>
 :root{
   --bg:#f3f4f2; --panel:#ffffff; --ink:#1d2321; --muted:#5d6763; --line:#cfd5d1;
-  --accent:#b2551d; --stage:#e7eae6; --hi:#e0f0ea;
+  --accent:#b2551d; --stage:#e9ece8; --hi:#fbefe6;
   --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --cond:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --brass:#b8902f; --steel:#9aa3ab;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#141917; --panel:#1c2220; --ink:#e6ebe8; --muted:#9aa5a0; --line:#323b38;
-  --accent:#e58a4f; --stage:#202725; --hi:#24332d; color-scheme:dark}}
+  --accent:#e58a4f; --stage:#1f2624; --hi:#2c241f; --brass:#d2ad55; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#141917; --panel:#1c2220; --ink:#e6ebe8; --muted:#9aa5a0; --line:#323b38;
-  --accent:#e58a4f; --stage:#202725; --hi:#24332d; color-scheme:dark}
+  --accent:#e58a4f; --stage:#1f2624; --hi:#2c241f; --brass:#d2ad55; color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55}
-.wrap{max-width:1180px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:28px}
+.wrap{max-width:1180px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:32px}
 .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .eyebrow a{color:inherit}
 h1,h2,h3{font-family:var(--cond);font-weight:700;margin:0;line-height:1.15;text-wrap:balance}
 h1{font-size:clamp(28px,5vw,42px)}
-h2{font-size:22px}
+h2{font-size:24px}
 h3{font-size:17px}
 p{margin:0;max-width:68ch}
 .lead{color:var(--muted)}
-header{display:grid;gap:8px}
+header,.sechead{display:grid;gap:8px}
 a{color:var(--accent)}
 code{font-family:var(--mono);font-size:.9em}
 
-.guide{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}
+/* ---- assembly viewer ---- */
+.guide{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
 @media (max-width:900px){.guide{grid-template-columns:minmax(0,1fr)}}
-.stage{position:relative;background:var(--stage);border:1px solid var(--line);border-radius:6px;overflow:hidden;aspect-ratio:4/3;min-height:300px;touch-action:none}
-@media (max-width:900px){.stage{aspect-ratio:1/1;position:sticky;top:0;z-index:2}}
+.viewer{display:grid;gap:10px;position:sticky;top:12px}
+@media (max-width:900px){.viewer{position:static}}
+.stage{position:relative;background:var(--stage);border:1px solid var(--line);border-radius:6px;overflow:hidden;aspect-ratio:4/3;min-height:280px;touch-action:none}
 .stage canvas{display:block;width:100%;height:100%}
-.stage .load{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:13px;color:var(--muted)}
-.hud{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.hud button{font:600 13px var(--sans);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:6px 12px;cursor:pointer;min-height:34px}
-.hud button:hover{border-color:var(--accent)}
-.hud button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.hud .bar{flex:1;min-width:80px;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
-.hud .bar i{display:block;height:100%;width:0;background:var(--accent)}
-.badge{position:absolute;left:12px;top:12px;font-family:var(--mono);font-size:12px;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:4px 8px;color:var(--muted)}
+.load{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.cap{position:absolute;left:12px;right:12px;top:10px;display:flex;gap:8px;align-items:flex-start;pointer-events:none;flex-wrap:wrap}
+.cap b{font:600 12px var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:3px 8px;white-space:nowrap}
+.cap span{font-size:13px;background:color-mix(in srgb,var(--panel) 88%,transparent);border-radius:4px;padding:3px 8px;color:var(--ink)}
+.copies{position:absolute;right:12px;bottom:10px;font:600 13px var(--mono);color:var(--accent);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:3px 8px;opacity:0;transition:opacity .3s}
+.copies.on{opacity:1}
+.ctl{display:grid;grid-template-columns:auto auto auto minmax(0,1fr) auto;gap:8px;align-items:center}
+@media (max-width:520px){.ctl{grid-template-columns:auto auto auto minmax(0,1fr)}.ctl label{grid-column:1/-1}}
+button{font:600 13px var(--sans);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:6px 12px;cursor:pointer;min-height:36px;min-width:40px}
+button:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible,li:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--accent);min-width:0}
+label.auto{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted);white-space:nowrap}
+.hint{font-size:13px;color:var(--muted)}
 
-ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:s}
-ol.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px 12px 46px;position:relative;cursor:pointer}
-ol.steps li::before{content:counter(s);position:absolute;left:12px;top:11px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:600 12px var(--mono);border:1px solid var(--line);color:var(--muted)}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px 10px 44px;position:relative;cursor:pointer}
+ol.steps li::before{content:counter(s);position:absolute;left:11px;top:9px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:600 12px var(--mono);border:1px solid var(--line);color:var(--muted)}
 ol.steps li.on{border-color:var(--accent);background:var(--hi)}
 ol.steps li.on::before{background:var(--accent);border-color:var(--accent);color:#fff}
 ol.steps li.done::before{content:"✓";color:var(--accent)}
-ol.steps li p{font-size:14px;color:var(--muted);margin-top:4px}
-ol.steps li:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.parts{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-family:var(--mono);font-size:12px}
-.parts span{white-space:nowrap}
+ol.steps li .body{display:none;margin-top:6px}
+ol.steps li.on .body{display:grid;gap:6px}
+ol.steps li p{font-size:14px;color:var(--muted)}
+.parts{display:flex;flex-wrap:wrap;gap:2px 10px;font-family:var(--mono);font-size:12px}
+.tag{display:inline-block;font:600 11px var(--mono);letter-spacing:.04em;color:var(--accent);margin-left:6px;text-transform:uppercase}
+
+/* ---- rods ---- */
+.rods{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:900px){.rods{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;gap:10px;min-width:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button[aria-selected=true]{border-color:var(--accent);background:var(--hi)}
+svg.rodend{width:100%;height:auto;display:block}
+svg.rodend text{font-family:var(--mono);font-size:12px;fill:var(--muted)}
+.toolstage{position:relative;background:var(--stage);border:1px solid var(--line);border-radius:6px;aspect-ratio:16/9;overflow:hidden;touch-action:none}
+.toolstage canvas{display:block;width:100%;height:100%}
+.toollabels{display:flex;flex-wrap:wrap;gap:4px 14px;font:12px var(--mono);color:var(--muted)}
+.note{border-left:3px solid var(--accent);padding:2px 0 2px 12px;color:var(--muted);font-size:14px}
 
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:10px;align-content:start;min-width:0}
@@ -66,48 +89,60 @@ table{border-collapse:collapse;width:100%;font-size:14px}
 td,th{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:400}
 td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
-.note{border-left:3px solid var(--accent);padding:2px 0 2px 12px;color:var(--muted);font-size:14px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
-.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--c);vertical-align:-1px}
 footer{font-size:13px;color:var(--muted);display:grid;gap:6px}
 </style>
 <div class="wrap">
 <header>
   <div class="eyebrow"><a href="../">Build guides</a> · Mechanical · 3-DOF parallel stage</div>
   <h1>Micro-manipulator assembly</h1>
-  <p class="lead">An animated 3D assembly of the open-source <a href="https://github.com/0x23/MicroManipulatorStepper">MicroManipulatorStepper v4</a>. Every part and every position comes from the designer's FreeCAD assembly. Drag to rotate, scroll or pinch to zoom, and click a step to jump to it.</p>
+  <p class="lead">A step-by-step 3D assembly of the open-source <a href="https://github.com/0x23/MicroManipulatorStepper">MicroManipulatorStepper v4</a>. Every part and every position comes from the designer's FreeCAD model. You build one unit first, then repeat it.</p>
 </header>
 
 <section class="guide" aria-label="Assembly steps">
-  <div class="stage" id="stage">
-    <div class="load" id="load">Loading 3D model…</div>
-    <div class="badge" id="badge">Step 1 / 8</div>
-    <div class="hud">
-      <button id="prev" aria-label="Previous step">◀</button>
-      <button id="play" aria-label="Pause">Pause</button>
-      <button id="next" aria-label="Next step">▶</button>
-      <div class="bar" aria-hidden="true"><i id="prog"></i></div>
-      <button id="replay" aria-label="Replay this step">Replay</button>
+  <div class="viewer">
+    <div class="stage" id="stage">
+      <div class="load" id="load">Loading 3D model…</div>
+      <div class="cap"><b id="badge">1 / 9</b><span id="captxt"></span></div>
+      <div class="copies" id="copies"></div>
     </div>
+    <div class="ctl">
+      <button id="prev" aria-label="Previous step" title="Previous step (←)">◀</button>
+      <button id="play" aria-label="Play this step" title="Play (space)">▶ Play</button>
+      <button id="next" aria-label="Next step" title="Next step (→)">▶|</button>
+      <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Position within this step">
+      <label class="auto"><input type="checkbox" id="auto"> Auto-advance</label>
+    </div>
+    <p class="hint">Drag the slider to move through a step. Drag the model to turn it, and scroll or pinch to zoom. Keys: ← → change step, space plays.</p>
   </div>
   <ol class="steps" id="steps"></ol>
 </section>
 
-<div class="legend" aria-label="Colour key">
-  <span style="--c:#c8322b">Printed, red (horn, end effector)</span>
-  <span style="--c:#2b2f2e">Printed, black (mount, base)</span>
-  <span style="--c:#8c9399">Stepper motor</span>
-  <span style="--c:#c9a24b">Brass rod</span>
-  <span style="--c:#2f7d4f">Ball-joint PCB</span>
-  <span style="--c:#4d6fb0">PU cord</span>
-  <span style="--c:#e0a33a">Part being added</span>
-</div>
+<section aria-labelledby="rodsh" style="display:grid;gap:16px">
+  <div class="sechead">
+    <div class="eyebrow">Do this before step 7</div>
+    <h2 id="rodsh">Make the linkage rods</h2>
+    <p class="lead">Each linkage rod is a Ø2 mm brass rod with a short cone and a Ø1 mm ball seat at both ends. The printed tools shape the ends and make all six rods the same length. The rod-end drawing uses the dimensions of the CAD rod.</p>
+  </div>
+  <div class="rods">
+    <div class="panel">
+      <div class="tabs" role="tablist" id="rodtabs"></div>
+      <svg class="rodend" id="rodsvg" viewBox="0 0 520 300" role="img" aria-label="Cross-section of the rod end"></svg>
+      <div id="roddesc" style="display:grid;gap:6px"></div>
+    </div>
+    <div class="panel">
+      <h3 id="toolname">Tools</h3>
+      <div class="toolstage" id="toolstage"></div>
+      <div class="toollabels" id="toollabels"></div>
+      <p class="note">The designer has not written down the rod process yet. These steps come from the tool names and the CAD shapes of the tools and the rod. Watch the <a href="https://www.youtube.com/watch?v=NM2KXvRGmpg">ball-joint video</a> for the real process before you start.</p>
+    </div>
+  </div>
+</section>
 
 <div class="cols">
   <div class="card">
     <h2>Before you start</h2>
-    <p class="note">The upstream build guide is still a placeholder. The step order here comes from the structure of the FreeCAD assembly (actuator → linkage unit → ball-joint plate). Fastener sizes are measured from the CAD models. Check the <a href="https://github.com/0x23/MicroManipulatorStepper/blob/main/documentation/bom/bom.md">official BOM</a> and the <a href="https://www.youtube.com/watch?v=NM2KXvRGmpg">ball-joint video</a> for the details.</p>
-    <p>Print the parts first. Measure the dowel holes on the first print before you print the rest. Tight holes push the balls and rods out of position.</p>
+    <p class="note">The upstream build guide is still a placeholder. The step order here comes from the structure of the FreeCAD assembly (actuator → linkage unit → ball-joint plate). Fastener sizes are measured from the CAD models. Check the <a href="https://github.com/0x23/MicroManipulatorStepper/blob/main/documentation/bom/bom.md">official BOM</a>.</p>
+    <p>Print the parts first. Measure the dowel holes on the first print before you print the rest.</p>
     <p>The magnets on the horn arc alternate in polarity. The upstream actuator photo marks them with alternating arrows.</p>
   </div>
   <div class="card">
@@ -120,7 +155,7 @@ footer{font-size:13px;color:var(--muted);display:grid;gap:6px}
 </div>
 
 <footer>
-  <p>Design: MicroManipulatorStepper by <a href="https://github.com/0x23">0x23</a>, MIT licence. The meshes on this page are converted from the original FreeCAD files by <code>convert_freecad.py</code> in this folder.</p>
+  <p>Design: MicroManipulatorStepper by <a href="https://github.com/0x23">0x23</a>, MIT licence. The meshes on this page are converted from the original FreeCAD files by <code>convert_freecad.py</code> and <code>convert_tools.py</code> in this folder.</p>
   <p><a href="../">← All build guides</a></p>
 </footer>
 </div>
@@ -132,249 +167,383 @@ footer{font-size:13px;color:var(--muted);display:grid;gap:6px}
 import * as THREE from "three";
 import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
 
-/* ---------- steps ---------- */
-// Each instance gets a step (when it appears) and a list of group joins (when its sub-assembly moves into place).
-const STEPS = [
-  {t:"Stepper motor and motor mount", d:"Put a motor mount on each NEMA 17 face. Fix it with three M3 × 10 and one M3 × 6 countersunk screws. Build three actuators the same way.", parts:"3 × motor · 3 × MotorMount · 9 × M3×10 · 3 × M3×6"},
-  {t:"Magnet arc and motor horn", d:"Push the Ø3 × 5 mm magnets into the horn arc with alternating polarity. Slide the horn onto the motor shaft and lock it with the M3 × 6 set screws.", parts:"3 × MotorHorn · magnets · M3×6 set screws"},
-  {t:"MT6835 encoder", d:"Mount the MT6835 encoder board on the motor mount so that it faces the magnet arc. Use one M2 × 8 screw and one M2 × 8 dowel. Keep a small, even gap to the magnets.", parts:"3 × MT6835 · 3 × M2×8 SHCS · 3 × M2×8 dowel"},
-  {t:"Actuators on the base block", d:"Press the M2 dowels into the base block. Put the three actuators on the three faces of the cube and fix each one with four M3 × 20 countersunk screws.", parts:"1 × BaseBlock · 6 × M2×8 dowel · 12 × M3×20"},
-  {t:"Ball-joint plates", d:"Glue two Ø1 mm steel balls onto each ball-joint PCB. Thread the PU cord through the plate and secure both ends with crimp beads. Make six plates.", parts:"6 × ball-joint PCB · 12 × Ø1 ball · 12 × crimp bead · PU cord"},
-  {t:"Linkage rods and collets", d:"Cut the brass rods to length with the rod tools. Push a rubber-band collet onto each rod end. Join two plates with a parallel pair of rods. The cord pulls each rod end onto its ball.", parts:"6 × brass rod · 12 × RubberBandCollet"},
-  {t:"Linkages on the horns", d:"Fit the inner plate of each linkage onto its horn with two M2 × 8 dowels and two M2 × 8 screws.", parts:"6 × M2×8 dowel · 6 × M2×8 SHCS"},
-  {t:"End effector", d:"Fit the three outer plates onto the end effector. Then connect the motors and encoders to the control board and run the calibration from the setup guide.", parts:"1 × EndEffector"},
-];
+const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
+const clamp01=t=>Math.min(1,Math.max(0,t));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const SET = /^(Screw00[78])$/;
-function classify(x){
-  const n=x.name, top=!x.Actuator;
-  if(top){
-    if(n==="Endeffector") return 7;
-    return 3; // base block, dowels, M3x20
-  }
-  if(x.BallJointPlate) return 4;
-  if(x.LinkageUnit) return 5;
-  if(/^(StepperMotorNema|MotorMount|Screw00[0-3]?$|Screw$)/.test(n)) return 0;
-  if(/^(MotorHorn|EncoderMAgnetArray)/.test(n) || SET.test(n)) return 1;
-  if(/^(MT683|Screw006|Pin002)/.test(n)) return 2;
-  if(/^(Pin|Pin001|Screw004|Screw005)$/.test(n)) return 6;
-  return 0;
+/* ================= shared rendering ================= */
+const COL={BaseBlock:0x2e3331,MotorMount:0x2e3331,MotorHorn:0xc8322b,EndEffector:0xc8322b,
+  StepperMotorNema17:0x9aa1a7,EncoderMagnetArray:0xc4c9cd,MT6835:0x1f3d32,RubberBandCollet:0x2e3331,
+  LinkageRod:0xc9a24b,BallJointPlate:0x2f7d4f,JointBall:0xdfe3e7,RubberBand:0x4d6fb0,CrimpBead:0xb9bec3,
+  press_guide:0xc8322b,press_collet:0x2e3331,caliper_clamp:0x2e3331,grind_jig_a:0x8a9097,grind_jig_b:0x6f767c,
+  sharpener_guide:0xc8322b,blade_carrier:0x2e3331};
+const colorOf=k=>COL[k] ?? (/Pin/.test(k)?0xc3c8cc:0x3a3e42);
+const isMetal=k=>/Rod|Ball|Bead|Magnet|Stepper|Pin|Screw/.test(k);
+function makeMat(k){
+  const m=isMetal(k);
+  return new THREE.MeshStandardMaterial({color:colorOf(k),metalness:m?.85:0,roughness:m?.32:.55,envMapIntensity:m?1:.6,
+    transparent:true,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
 }
-const COL = {
-  BaseBlock:0x2b2f2e, MotorMount:0x2b2f2e, MotorHorn:0xc8322b, EndEffector:0xc8322b,
-  StepperMotorNema17:0x8c9399, EncoderMagnetArray:0xc0c4c8, MT6835:0x1f3d32,
-  RubberBandCollet:0x2b2f2e, LinkageRod:0xc9a24b, BallJointPlate:0x2f7d4f,
-  JointBall:0xd8dde2, RubberBand:0x4d6fb0, CrimpBead:0xb9bec3
-};
-const colorOf = k => COL[k] ?? (k.includes("Pin") ? 0xb9bec3 : 0x45494c);
+const edgeMat=()=>new THREE.LineBasicMaterial({color:0x111514,transparent:true,opacity:.55});
 
-/* ---------- scene ---------- */
-const stage=document.getElementById("stage");
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-stage.prepend(renderer.domElement);
-const scene=new THREE.Scene();
-const camera=new THREE.PerspectiveCamera(32,1,1,4000);
-scene.add(new THREE.HemisphereLight(0xffffff,0x6a6f6c,1.6));
-const key=new THREE.DirectionalLight(0xffffff,2.2); key.position.set(200,300,250); scene.add(key);
-const rim=new THREE.DirectionalLight(0xffffff,.8); rim.position.set(-250,120,-200); scene.add(rim);
-const controls=new OrbitControls(camera,renderer.domElement);
-controls.enableDamping=true; controls.autoRotate=true; controls.autoRotateSpeed=.6;
-
-// FreeCAD is Z-up. Put the cube diagonal (1,1,1), base → end effector, pointing up.
-const root=new THREE.Group();
-root.quaternion.setFromUnitVectors(new THREE.Vector3(1,1,1).normalize(),new THREE.Vector3(0,1,0));
-scene.add(root);
-
-const mats={};
-function mat(k){
-  if(!mats[k]){
-    const c=colorOf(k);
-    const metal=/Rod|Ball|Bead|Magnet|Stepper|Pin|Screw/.test(k);
-    mats[k]=new THREE.MeshStandardMaterial({color:c,metalness:metal?.55:.05,roughness:metal?.35:.6,transparent:true});
-  }
-  return mats[k];
+function makeRenderer(el){
+  const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  r.setPixelRatio(Math.min(devicePixelRatio,2));
+  r.toneMapping=THREE.ACESFilmicToneMapping; r.outputColorSpace=THREE.SRGBColorSpace;
+  el.prepend(r.domElement);
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(r);
+  scene.environment=pm.fromScene(new RoomEnvironment(r),.04).texture;
+  const key=new THREE.DirectionalLight(0xffffff,1.6); key.position.set(200,320,240); scene.add(key);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x707572,.6));
+  const camera=new THREE.PerspectiveCamera(30,1,.5,5000);
+  const controls=new OrbitControls(camera,r.domElement); controls.enableDamping=true;
+  const fit=()=>{const b=el.getBoundingClientRect(); if(!b.width) return; r.setSize(b.width,b.height,false); camera.aspect=b.width/b.height; camera.updateProjectionMatrix()};
+  new ResizeObserver(fit).observe(el); fit();
+  return {r,scene,camera,controls};
 }
-const HL=new THREE.Color(0xe0a33a);
 
-function resize(){
-  const r=stage.getBoundingClientRect();
-  renderer.setSize(r.width,r.height,false);
-  camera.aspect=r.width/r.height; camera.updateProjectionMatrix();
-}
-new ResizeObserver(resize).observe(stage);
-
-const M4=a=>new THREE.Matrix4().fromArray(a);
-const rotOf=a=>new THREE.Matrix3().setFromMatrix4(M4(a));
-const V=(x,y,z)=>new THREE.Vector3(x,y,z);
-
-const items=[];   // {mesh, final:Vector3, step, joins:[{step, off:Vector3}], key}
-let BOX;
-
-async function load(){
-  const inst=await (await fetch("instances.json")).json();
-  const keys=[...new Set(inst.map(i=>i.mesh))];
-  const loader=new GLTFLoader();
-  const geo={};
-  await Promise.all(keys.map(async k=>{
-    const g=await loader.loadAsync(`m/${encodeURIComponent(k)}.glb`);
+const loader=new GLTFLoader();
+const geoCache={};
+function loadGeo(url){
+  if(!geoCache[url]) geoCache[url]=loader.loadAsync(url).then(g=>{
     let m; g.scene.traverse(o=>{if(o.isMesh&&!m)m=o});
     m.updateMatrixWorld(true);
-    const gg=m.geometry.clone(); gg.applyMatrix4(m.matrixWorld); gg.computeVertexNormals();
-    geo[k]=gg;
-  }));
-  const center=V(23.75,23.75,23.75); // between base block and end effector
-  for(const x of inst){
-    const mesh=new THREE.Mesh(geo[x.mesh],mat(x.mesh));
-    const M=M4(x.m); M.decompose(mesh.position,mesh.quaternion,mesh.scale);
-    mesh.matrixAutoUpdate=true;
-    root.add(mesh);
-    const step=classify(x);
-    const joins=[];
-    // world-space centre of this part
-    const c=new THREE.Box3().setFromBufferAttribute(geo[x.mesh].attributes.position).getCenter(V()).applyMatrix4(M);
-    // own entry
-    let off;
-    if(x.Actuator){
-      const R=rotOf(x.ActuatorF);
-      const n=x.name;
-      if(step===0) off = /Stepper/.test(n)?V(0,0,-45):(/Screw/.test(n)?V(0,0,-30):V(0,0,30));
-      else if(step===1) off=V(0,0,40);
-      else if(step===2) off=V(-35,0,0);
-      else if(step===6) off=V(0,40,0);
-      else if(x.BallJointPlate){
-        const Rb=rotOf(x.BallJointPlateF);
-        off=(/Ball/.test(n)?V(0,0,14):/Crimp/.test(n)?V(0,0,-12):/Rubber/.test(n)?V(0,0,18):V(0,0,-14)).applyMatrix3(Rb);
-        joins.push({step:4,off});
-        off=null;
-      }else if(x.LinkageUnit){
-        const Rl=rotOf(x.LinkageUnitF);
-        off=(/Collet/.test(n)?V(Math.sign(c.x)*0,0,0).add(V(0,0,10)):V(0,0,22)).applyMatrix3(Rl);
-      }
-      if(off && !(off instanceof THREE.Vector3 && step===4)) { if(!x.BallJointPlate && x.Actuator && !x.LinkageUnit) off.applyMatrix3(R); }
-      if(off) joins.push({step,off});
-      // linkage unit joins the horn in step 6
-      if(x.LinkageUnit){
-        const R2=rotOf(x.LinkageUnitF);
-        joins.push({step:6,off:V(0,0,0).add(V(1,1,1).normalize().multiplyScalar(0)).add(V(-40,0,0).applyMatrix3(R2))});
-      }
-      // actuator joins the base block in step 3
-      const ao=V().setFromMatrixPosition(M4(x.ActuatorF));
-      const dir=ao.clone().sub(V(17.25,17.25,17.25)); dir.normalize();
-      joins.push({step:3,off:dir.multiplyScalar(42)});
-    }else{
-      if(step===7) joins.push({step,off:V(1,1,1).normalize().multiplyScalar(60)});
-      else if(x.fastener){
-        const b=new THREE.Box3().setFromBufferAttribute(geo[x.mesh].attributes.position);
-        const s=b.getSize(V()); const ax=s.x>s.y&&s.x>s.z?V(1,0,0):s.y>s.z?V(0,1,0):V(0,0,1);
-        const cc=b.getCenter(V()).sub(V(17.25,17.25,17.25));
-        joins.push({step,off:ax.multiplyScalar(Math.sign(cc.dot(ax))*25)});
-      }else joins.push({step,off:V(0,0,0)});
+    const geo=m.geometry.clone(); geo.applyMatrix4(m.matrixWorld);
+    if(!geo.attributes.normal) geo.computeVertexNormals();
+    return {geo,edges:new THREE.EdgesGeometry(geo,28)};
+  });
+  return geoCache[url];
+}
+function partMesh(g,k){
+  const mesh=new THREE.Mesh(g.geo,makeMat(k));
+  const lines=new THREE.LineSegments(g.edges,edgeMat());
+  mesh.add(lines); mesh.userData.lines=lines;
+  return mesh;
+}
+
+/* ================= assembly ================= */
+const STEPS=[
+  {t:"Motor mount on the motor",cap:"Actuator 1 of 3",d:"Put the motor mount on the front face of a NEMA 17 motor. Fix it with three M3 × 10 and one M3 × 6 countersunk screws.",parts:"1 × motor · 1 × MotorMount · 3 × M3×10 · 1 × M3×6"},
+  {t:"Magnet arc and motor horn",cap:"Actuator 1 of 3",d:"Push the Ø3 × 5 mm magnets into the horn arc. Their polarity alternates. Slide the horn onto the motor shaft and lock it with the M3 × 6 set screws.",parts:"1 × MotorHorn · magnets · 2 × M3×6 set screw"},
+  {t:"MT6835 encoder",cap:"Actuator 1 of 3",d:"Mount the MT6835 encoder board on the motor mount so that it faces the magnet arc. Use one M2 × 8 screw. Press in the M2 × 8 dowel on the horn.",parts:"1 × MT6835 · 1 × M2×8 SHCS · 1 × M2×8 dowel"},
+  {t:"Build two more actuators",cap:"Repeat",copies:"× 3 actuators",d:"Repeat steps 1–3 to make the second and third actuator. They are identical.",parts:"2 × steps 1–3"},
+  {t:"Actuators on the base block",cap:"All three",d:"Press the six M2 dowels into the base block. Put each actuator on one face of the cube, one after the other. Fix each one with four M3 × 20 countersunk screws.",parts:"1 × BaseBlock · 6 × M2×8 dowel · 12 × M3×20"},
+  {t:"One ball-joint plate",cap:"Plate 1 of 6",copies:"× 6 plates",d:"Glue two Ø1 mm steel balls onto the ball-joint PCB. Thread the PU cord through the plate and secure both ends with crimp beads. Then make five more.",parts:"1 × PCB · 2 × Ø1 ball · 2 × crimp bead · PU cord"},
+  {t:"One linkage: rods and collets",cap:"Linkage 1 of 3",copies:"× 3 linkages",d:"Make the rods first (see “Make the linkage rods” below). Push a rubber-band collet onto each rod end. Put a parallel pair of rods between two plates, so that each rod-end seat sits on a ball. The cord pulls the rods onto the balls. Make three linkages.",parts:"2 × brass rod · 4 × RubberBandCollet · 2 × plate"},
+  {t:"Linkages on the horns",cap:"One horn at a time",d:"Fit the inner plate of each linkage onto its horn with two M2 × 8 dowels and two M2 × 8 screws. Do one horn, then the next.",parts:"6 × M2×8 dowel · 6 × M2×8 SHCS"},
+  {t:"End effector",cap:"Last part",d:"Fit the three outer plates onto the end effector. Then connect the motors and encoders to the control board and run the calibration from the setup guide.",parts:"1 × EndEffector"},
+];
+
+const A=makeRenderer(document.getElementById("stage"));
+// FreeCAD is Z-up. Point the cube diagonal (base → end effector) up.
+const root=new THREE.Group();
+root.quaternion.setFromUnitVectors(V(1,1,1).normalize(),V(0,1,0));
+A.scene.add(root);
+const HL=new THREE.Color(0xf0a43a);
+const items=[];
+const M4=a=>new THREE.Matrix4().fromArray(a);
+const R3=a=>new THREE.Matrix3().setFromMatrix4(M4(a));
+const ACTS=["/Actuator","/Actuator001","/Actuator002"];
+const BASEC=V(17.25,17.25,17.25);
+const actOrigin=[];
+
+function axisOff(geo,M,dist,from){ // move along the part's long axis, away from `from`
+  const b=new THREE.Box3().setFromBufferAttribute(geo.attributes.position);
+  const s=b.getSize(V()); const ax=s.x>=s.y&&s.x>=s.z?V(1,0,0):s.y>=s.z?V(0,1,0):V(0,0,1);
+  const c=b.getCenter(V()).applyMatrix4(M); const w=ax.clone().transformDirection(M);
+  return w.multiplyScalar(Math.sign(c.clone().sub(from).dot(w)||1)*dist);
+}
+
+// When does each part appear, and how does it move in? Times a,b are fractions of its step.
+function plan(x,geo,M){
+  const n=x.name, act=x.Actuator?ACTS.indexOf(x.Actuator):-1;
+  const J=[]; let ap;
+  const j=(s,a,b,off)=>J.push({s,a,b,off});
+  const center=new THREE.Box3().setFromBufferAttribute(geo.attributes.position).getCenter(V()).applyMatrix4(M);
+  if(act<0){
+    if(n==="BaseBlock") ap={s:4,a:0,b:.12};
+    else if(n==="Endeffector"){ ap={s:8,a:0,b:.25}; j(8,0,.75,V(1,1,1).normalize().multiplyScalar(65)) }
+    else if(/^Pin/.test(n)){ const k=+n.slice(3)-6; ap={s:4,a:.03+.015*k,b:.1+.015*k}; j(4,ap.a,ap.a+.12,axisOff(geo,M,18,BASEC)) }
+    else { // M3x20 screws: belong to the nearest actuator
+      const k=+n.slice(5)-21;
+      const owner=[0,1,2].sort((p,q)=>actOrigin[p].distanceTo(center)-actOrigin[q].distanceTo(center))[0];
+      const t=.42+.2*owner+.035*(k%4); ap={s:4,a:t,b:t+.05}; j(4,t,t+.14,axisOff(geo,M,26,BASEC));
     }
-    items.push({mesh,final:mesh.position.clone(),step,joins,key:x.mesh});
+    return {appear:ap,joins:J};
   }
-  // bill of materials from the model
-  const count={};
-  const label={BaseBlock:"Base block (printed)",EndEffector:"End effector (printed)",MotorMount:"Motor mount (printed)",MotorHorn:"Motor horn (printed)",RubberBandCollet:"Rubber-band collet (printed, 0.1 mm layers)",StepperMotorNema17:"NEMA 17 stepper, body ≤ 38 mm",EncoderMagnetArray:"Magnet arc (Ø3 × 5 mm N52)",MT6835:"MT6835 encoder board",BallJointPlate:"Ball-joint plate (PCB)",JointBall:"Steel ball Ø1 mm",LinkageRod:"Brass rod Ø2 mm",RubberBand:"PU stretch cord loop",CrimpBead:"Crimp bead"};
+  const RA=R3(x.ActuatorF), L=(a,b,c)=>V(a,b,c).applyMatrix3(RA);
+  const first=act===0;
+  // the whole actuator slides onto the base block in step 5
+  const ta=.14+.2*act; j(4,ta,ta+.28,actOrigin[act].clone().sub(BASEC).normalize().multiplyScalar(45));
+  if(x.LinkageUnit){
+    const RL=R3(x.LinkageUnitF);
+    j(7,.08+.3*act,.3+.3*act,V(-40,0,0).applyMatrix3(RL)); // linkage onto its horn
+    if(x.BallJointPlate){
+      const firstP=first && /BallJointPlateAsm$/.test(x.BallJointPlate);
+      if(!firstP) return {appear:{s:5,a:.8,b:.95},joins:J,copy:true};
+      const RB=R3(x.BallJointPlateF), B=(a,b,c)=>V(a,b,c).applyMatrix3(RB);
+      if(/^BallJointPlate/.test(n)){ ap={s:5,a:0,b:.08}; j(5,0,.22,B(0,0,-12)) }
+      else if(/^Ball/.test(n)){ const t=/001|005/.test(n)?.32:.22; ap={s:5,a:t,b:t+.05}; j(5,t,t+.15,B(0,0,10)) }
+      else if(/^RubberBand/.test(n)){ const t=/001|005/.test(n)?.5:.42; ap={s:5,a:t,b:t+.05}; j(5,t,t+.16,B(0,0,16)) }
+      else { const k=+(n.match(/\d+$/)||[0])[0]; const t=.62+.04*(k%4); ap={s:5,a:t,b:t+.04}; j(5,t,t+.12,B(0,0,-10)) }
+      return {appear:ap,joins:J};
+    }
+    if(!first) return {appear:{s:6,a:.78,b:.95},joins:J,copy:true};
+    if(/Rod/.test(n)){ const t=/001$/.test(n)?.15:0; ap={s:6,a:t,b:t+.06}; j(6,t,t+.25,V(0,0,22).applyMatrix3(RL)) }
+    else { const k=+(n.match(/\d+$/)||[0])[0]%4; const t=.42+.07*k; ap={s:6,a:t,b:t+.05}; j(6,t,t+.16,V(0,0,10).applyMatrix3(RL)) }
+    return {appear:ap,joins:J};
+  }
+  // parts inside an actuator
+  let s,a,b,off;
+  if(/^Stepper/.test(n)){s=0;a=0;b=.3;off=L(0,0,-50)}
+  else if(/^MotorMount/.test(n)){s=0;a=.25;b=.5;off=L(0,0,35)}
+  else if(/^Screw(00[0-3])?$/.test(n)){const k=+(n.slice(5)||0);s=0;a=.55+.1*k;b=a+.18;off=L(0,0,25)}
+  else if(/^EncoderMAgnetArray/.test(n)){s=1;a=0;b=.3;off=L(0,0,40)}
+  else if(/^MotorHorn/.test(n)){s=1;a=.3;b=.6;off=L(0,0,40)}
+  else if(/^Screw00[78]$/.test(n)){s=1;a=n.endsWith("7")?.65:.78;b=a+.18;off=axisOff(geo,M,16,actOrigin[act])}
+  else if(/^MT683/.test(n)){s=2;a=0;b=.4;off=L(-35,0,0)}
+  else if(n==="Screw006"){s=2;a=.45;b=.68;off=L(-20,0,0)}
+  else if(n==="Pin002"){s=2;a=.72;b=.95;off=axisOff(geo,M,14,actOrigin[act])}
+  else { // Pin, Pin001, Screw004, Screw005: fix the linkage to the horn
+    const k=["Pin","Pin001","Screw004","Screw005"].indexOf(n);
+    const t=.24+.3*act+.015*k; ap={s:7,a:t,b:t+.04}; j(7,t,t+.1,axisOff(geo,M,14,actOrigin[act]));
+    return {appear:ap,joins:J};
+  }
+  if(first){ ap={s,a,b:a+.1}; j(s,a,b,off) }
+  else { const t=act===1?.08:.45; ap={s:3,a:t,b:t+.3} }
+  return {appear:ap,joins:J};
+}
+
+async function loadAssembly(){
+  const inst=await (await fetch("instances.json")).json();
+  for(const x of inst) if(x.ActuatorF){const i=ACTS.indexOf(x.Actuator); if(!actOrigin[i]) actOrigin[i]=V().setFromMatrixPosition(M4(x.ActuatorF))}
+  const keys=[...new Set(inst.map(i=>i.mesh))];
+  const G={}; await Promise.all(keys.map(async k=>G[k]=await loadGeo(`m/${encodeURIComponent(k)}.glb`)));
+  for(const x of inst){
+    const mesh=partMesh(G[x.mesh],x.mesh);
+    const M=M4(x.m); M.decompose(mesh.position,mesh.quaternion,mesh.scale);
+    root.add(mesh);
+    const p=plan(x,G[x.mesh].geo,M);
+    items.push({mesh,final:mesh.position.clone(),...p,base:mesh.material.color.clone()});
+  }
+  const count={}, label={BaseBlock:"Base block (printed)",EndEffector:"End effector (printed)",MotorMount:"Motor mount (printed)",MotorHorn:"Motor horn (printed)",RubberBandCollet:"Rubber-band collet (printed, 0.1 mm layers)",StepperMotorNema17:"NEMA 17 stepper, body ≤ 38 mm",EncoderMagnetArray:"Magnet arc (Ø3 × 5 mm N52)",MT6835:"MT6835 encoder board",BallJointPlate:"Ball-joint plate (PCB)",JointBall:"Steel ball Ø1 mm",LinkageRod:"Brass rod Ø2 mm",RubberBand:"PU stretch cord loop",CrimpBead:"Crimp bead"};
   for(const x of inst) if(label[x.mesh]) count[x.mesh]=(count[x.mesh]||0)+1;
   document.getElementById("bom").innerHTML=Object.keys(label).filter(k=>count[k]).map(k=>`<tr><td>${label[k]}</td><td class="n">${count[k]}</td></tr>`).join("");
-
-  // frame the camera on the finished machine
-  BOX=new THREE.Box3().setFromObject(root);
-  const sph=BOX.getBoundingSphere(new THREE.Sphere());
-  controls.target.copy(sph.center);
-  camera.position.copy(sph.center).add(V(1,.55,1.25).normalize().multiplyScalar(sph.radius*2.5));
-  controls.update();
+  root.updateMatrixWorld(true);
+  const b=new THREE.Box3().setFromObject(root).getBoundingSphere(new THREE.Sphere());
+  A.controls.target.copy(b.center); A.camera.position.copy(b.center).add(V(1,.6,1.3).normalize().multiplyScalar(b.radius*4));
   document.getElementById("load").remove();
-  resize();
-  go(0);
-  renderer.setAnimationLoop(tick);
+  go(0,true);
+  A.r.setAnimationLoop(tick);
 }
 
-/* ---------- animation ---------- */
-const DUR=3200, HOLD=1600;
-let cur=0, t0=performance.now(), playing=!matchMedia("(prefers-reduced-motion: reduce)").matches;
-const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-const list=document.getElementById("steps");
-list.innerHTML=STEPS.map((s,i)=>`<li tabindex="0" data-i="${i}"><h3>${s.t}</h3><p>${s.d}</p><div class="parts">${s.parts.split(" · ").map(p=>`<span>${p}</span>`).join("")}</div></li>`).join("");
-list.addEventListener("click",e=>{const li=e.target.closest("li"); if(li) go(+li.dataset.i)});
-list.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const li=e.target.closest("li"); if(li){e.preventDefault(); go(+li.dataset.i)}}});
-document.getElementById("prev").onclick=()=>go((cur+STEPS.length-1)%STEPS.length);
-document.getElementById("next").onclick=()=>go((cur+1)%STEPS.length);
-document.getElementById("replay").onclick=()=>go(cur);
-const playBtn=document.getElementById("play");
-function setPlay(p){playing=p; playBtn.textContent=p?"Pause":"Play"; playBtn.setAttribute("aria-label",p?"Pause":"Play"); controls.autoRotate=p}
-playBtn.onclick=()=>{setPlay(!playing); if(playing) t0=performance.now()-DUR};
-setPlay(playing);
+/* ---- step state ---- */
+let cur=0, p=0, playing=false, held=0;
+const DUR=5200;
+const list=document.getElementById("steps"), scrub=document.getElementById("scrub"), playBtn=document.getElementById("play"), autoBox=document.getElementById("auto");
+list.innerHTML=STEPS.map((s,i)=>`<li tabindex="0" data-i="${i}"><h3>${s.t}${s.copies?`<span class="tag">${s.copies}</span>`:""}</h3><div class="body"><p>${s.d}</p><div class="parts">${s.parts.split(" · ").map(x=>`<span>${x}</span>`).join("")}</div></div></li>`).join("");
+list.addEventListener("click",e=>{const li=e.target.closest("li"); if(li) go(+li.dataset.i,true)});
+list.addEventListener("keydown",e=>{if(e.key==="Enter"){const li=e.target.closest("li"); if(li) go(+li.dataset.i,true)}});
+document.getElementById("prev").onclick=()=>go(Math.max(0,cur-1),true);
+document.getElementById("next").onclick=()=>go(Math.min(STEPS.length-1,cur+1),true);
+playBtn.onclick=()=>{ if(p>=1) p=0; setPlaying(!playing) };
+scrub.addEventListener("input",()=>{ setPlaying(false); p=scrub.value/1000 });
+addEventListener("keydown",e=>{
+  if(e.target.closest&&e.target.closest("input:not([type=range]),textarea")) return;
+  if(e.key==="ArrowRight"){e.preventDefault(); go(Math.min(STEPS.length-1,cur+1),true)}
+  else if(e.key==="ArrowLeft"){e.preventDefault(); go(Math.max(0,cur-1),true)}
+  else if(e.key===" "&&!(e.target.closest&&e.target.closest("button,li"))){e.preventDefault(); playBtn.click()}
+});
+function setPlaying(v){ playing=v; playBtn.textContent=v?"❚❚ Pause":"▶ Play"; playBtn.setAttribute("aria-label",v?"Pause":"Play this step") }
 
-function go(i){
-  cur=i; t0=performance.now();
+function go(i,play){
+  cur=i; p=0; held=0;
   [...list.children].forEach((li,k)=>{li.classList.toggle("on",k===i); li.classList.toggle("done",k<i)});
-  document.getElementById("badge").textContent=`Step ${i+1} / ${STEPS.length}`;
+  document.getElementById("badge").textContent=`${i+1} / ${STEPS.length}`;
+  document.getElementById("captxt").textContent=`${STEPS[i].t} · ${STEPS[i].cap}`;
+  document.getElementById("copies").textContent=STEPS[i].copies||"";
   frameStep(i);
+  setPlaying(play && !reduced);
+  if(reduced) p=1;
 }
 
-// Fit the camera to everything visible in this step, at the start and at the end of its motion.
-const camGoal={c:new THREE.Vector3(),r:0,until:0};
-function frameStep(i){
-  if(!items.length) return;
+const tmp=V();
+function place(step,pp){
+  for(const it of items){
+    tmp.copy(it.final);
+    for(const j of it.joins){
+      const w=j.s>step?1:j.s<step?0:1-ease(clamp01((pp-j.a)/(j.b-j.a)));
+      if(w) tmp.addScaledVector(j.off,w);
+    }
+    it.mesh.position.copy(tmp);
+  }
+}
+const visible=(it,step,pp)=>it.appear.s<step||(it.appear.s===step&&pp>=it.appear.a);
+
+const camGoal={c:V(),d:0,active:false,wide:null,focus:null,isWide:false};
+function sphereOf(i,pick){
   const box=new THREE.Box3();
-  for(const e of [0,1]){
-    place(i,e);
-    for(const it of items) if(it.step<=i) box.expandByObject(it.mesh);
+  for(const pp of [0,.5,1]){
+    place(i,pp); root.updateMatrixWorld(true);
+    for(const it of items) if(visible(it,i,1)&&pick(it)) box.expandByObject(it.mesh);
   }
   const s=box.getBoundingSphere(new THREE.Sphere());
-  camGoal.c.copy(s.center); camGoal.r=s.radius; camGoal.until=performance.now()+1400;
+  return {c:s.center.clone(),d:s.radius/Math.sin(THREE.MathUtils.degToRad(A.camera.fov/2))*(A.camera.aspect<1?1.15:.9)};
 }
-function place(i,e){
-  for(const it of items){
-    tmp.copy(it.final);
-    for(const j of it.joins){
-      const k = j.step>i ? 1 : j.step===i ? 1-e : 0;
-      if(k) tmp.addScaledVector(j.off,k);
-    }
-    it.mesh.position.copy(tmp);
-  }
-  root.updateMatrixWorld(true);
+function frameStep(i){
+  if(!items.length) return;
+  camGoal.wide=sphereOf(i,()=>true);
+  // steps that build one unit: look at that unit first, then pull back when the copies appear
+  camGoal.focus=STEPS[i].copies&&i!==3?sphereOf(i,it=>!it.copy&&(it.appear.s===i||it.joins.some(j=>j.s===i))):camGoal.wide;
+  camGoal.isWide=null; aimCam();
 }
-const tmp=new THREE.Vector3();
+function aimCam(){
+  const wide=p>.72||camGoal.focus===camGoal.wide;
+  if(wide===camGoal.isWide) return;
+  camGoal.isWide=wide; const g=wide?camGoal.wide:camGoal.focus;
+  camGoal.c.copy(g.c); camGoal.d=g.d; camGoal.active=true;
+}
+A.controls.addEventListener("start",()=>camGoal.active=false); // the user takes over the camera
+
+let last=performance.now();
 function tick(now){
-  let p=(now-t0)/DUR;
-  if(playing && now-t0>DUR+HOLD){ go((cur+1)%STEPS.length); p=0 }
-  const e=ease(Math.min(Math.max(p,0),1));
-  document.getElementById("prog").style.width=`${Math.min(p,1)*100}%`;
+  const dt=Math.min(100,now-last); last=now;
+  if(playing){
+    p+=dt/DUR;
+    if(p>=1){ p=1; if(autoBox.checked){ held+=dt; if(held>1200) go((cur+1)%STEPS.length,true) } else setPlaying(false) }
+  }
+  scrub.value=Math.round(p*1000);
+  document.getElementById("copies").classList.toggle("on",p>.75&&!!STEPS[cur].copies);
+  place(cur,p);
   for(const it of items){
-    const vis=it.step<=cur;
-    it.mesh.visible=vis;
-    if(!vis) continue;
-    tmp.copy(it.final);
-    for(const j of it.joins){
-      const k = j.step>cur ? 1 : j.step===cur ? 1-e : 0;
-      if(k) tmp.addScaledVector(j.off,k);
+    const vis=visible(it,cur,p);
+    it.mesh.visible=vis; if(!vis) continue;
+    let fade=1, h=0;
+    if(it.appear.s===cur) fade=clamp01((p-it.appear.a)/Math.max(.001,it.appear.b-it.appear.a));
+    for(const j of it.joins) if(j.s===cur){
+      const t=(p-j.a)/(j.b-j.a);
+      if(t>=0&&t<1) h=1; else if(t>=1) h=Math.max(h,1-clamp01((p-j.b)/.12));
     }
-    it.mesh.position.copy(tmp);
-    const isNew=it.step===cur;
+    if(it.appear.s===cur && !it.joins.some(j=>j.s===cur)) h=Math.max(h,1-clamp01((p-it.appear.b)/.12));
     const m=it.mesh.material;
-    if(isNew && !it.mesh.userData.hl){ it.mesh.material=m.clone(); it.mesh.userData.hl=true; it.mesh.userData.base=m }
-    if(!isNew && it.mesh.userData.hl){ it.mesh.material.dispose(); it.mesh.material=it.mesh.userData.base; it.mesh.userData.hl=false }
-    if(isNew){
-      const mm=it.mesh.material;
-      mm.color.copy(it.mesh.userData.base.color).lerp(HL,.55*(1-Math.max(0,(p-1)*1.5)));
-      mm.opacity=Math.min(1,.15+e*1.2);
-    }
+    m.color.copy(it.base).lerp(HL,.6*h);
+    m.opacity=fade; m.depthWrite=fade>.99;
+    it.mesh.userData.lines.material.opacity=.55*fade;
   }
-  if(now<camGoal.until){
-    const a=.06;
-    const off=camera.position.clone().sub(controls.target);
-    controls.target.lerp(camGoal.c,a);
-    const fit=camGoal.r/Math.sin(THREE.MathUtils.degToRad(camera.fov/2))*(camera.aspect<1?1.15:0.95);
-    off.setLength(THREE.MathUtils.lerp(off.length(),fit,a));
-    camera.position.copy(controls.target).add(off);
+  aimCam();
+  if(camGoal.active){
+    const k=1-Math.pow(.0015,dt/1000); // frame-rate independent easing
+    const off=A.camera.position.clone().sub(A.controls.target);
+    A.controls.target.lerp(camGoal.c,k);
+    off.setLength(THREE.MathUtils.lerp(off.length(),camGoal.d,k));
+    A.camera.position.copy(A.controls.target).add(off);
+    if(A.controls.target.distanceTo(camGoal.c)<.05&&Math.abs(off.length()-camGoal.d)<.1) camGoal.active=false;
   }
-  controls.update();
-  renderer.render(scene,camera);
+  A.controls.update();
+  A.r.render(A.scene,A.camera);
+  if(tools.ready){ B.controls.update(); B.r.render(B.scene,B.camera) }
 }
-load().catch(err=>{document.getElementById("load").textContent="Could not load the 3D model. "+err.message});
+
+/* ================= rod making ================= */
+const RODSTEPS=[
+  {t:"1. Cut",tools:[],d:"Cut six pieces of Ø2 mm brass rod. Make them a little longer than the final length. In the CAD model the finished rod is 72 mm long."},
+  {t:"2. Square",tools:["grind_jig_a","grind_jig_b"],d:"Clamp the rods in the two halves of the rod grinding jig. Grind the ends flat and square on fine abrasive paper, so that all rods have nearly the same length."},
+  {t:"3. Sharpen",tools:["sharpener_guide","blade_carrier"],d:"Put a rod end in the sharpener's rod guide. The blade carrier holds a blade at an angle. Turn the rod against the blade to cut a short cone: from Ø2 mm down to about Ø1.2 mm over 1 mm."},
+  {t:"4. Press seats",tools:["press_guide","press_collet","caliper_clamp"],d:"The rod length setting press holds the rod in its rod guide, with a rod collet on each end. The caliper clamps fit the press to a caliper. Press a Ø1 mm steel ball into each rod end to form a ball seat about 0.25 mm deep. Read the length on the caliper and make all six rods equal."},
+];
+const tools={ready:false};
+const B=makeRenderer(document.getElementById("toolstage"));
+B.controls.autoRotate=!reduced; B.controls.autoRotateSpeed=1.2;
+const toolRoot=new THREE.Group(); B.scene.add(toolRoot);
+const toolNames={grind_jig_a:"Rod grinding jig A",grind_jig_b:"Rod grinding jig B",sharpener_guide:"Sharpener rod guide",blade_carrier:"Blade carrier",press_guide:"Press rod guide",press_collet:"Rod collet (×2)",caliper_clamp:"Caliper clamp (×2)"};
+let rodStage=0;
+async function showTools(step){
+  const s=RODSTEPS[step];
+  const names=s.tools.length?s.tools:["rod"];
+  const meshes=[];
+  for(const k of names){
+    const g=await loadGeo(k==="rod"?"m/LinkageRod.glb":`m/tools/${k}.glb`);
+    const m=partMesh(g,k==="rod"?"LinkageRod":k);
+    if(k==="rod") m.rotation.z=Math.PI/2;
+    meshes.push(m);
+  }
+  if(step!==rodStage) return; // the user moved on while loading
+  toolRoot.clear();
+  let x=0; // lay the parts out in a row, resting on y=0
+  for(const m of meshes){
+    m.updateMatrixWorld(true);
+    const b=new THREE.Box3().setFromObject(m); const sz=b.getSize(V());
+    m.position.x+=x-b.min.x; m.position.y-=b.min.y; m.position.z-=(b.min.z+b.max.z)/2;
+    x+=sz.x+8; toolRoot.add(m);
+  }
+  toolRoot.updateMatrixWorld(true);
+  const sp=new THREE.Box3().setFromObject(toolRoot).getBoundingSphere(new THREE.Sphere());
+  B.controls.target.copy(sp.center);
+  B.camera.position.copy(sp.center).add(V(.9,.75,1.2).normalize().multiplyScalar(sp.radius/Math.sin(THREE.MathUtils.degToRad(15))*1.05));
+  document.getElementById("toolname").textContent=s.tools.length?"Tools for this step":"Brass rod Ø2 mm, finished (from CAD)";
+  document.getElementById("toollabels").innerHTML=(s.tools.length?s.tools.map(k=>toolNames[k]):["72 mm between the end faces"]).map(t=>`<span>${t}</span>`).join("");
+}
+
+/* rod-end cross-section: 1 mm = 100 px, rod axis at y=125, finished end face at x=330 */
+const svg=document.getElementById("rodsvg");
+const S=100, cx=330, cy=125;
+function rodPts(st,k){
+  // st: 0 rough, 1 square, 2 cone, 3 seat. k: 0..1 progress into st.
+  const pts=[[-3.2,1]];
+  if(st===0){
+    const e=.55; pts.push([e-.05,1],[e+.08,.6],[e-.04,.2],[e+.1,-.3],[e-.03,-.7],[e+.05,-1]);
+  }else{
+    const e=st===1?.55*(1-k):0;               // grinding removes the rough end
+    const coneX=st===2?-k:st===3?-1:0, coneR=st===2?1-.4*k:st===3?.6:1;
+    pts.push([coneX,1],[e,coneR]);
+    if(st===3){                                 // Ø1 ball pressed in: seat depth 0.25*k
+      const r=.5, c=.5-.25*k, h=Math.sqrt(Math.max(0,r*r-c*c));
+      if(h>0){ pts.push([0,h]); for(let i=0;i<=20;i++){const y=h-2*h*i/20; pts.push([c-Math.sqrt(Math.max(0,r*r-y*y)),y])} pts.push([0,-h]) }
+    }
+    pts.push([e,-coneR],[coneX,-1]);
+  }
+  pts.push([-3.2,-1]);
+  return "M"+pts.map(([x,y])=>`${(cx+x*S).toFixed(1)},${(cy-y*S).toFixed(1)}`).join("L")+"Z";
+}
+function drawRod(k){
+  const st=rodStage, ke=ease(k);
+  const ballC = st===3 ? cx+(.5-.25*ke + (1-ke)*1.2)*S : 0;
+  svg.innerHTML=`
+  <defs>
+    <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="var(--brass)" stroke-width="2.5" opacity=".5"/></pattern>
+    <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker>
+  </defs>
+  <line x1="12" y1="${cy}" x2="510" y2="${cy}" stroke="var(--muted)" stroke-dasharray="6 4" stroke-width="1"/>
+  <path d="${rodPts(st,ke)}" fill="url(#hatch)" stroke="var(--brass)" stroke-width="2" stroke-linejoin="round"/>
+  ${st===3?`<circle cx="${ballC}" cy="${cy}" r="${.5*S}" fill="var(--steel)" fill-opacity=".45" stroke="var(--ink)" stroke-width="1.2"/>
+    <line x1="${ballC+.5*S+50}" y1="${cy}" x2="${ballC+.5*S+12}" y2="${cy}" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#ar)"/>`:""}
+  ${st===1?`<line x1="${cx+12}" y1="${cy-1.15*S}" x2="${cx+12}" y2="${cy+1.15*S}" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 3"/>`:""}
+  <text x="16" y="${cy-S-12}">Ø2.0 brass rod</text>
+  ${st===0?`<text x="${cx+20}" y="${cy-S-12}">rough cut, a little long</text>`:""}
+  ${st===1?`<text x="${cx+20}" y="${cy-S-12}">ground flat and square</text>`:""}
+  ${st>=2?`<text x="${cx-S-6}" y="${cy+S+24}">cone over 1 mm</text><text x="${cx+12}" y="${cy-.6*S-10}">Ø1.2 tip</text>`:""}
+  ${st===3?`<text x="${cx+30}" y="${cy+S+24}">Ø1 ball → seat 0.25 mm deep</text>`:""}
+  <text x="16" y="292">Section through one rod end · scale 100 : 1</text>`;
+}
+const rtabs=document.getElementById("rodtabs");
+rtabs.innerHTML=RODSTEPS.map((s,i)=>`<button role="tab" aria-selected="${i===0}" data-i="${i}">${s.t}</button>`).join("");
+rtabs.addEventListener("click",e=>{const b=e.target.closest("button"); if(b) setRod(+b.dataset.i)});
+function setRod(i){
+  rodStage=i;
+  [...rtabs.children].forEach((b,k)=>b.setAttribute("aria-selected",k===i));
+  document.getElementById("roddesc").innerHTML=`<h3>${RODSTEPS[i].t.slice(3)}</h3><p>${RODSTEPS[i].d}</p>`;
+  if(tools.ready) showTools(i);
+  const t0=performance.now();
+  (function anim(){ const k=reduced?1:clamp01((performance.now()-t0)/1600); drawRod(k); if(k<1&&rodStage===i) requestAnimationFrame(anim) })();
+}
+
+setRod(0);
+loadAssembly()
+  .then(async()=>{ tools.ready=true; await showTools(rodStage) })
+  .catch(err=>{const l=document.getElementById("load"); if(l) l.textContent="Could not load the 3D model. "+err.message; console.error(err)});
 </script>
 </html>
