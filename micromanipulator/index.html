@@ -121,7 +121,7 @@ footer{font-size:13px;color:var(--muted);display:grid;gap:6px}
   <div class="sechead">
     <div class="eyebrow">Do this before step 7</div>
     <h2 id="rodsh">Make the linkage rods</h2>
-    <p class="lead">Each linkage rod is a Ø2 mm brass rod with a short cone and a Ø1 mm ball seat at both ends. The printed tools shape the ends and make all six rods the same length. The rod-end drawing uses the dimensions of the CAD rod.</p>
+    <p class="lead">Each linkage rod is a Ø2 mm brass rod with a chamfered end and a spherical ball socket at both ends. The printed tools cut the chamfer, then emboss the socket with the same Ø1 mm balls that the joint uses, and set all six rods to the same length. These steps follow the designer's <a href="https://www.youtube.com/watch?v=NM2KXvRGmpg">ball-joint video</a> (chapters “Rod chamfering process” and “Socket embossing technique”).</p>
   </div>
   <div class="rods">
     <div class="panel">
@@ -130,10 +130,10 @@ footer{font-size:13px;color:var(--muted);display:grid;gap:6px}
       <div id="roddesc" style="display:grid;gap:6px"></div>
     </div>
     <div class="panel">
-      <h3 id="toolname">Tools</h3>
+      <h3>Tools for this step</h3>
       <div class="toolstage" id="toolstage"></div>
       <div class="toollabels" id="toollabels"></div>
-      <p class="note">The designer has not written down the rod process yet. These steps come from the tool names and the CAD shapes of the tools and the rod. Watch the <a href="https://www.youtube.com/watch?v=NM2KXvRGmpg">ball-joint video</a> for the real process before you start.</p>
+      <p class="note">The 3D views use the real tool CAD. The rod positions come from the bores in the tool models. The relative positions of the separate tools are approximate. The rod grinding jigs A and B are in the BOM, but the video does not explain them, so they are not shown here.</p>
     </div>
   </div>
 </section>
@@ -232,8 +232,8 @@ const STEPS=[
   {t:"MT6835 encoder",cap:"Actuator 1 of 3",d:"Mount the MT6835 encoder board on the motor mount so that it faces the magnet arc. Use one M2 × 8 screw. Press in the M2 × 8 dowel on the horn.",parts:"1 × MT6835 · 1 × M2×8 SHCS · 1 × M2×8 dowel"},
   {t:"Build two more actuators",cap:"Repeat",copies:"× 3 actuators",d:"Repeat steps 1–3 to make the second and third actuator. They are identical.",parts:"2 × steps 1–3"},
   {t:"Actuators on the base block",cap:"All three",d:"Press the six M2 dowels into the base block. Put each actuator on one face of the cube, one after the other. Fix each one with four M3 × 20 countersunk screws.",parts:"1 × BaseBlock · 6 × M2×8 dowel · 12 × M3×20"},
-  {t:"One ball-joint plate",cap:"Plate 1 of 6",copies:"× 6 plates",d:"Glue two Ø1 mm steel balls onto the ball-joint PCB. Thread the PU cord through the plate and secure both ends with crimp beads. Then make five more.",parts:"1 × PCB · 2 × Ø1 ball · 2 × crimp bead · PU cord"},
-  {t:"One linkage: rods and collets",cap:"Linkage 1 of 3",copies:"× 3 linkages",d:"Make the rods first (see “Make the linkage rods” below). Push a rubber-band collet onto each rod end. Put a parallel pair of rods between two plates, so that each rod-end seat sits on a ball. The cord pulls the rods onto the balls. Make three linkages.",parts:"2 × brass rod · 4 × RubberBandCollet · 2 × plate"},
+  {t:"One ball-joint plate",cap:"Plate 1 of 6",copies:"× 6 plates",d:"Clean the Ø1 mm steel balls in acetone. Glue two onto the ball-joint PCB with a slow-curing metal epoxy (for example JB Weld). Superglue also works, but slightly worse. Fit two PU cord loops and secure each cord end with a crimp bead (or a short piece of 2 mm brass tube). Leave about 1 mm of cord sticking out for grip. Then make five more plates.",parts:"1 × PCB · 2 × Ø1 ball · 2 × PU cord loop · 4 × crimp bead"},
+  {t:"One linkage: rods and collets",cap:"Linkage 1 of 3",copies:"× 3 linkages",d:"Make the rods first (see “Make the linkage rods” below). Push a rubber-band collet onto each rod end. Put a dry lubricant (the designer uses tungsten disulfide) in the sockets. Put a parallel pair of rods between two plates, so that each socket sits on a ball. The cord pulls the rods onto the balls, which removes backlash. Make three linkages.",parts:"2 × brass rod · 4 × RubberBandCollet · 2 × plate"},
   {t:"Linkages on the horns",cap:"One horn at a time",d:"Fit the inner plate of each linkage onto its horn with two M2 × 8 dowels and two M2 × 8 screws. Do one horn, then the next.",parts:"6 × M2×8 dowel · 6 × M2×8 SHCS"},
   {t:"End effector",cap:"Last part",d:"Fit the three outer plates onto the end effector. Then connect the motors and encoders to the control board and run the calibration from the setup guide.",parts:"1 × EndEffector"},
 ];
@@ -271,7 +271,7 @@ function plan(x,geo,M){
     else { // M3x20 screws: belong to the nearest actuator
       const k=+n.slice(5)-21;
       const owner=[0,1,2].sort((p,q)=>actOrigin[p].distanceTo(center)-actOrigin[q].distanceTo(center))[0];
-      const t=.42+.2*owner+.035*(k%4); ap={s:4,a:t,b:t+.05}; j(4,t,t+.14,axisOff(geo,M,26,BASEC));
+      const t=.4+.19*owner+.03*(k%4); ap={s:4,a:t,b:t+.05}; j(4,t,t+.12,axisOff(geo,M,26,BASEC));
     }
     return {appear:ap,joins:J};
   }
@@ -301,7 +301,7 @@ function plan(x,geo,M){
   let s,a,b,off;
   if(/^Stepper/.test(n)){s=0;a=0;b=.3;off=L(0,0,-50)}
   else if(/^MotorMount/.test(n)){s=0;a=.25;b=.5;off=L(0,0,35)}
-  else if(/^Screw(00[0-3])?$/.test(n)){const k=+(n.slice(5)||0);s=0;a=.55+.1*k;b=a+.18;off=L(0,0,25)}
+  else if(/^Screw(00[0-3])?$/.test(n)){const k=+(n.slice(5)||0);s=0;a=.52+.1*k;b=a+.16;off=L(0,0,25)}
   else if(/^EncoderMAgnetArray/.test(n)){s=1;a=0;b=.3;off=L(0,0,40)}
   else if(/^MotorHorn/.test(n)){s=1;a=.3;b=.6;off=L(0,0,40)}
   else if(/^Screw00[78]$/.test(n)){s=1;a=n.endsWith("7")?.65:.78;b=a+.18;off=axisOff(geo,M,16,actOrigin[act])}
@@ -330,6 +330,7 @@ async function loadAssembly(){
     const p=plan(x,G[x.mesh].geo,M);
     items.push({mesh,final:mesh.position.clone(),...p,base:mesh.material.color.clone()});
   }
+  for(const it of items) for(const q of [it.appear,...it.joins]) if(q.b>1.0001) console.warn('timing past end of step',q);
   const count={}, label={BaseBlock:"Base block (printed)",EndEffector:"End effector (printed)",MotorMount:"Motor mount (printed)",MotorHorn:"Motor horn (printed)",RubberBandCollet:"Rubber-band collet (printed, 0.1 mm layers)",StepperMotorNema17:"NEMA 17 stepper, body ≤ 38 mm",EncoderMagnetArray:"Magnet arc (Ø3 × 5 mm N52)",MT6835:"MT6835 encoder board",BallJointPlate:"Ball-joint plate (PCB)",JointBall:"Steel ball Ø1 mm",LinkageRod:"Brass rod Ø2 mm",RubberBand:"PU stretch cord loop",CrimpBead:"Crimp bead"};
   for(const x of inst) if(label[x.mesh]) count[x.mesh]=(count[x.mesh]||0)+1;
   document.getElementById("bom").innerHTML=Object.keys(label).filter(k=>count[k]).map(k=>`<tr><td>${label[k]}</td><td class="n">${count[k]}</td></tr>`).join("");
@@ -445,73 +446,116 @@ function tick(now){
   }
   A.controls.update();
   A.r.render(A.scene,A.camera);
-  if(tools.ready){ B.controls.update(); B.r.render(B.scene,B.camera) }
+  if(tools.ready) renderTools();
 }
 
 /* ================= rod making ================= */
+// Process from the designer's video "Better Ball Joints" (chapters: rod chamfering, socket embossing, ball joint assembly).
 const RODSTEPS=[
-  {t:"1. Cut",tools:[],d:"Cut six pieces of Ø2 mm brass rod. Make them a little longer than the final length. In the CAD model the finished rod is 72 mm long."},
-  {t:"2. Square",tools:["grind_jig_a","grind_jig_b"],d:"Clamp the rods in the two halves of the rod grinding jig. Grind the ends flat and square on fine abrasive paper, so that all rods have nearly the same length."},
-  {t:"3. Sharpen",tools:["sharpener_guide","blade_carrier"],d:"Put a rod end in the sharpener's rod guide. The blade carrier holds a blade at an angle. Turn the rod against the blade to cut a short cone: from Ø2 mm down to about Ø1.2 mm over 1 mm."},
-  {t:"4. Press seats",tools:["press_guide","press_collet","caliper_clamp"],d:"The rod length setting press holds the rod in its rod guide, with a rod collet on each end. The caliper clamps fit the press to a caliper. Press a Ø1 mm steel ball into each rod end to form a ball seat about 0.25 mm deep. Read the length on the caliper and make all six rods equal."},
+  {t:"Cut blanks",st:0,scene:"cut",d:"Cut six rod blanks from Ø2 mm brass rod. In the CAD model a finished rod is 72 mm long. The video shows the blank preparation without narration."},
+  {t:"Make the chamfer tool",st:1,scene:"tool",d:"Take a utility-knife blade. Dull its original edge with sandpaper, so that it cannot cut you. Sharpen the back of the blade to a new edge of about 30°. Press the blade into the printed blade carrier. A screw and the slots let you move the blade up and down to set the chamfer size."},
+  {t:"Chamfer the ends",st:2,scene:"sharpen",d:"Spin the rod (for example in a drill) and push it into the rod guide until it hits the back stop. The blade cuts a cone on the end. Adjust the blade with a test rod until the end face is about Ø1 mm. Then chamfer both ends of all six rods."},
+  {t:"Make the dies",st:2,scene:"dies",d:"Make two embossing dies. Glue the ball alignment disc (a small PCB with a centre hole) onto the end of a rod collet. A chamfered rod in the collet centres the disc while the glue cures. Put a Ø1 mm steel ball in the hole and hold it with a tiny drop of glue. Do not use a PLA disc: it deforms too much. Any disc must be thinner than the ball."},
+  {t:"Set up the caliper press",st:2,scene:"press",d:"Use a digital caliper as both press and gauge. A cheap hardened-steel caliper used only for this job is best. Attach the two caliper clamps to the sloped jaw edges. Lay the rod in the guide block, which stops it from buckling, and put a die on each end. Snap the guide onto the caliper. The die balls touch the rod ends and the caliper jaws, so the caliper reads the true length. A rubber band on the caliper gives a constant measuring force."},
+  {t:"Emboss and set the length",st:3,scene:"emboss",d:"Tap the jaws with a hammer (or use a vice or press) to emboss both sockets of the first rod to about 0.22 mm deep. Zero the caliper on this first rod: it is the length reference. Emboss the other five rods to the same reading. The video reports length errors within ±0.01 mm."},
 ];
 const tools={ready:false};
 const B=makeRenderer(document.getElementById("toolstage"));
-B.controls.autoRotate=!reduced; B.controls.autoRotateSpeed=1.2;
-const toolRoot=new THREE.Group(); B.scene.add(toolRoot);
-const toolNames={grind_jig_a:"Rod grinding jig A",grind_jig_b:"Rod grinding jig B",sharpener_guide:"Sharpener rod guide",blade_carrier:"Blade carrier",press_guide:"Press rod guide",press_collet:"Rod collet (×2)",caliper_clamp:"Caliper clamp (×2)"};
-let rodStage=0;
+B.controls.autoRotate=!reduced; B.controls.autoRotateSpeed=.9;
+const toolRoot=new THREE.Group(); toolRoot.rotation.x=-Math.PI/2; B.scene.add(toolRoot); // FreeCAD Z up
+let rodStage=0, scene=null, sceneT0=0;
+
+async function part(k){ const g=await loadGeo(k==="rod"?"m/LinkageRod.glb":`m/tools/${k}.glb`); return partMesh(g,k==="rod"?"LinkageRod":k) }
+async function rodX(){ const m=await part("rod"); m.rotation.z=-Math.PI/2; const g=new THREE.Group(); g.add(m); return g } // rod along X, centre at origin
+function prim(geo,color,metal){ const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color,metalness:metal?.9:0,roughness:metal?.25:.6})); m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,30),edgeMat())); return m }
+const slide=(t,a,b)=>ease(clamp01((t-a)/(b-a)));
+
+// Each scene returns objects in FreeCAD coordinates, labels, and update(t) with t in seconds (loops).
+const SCENES={
+  async cut(){ const r=await rodX(); return {objs:[r],labels:["Brass rod Ø2 mm","72 mm in the CAD model"],update(){}} },
+  async tool(){
+    const blade=await part("blade_carrier"), guide=await part("sharpener_guide");
+    guide.position.set(0,-28,-14);
+    const knife=prim(new THREE.BoxGeometry(18,.6,9),0xc4c9cd,true); knife.position.set(0,0,2);
+    return {objs:[guide,blade,knife],labels:["Blade carrier (with blade)","Sharpener rod guide"],
+      update(t){ const k=slide(t%4,.3,1.6); knife.position.set(0,-(1-k)*18,2) }};
+  },
+  async sharpen(){
+    const guide=await part("sharpener_guide"), r=await rodX();
+    r.position.set(0,0,14);
+    return {objs:[guide,r],labels:["Rod guide: Ø2 bore with back stop","Rod pushed in while spinning"],
+      update(t){ const k=slide(t%4.5,.3,2.2)-slide(t%4.5,3.4,4.3); r.position.x=9.5-36-30*(1-k); r.rotation.x=t*6 }};
+  },
+  async dies(){
+    const col=await part("press_collet");
+    const disc=prim(new THREE.CylinderGeometry(4,4,.8,48),0x3b3b26,false); disc.rotation.x=Math.PI/2;
+    const ball=prim(new THREE.SphereGeometry(.5,24,16),0xdfe3e7,true);
+    return {objs:[col,disc,ball],labels:["Rod collet","Ball alignment disc (PCB, shape approximate)","Ø1 mm steel ball"],
+      update(t){ const tt=t%4.5; disc.position.z=-.4-12*(1-slide(tt,.3,1.5)); ball.position.z=-.6-10*(1-slide(tt,1.7,2.8)); ball.visible=tt>1.6 }};
+  },
+  async press(){ return pressScene(false) },
+  async emboss(){ return pressScene(true) },
+};
+async function pressScene(hit){
+  const guide=await part("press_guide"), r=await rodX();
+  const dieL=await part("press_collet"), dieR=await part("press_collet");
+  const clL=await part("caliper_clamp"), clR=await part("caliper_clamp");
+  const y=15, z=-2.5, cx=-5, L=cx-36, R=cx+36;
+  r.position.set(cx,y,z);
+  for(const [d,s] of [[dieL,-1],[dieR,1]]) d.rotation.y=s*Math.PI/2;           // collet bore along the rod
+  for(const [c,s] of [[clL,1],[clR,-1]]) c.rotation.z=s>0?0:Math.PI;          // clamp bore faces the rod
+  const place=(open,lift)=>{
+    r.position.z=z+lift;
+    dieL.position.set(L-1-open,y,z); dieR.position.set(R+1+open,y,z);
+    clL.position.set(L-1-open-1.5-2.4-open*.6,y,z); clR.position.set(R+1+open+1.5+2.4+open*.6,y,z);
+  };
+  return {objs:[guide,r,dieL,dieR,clL,clR],labels:["Guide block","Brass rod","Dies ×2","Caliper clamps ×2 (on the jaws)"],
+    update(t){
+      if(!hit){ const tt=t%5; place(14*(1-slide(tt,1,2.4)), 12*(1-slide(tt,.1,1))) }
+      else { const tt=t%3, tap=Math.max(0,Math.sin(Math.min(1,tt/.4)*Math.PI)); place(.0+.8*(1-tap),0) }
+    }};
+}
 async function showTools(step){
-  const s=RODSTEPS[step];
-  const names=s.tools.length?s.tools:["rod"];
-  const meshes=[];
-  for(const k of names){
-    const g=await loadGeo(k==="rod"?"m/LinkageRod.glb":`m/tools/${k}.glb`);
-    const m=partMesh(g,k==="rod"?"LinkageRod":k);
-    if(k==="rod") m.rotation.z=Math.PI/2;
-    meshes.push(m);
-  }
+  const sc=await SCENES[RODSTEPS[step].scene]();
   if(step!==rodStage) return; // the user moved on while loading
-  toolRoot.clear();
-  let x=0; // lay the parts out in a row, resting on y=0
-  for(const m of meshes){
-    m.updateMatrixWorld(true);
-    const b=new THREE.Box3().setFromObject(m); const sz=b.getSize(V());
-    m.position.x+=x-b.min.x; m.position.y-=b.min.y; m.position.z-=(b.min.z+b.max.z)/2;
-    x+=sz.x+8; toolRoot.add(m);
-  }
+  toolRoot.clear(); sc.objs.forEach(o=>toolRoot.add(o));
+  scene=sc; sceneT0=performance.now(); sc.update(99); // fit the camera to the final pose
   toolRoot.updateMatrixWorld(true);
   const sp=new THREE.Box3().setFromObject(toolRoot).getBoundingSphere(new THREE.Sphere());
   B.controls.target.copy(sp.center);
-  B.camera.position.copy(sp.center).add(V(.9,.75,1.2).normalize().multiplyScalar(sp.radius/Math.sin(THREE.MathUtils.degToRad(15))*1.05));
-  document.getElementById("toolname").textContent=s.tools.length?"Tools for this step":"Brass rod Ø2 mm, finished (from CAD)";
-  document.getElementById("toollabels").innerHTML=(s.tools.length?s.tools.map(k=>toolNames[k]):["72 mm between the end faces"]).map(t=>`<span>${t}</span>`).join("");
+  B.camera.position.copy(sp.center).add(V(.55,.6,1).normalize().multiplyScalar(sp.radius/Math.sin(THREE.MathUtils.degToRad(15))*1.08));
+  sc.update(0);
+  document.getElementById("toollabels").innerHTML=sc.labels.map(t=>`<span>${t}</span>`).join("");
+}
+function renderTools(){
+  if(scene&&!reduced) scene.update((performance.now()-sceneT0)/1000);
+  B.controls.update(); B.r.render(B.scene,B.camera);
 }
 
 /* rod-end cross-section: 1 mm = 100 px, rod axis at y=125, finished end face at x=330 */
 const svg=document.getElementById("rodsvg");
-const S=100, cx=330, cy=125;
+const S=100, cx=330, cy=125, SEAT=.22;
 function rodPts(st,k){
-  // st: 0 rough, 1 square, 2 cone, 3 seat. k: 0..1 progress into st.
+  // st: 0 rough cut, 1 blank, 2 chamfered, 3 socket embossed. k: 0..1 progress into st.
   const pts=[[-3.2,1]];
   if(st===0){
     const e=.55; pts.push([e-.05,1],[e+.08,.6],[e-.04,.2],[e+.1,-.3],[e-.03,-.7],[e+.05,-1]);
   }else{
-    const e=st===1?.55*(1-k):0;               // grinding removes the rough end
-    const coneX=st===2?-k:st===3?-1:0, coneR=st===2?1-.4*k:st===3?.6:1;
-    pts.push([coneX,1],[e,coneR]);
-    if(st===3){                                 // Ø1 ball pressed in: seat depth 0.25*k
-      const r=.5, c=.5-.25*k, h=Math.sqrt(Math.max(0,r*r-c*c));
+    const coneX=st===2?-k:st===3?-1:0, coneR=st===2?1-.5*k:st===3?.5:1;
+    pts.push([coneX,1],[0,coneR]);
+    if(st===3){                                 // Ø1 ball pressed in
+      const r=.5, c=.5-SEAT*k, h=Math.sqrt(Math.max(0,r*r-c*c));
       if(h>0){ pts.push([0,h]); for(let i=0;i<=20;i++){const y=h-2*h*i/20; pts.push([c-Math.sqrt(Math.max(0,r*r-y*y)),y])} pts.push([0,-h]) }
     }
-    pts.push([e,-coneR],[coneX,-1]);
+    pts.push([0,-coneR],[coneX,-1]);
   }
   pts.push([-3.2,-1]);
   return "M"+pts.map(([x,y])=>`${(cx+x*S).toFixed(1)},${(cy-y*S).toFixed(1)}`).join("L")+"Z";
 }
 function drawRod(k){
-  const st=rodStage, ke=ease(k);
-  const ballC = st===3 ? cx+(.5-.25*ke + (1-ke)*1.2)*S : 0;
+  const st=RODSTEPS[rodStage].st, anim=[0,2,5].includes(rodStage), ke=anim?ease(k):1;
+  const ballC = st===3 ? cx+(.5-SEAT*ke + (1-ke)*1.2)*S : 0;
+  const blade = rodStage===2 ? `<line x1="${cx-1.3*S}" y1="${cy-1.3*S}" x2="${cx+.2*S}" y2="${cy-.4*S}" stroke="var(--steel)" stroke-width="5" opacity="${1-ke*.6}"/>` : "";
   svg.innerHTML=`
   <defs>
     <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="var(--brass)" stroke-width="2.5" opacity=".5"/></pattern>
@@ -519,23 +563,23 @@ function drawRod(k){
   </defs>
   <line x1="12" y1="${cy}" x2="510" y2="${cy}" stroke="var(--muted)" stroke-dasharray="6 4" stroke-width="1"/>
   <path d="${rodPts(st,ke)}" fill="url(#hatch)" stroke="var(--brass)" stroke-width="2" stroke-linejoin="round"/>
+  ${blade}
   ${st===3?`<circle cx="${ballC}" cy="${cy}" r="${.5*S}" fill="var(--steel)" fill-opacity=".45" stroke="var(--ink)" stroke-width="1.2"/>
     <line x1="${ballC+.5*S+50}" y1="${cy}" x2="${ballC+.5*S+12}" y2="${cy}" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#ar)"/>`:""}
-  ${st===1?`<line x1="${cx+12}" y1="${cy-1.15*S}" x2="${cx+12}" y2="${cy+1.15*S}" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 3"/>`:""}
   <text x="16" y="${cy-S-12}">Ø2.0 brass rod</text>
-  ${st===0?`<text x="${cx+20}" y="${cy-S-12}">rough cut, a little long</text>`:""}
-  ${st===1?`<text x="${cx+20}" y="${cy-S-12}">ground flat and square</text>`:""}
-  ${st>=2?`<text x="${cx-S-6}" y="${cy+S+24}">cone over 1 mm</text><text x="${cx+12}" y="${cy-.6*S-10}">Ø1.2 tip</text>`:""}
-  ${st===3?`<text x="${cx+30}" y="${cy+S+24}">Ø1 ball → seat 0.25 mm deep</text>`:""}
+  ${st===0?`<text x="${cx+20}" y="${cy-S-12}">rod blank</text>`:""}
+  ${st===1?`<text x="${cx+20}" y="${cy-S-12}">blank end, before chamfering</text>`:""}
+  ${st>=2?`<text x="${cx-S-6}" y="${cy+S+24}">cone ≈ 1 mm long</text><text x="${cx+12}" y="${cy-.5*S-10}">end face ≈ Ø1</text>`:""}
+  ${st===3?`<text x="${cx+30}" y="${cy+S+24}">Ø1 ball → socket ≈ 0.22 mm deep</text>`:""}
   <text x="16" y="292">Section through one rod end · scale 100 : 1</text>`;
 }
 const rtabs=document.getElementById("rodtabs");
-rtabs.innerHTML=RODSTEPS.map((s,i)=>`<button role="tab" aria-selected="${i===0}" data-i="${i}">${s.t}</button>`).join("");
+rtabs.innerHTML=RODSTEPS.map((s,i)=>`<button role="tab" aria-selected="${i===0}" data-i="${i}">${i+1}. ${s.t}</button>`).join("");
 rtabs.addEventListener("click",e=>{const b=e.target.closest("button"); if(b) setRod(+b.dataset.i)});
 function setRod(i){
   rodStage=i;
   [...rtabs.children].forEach((b,k)=>b.setAttribute("aria-selected",k===i));
-  document.getElementById("roddesc").innerHTML=`<h3>${RODSTEPS[i].t.slice(3)}</h3><p>${RODSTEPS[i].d}</p>`;
+  document.getElementById("roddesc").innerHTML=`<h3>${i+1}. ${RODSTEPS[i].t}</h3><p>${RODSTEPS[i].d}</p>`;
   if(tools.ready) showTools(i);
   const t0=performance.now();
   (function anim(){ const k=reduced?1:clamp01((performance.now()-t0)/1600); drawRod(k); if(k<1&&rodStage===i) requestAnimationFrame(anim) })();
