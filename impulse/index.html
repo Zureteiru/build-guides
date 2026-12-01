@@ -80,6 +80,18 @@ text{font-family:var(--sans);fill:var(--ink)}
 .pinno{font-family:var(--mono);font-size:1.3px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--fr4);stroke-width:.4px}
 .copper-view .part.on .pad{fill:var(--accent);stroke:var(--ink);stroke-width:.2}
 .copper-view .part.on .cu-ref{fill:var(--accent)}
+.later{opacity:.22}
+.later.on{opacity:1}
+.bwire{fill:none;stroke:var(--warn);stroke-width:.55;stroke-dasharray:1.2 .6;stroke-linecap:round;stroke-linejoin:round}
+.bodge.on .bwire{stroke-width:.85;stroke-dasharray:none}
+.bend{fill:none;stroke:var(--warn);stroke-width:.3}
+.bref{font-family:var(--cond);font-weight:700;font-size:1.5px;fill:var(--warn);paint-order:stroke;stroke:var(--fr4);stroke-width:.4px}
+.outl{font-family:var(--mono);font-weight:600;font-size:1.3px;fill:var(--accent)}
+.outp.on .outl{text-decoration:underline}
+h3.phase{font-family:var(--cond);font-weight:700;font-size:17px;margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line)}
+.plan{border-color:var(--accent)}
+.plan .facts{margin-top:2px}
+tr.ph2 td{color:var(--muted)}
 .cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
 @media (max-width:900px){.cols{grid-template-columns:1fr}}
 section{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px;display:grid;gap:12px;min-width:0}
@@ -121,17 +133,24 @@ table.codes tr.on td{background:var(--hl)}
   <div class="eyebrow">Impulse v1 · single-sided milled board · LPKF E44</div>
   <h1>Impulse soldering guide</h1>
   <p class="lead">Load cell amplifier (3 × OP07), proximity and accelerometer inputs, and a Blue Pill (STM32) for the readout. The board has no silkscreen. Parts go on the plain side, and you solder on the copper side. Hover or tap a part or a step to highlight it in both drawings.</p>
-  <div class="facts"><span>Board <b>121.5 × 68 mm</b></span><span>Parts <b>42</b></span><span>Wire jumpers <b>4</b></span><span>Solder side <b>copper only</b></span></div>
+  <div class="facts"><span>Board <b>121.5 × 68 mm</b></span><span>Part 1 <b>21 parts, op-amp section</b></span><span>Part 2 <b>the other 21</b></span><span>Solder side <b>copper only</b></span></div>
   <p class="draft"><b>Draft.</b> Drawn from <span class="mono">PCB.kicad_pcb</span>; the holes match the Impulse v1 Gerbers. The board still needs a revision before milling (bigger jumper holes, wider gaps). Some values are not set in the design: the LED resistors R13–R15 and the zener voltage of D1 and D2.</p>
 </header>
+
+<section class="plan">
+  <h2>Build it in two parts</h2>
+  <p><b>Part 1, now:</b> only the op-amp section. It is a 3-op-amp instrumentation amplifier for the load cell, and you use it on its own: supply on J3, load cell on J9, output at the empty D1 holes. <b>Part 2, later:</b> the proximity and accelerometer inputs, the LM317 current source, the LEDs and the Blue Pill.</p>
+  <p>In the drawings, part 2 parts are faded. The op-amp section needs 3 of the 4 wire jumpers, plus one extra wire, W5, that is not in the design (see the W5 step in the build order).</p>
+  <div class="facts"><span>Gain <b>201</b> (1 + 2 · R4 / R5 = 1 + 2 · 100k / 1k)</span><span>Output <b>OUT = 201 × (J9 pin 2 − J9 pin 3)</b></span><span>Offset null <b>R1</b></span></div>
+</section>
 
 <div class="views">
 <figure>
   <figcaption><h2>1 · Component side (plain side, parts go here)</h2>
-  <p>This is what you see from the top. Orange rings mark pin 1. Red marks show polarity: the OP07 notches, the C7 and C8 + and −, the cathode (K) of each diode and LED. Green dashed lines are the 4 wire jumpers W1–W4. The small box capacitors (C3, C4, C10–C13) are all 100 nF.</p></figcaption>
+  <p>This is what you see from the top. Orange rings mark pin 1. Red marks show polarity: the OP07 notches, the C7 and C8 + and −, the cathode (K) of each diode and LED. Green dashed lines are the wire jumpers. The small box capacitors (C3, C4, C10–C13) are all 100 nF. Faded parts belong to part 2.</p></figcaption>
   <div class="svgbox"><svg class="board" viewBox="-7 -7 135.5 82" role="img" aria-label="Component side of the Impulse board with part positions and wire jumpers">
 <rect class="edge" x="0" y="0" width="121.5" height="68" rx="0.4"/>
-<g class="part mcu" data-ref="U7">
+<g class="part mcu later" data-ref="U7">
 <rect class="hit" x="63.34" y="38.07" width="53.5" height="23.1" rx="0.6"/>
 <g class="body"><line x1="63.59" y1="38.32" x2="63.59" y2="60.92"/><line x1="63.59" y1="38.32" x2="116.54" y2="38.32"/><line x1="64.69" y1="40.73" x2="114.855" y2="40.73"/><line x1="64.69" y1="43.27" x2="64.69" y2="40.73"/><line x1="64.69" y1="55.97" x2="115.49" y2="55.97"/><line x1="64.69" y1="58.51" x2="64.69" y2="55.97"/><line x1="110.74" y1="45.72" x2="110.74" y2="53.52"/><line x1="110.74" y1="45.72" x2="116.54" y2="45.72"/><line x1="110.74" y1="53.52" x2="116.54" y2="53.52"/><line x1="114.855" y1="40.73" x2="115.49" y2="41.365"/><line x1="115.49" y1="41.365" x2="115.49" y2="43.27"/><line x1="115.49" y1="43.27" x2="64.69" y2="43.27"/><line x1="115.49" y1="55.97" x2="115.49" y2="58.51"/><line x1="115.49" y1="58.51" x2="64.69" y2="58.51"/><line x1="116.59" y1="38.32" x2="116.59" y2="60.92"/><line x1="116.59" y1="60.92" x2="63.59" y2="60.92"/></g>
 <circle class="drill" cx="114.22" cy="42" r="0.5"/>
@@ -186,7 +205,7 @@ table.codes tr.on td{background:var(--hl)}
 <circle class="drill" cx="9.076" cy="58.872" r="0.375"/>
 <text class="ref rs" x="11.576" y="59.522" text-anchor="middle">C11</text>
 </g>
-<g class="part cap" data-ref="C9">
+<g class="part cap later" data-ref="C9">
 <rect class="hit" x="14.5" y="2.5" width="10.5" height="4.5" rx="0.6"/>
 <g class="body"><polygon points="24.75,6.75 14.75,6.75 14.75,2.75 24.75,2.75"/></g>
 <circle class="drill" cx="23.5" cy="4.75" r="0.5"/>
@@ -205,14 +224,14 @@ table.codes tr.on td{background:var(--hl)}
 <circle class="drill" cx="6.826" cy="41.75" r="0.6"/>
 <text class="ref" x="5.951" y="47.85" text-anchor="middle">J9</text>
 </g>
-<g class="part pin" data-ref="J14">
+<g class="part pin later" data-ref="J14">
 <rect class="hit" x="43.5" y="23.45" width="4.5" height="3.6" rx="0.6"/>
 <g class="body"><line x1="44" y1="24.95" x2="47.5" y2="24.95"/><line x1="44" y1="25.55" x2="44" y2="24.95"/><line x1="47.5" y1="24.95" x2="47.5" y2="25.55"/><line x1="47.5" y1="25.55" x2="44" y2="25.55"/></g>
 <circle class="drill" cx="45.75" cy="25.25" r="0.65"/>
 <text class="ref" x="45.75" y="27.75" text-anchor="middle">J14</text>
 <text class="pin" x="45.75" y="29.35" text-anchor="middle">GND</text>
 </g>
-<g class="part zener" data-ref="D1">
+<g class="part zener later" data-ref="D1">
 <rect class="hit" x="54.45" y="47.94" width="2.5" height="9.72" rx="0.6"/>
 <g class="body"><line x1="55.7" y1="48.99" x2="55.7" y2="50.8"/><line x1="55.7" y1="56.61" x2="55.7" y2="54.8"/><line x1="56.7" y1="51.3" x2="54.7" y2="51.3"/><line x1="56.7" y1="51.4" x2="54.7" y2="51.4"/><line x1="56.7" y1="51.5" x2="54.7" y2="51.5"/><polygon points="56.7,50.8 54.7,50.8 54.7,54.8 56.7,54.8"/></g>
 <circle class="drill" cx="55.7" cy="48.99" r="0.4"/>
@@ -236,7 +255,7 @@ table.codes tr.on td{background:var(--hl)}
 <circle class="drill" cx="35.326" cy="48.542" r="0.4"/>
 <text class="ref rs" x="37.6" y="58" text-anchor="middle" transform="rotate(-90 37.6 58)">R6  10 kΩ</text>
 </g>
-<g class="part res" data-ref="R13">
+<g class="part res later" data-ref="R13">
 <rect class="hit" x="91.25" y="34.74" width="12.26" height="3" rx="0.6"/>
 <g class="body"><line x1="92.3" y1="36.24" x2="94.23" y2="36.24"/><line x1="102.46" y1="36.24" x2="100.53" y2="36.24"/><polygon points="94.23,34.99 100.53,34.99 100.53,37.49 94.23,37.49"/></g>
 <circle class="drill" cx="92.3" cy="36.24" r="0.4"/>
@@ -252,7 +271,7 @@ table.codes tr.on td{background:var(--hl)}
 <circle class="drill" cx="51.076" cy="49.872" r="0.375"/>
 <text class="ref rs" x="48.576" y="50.522" text-anchor="middle">C13</text>
 </g>
-<g class="part led" data-ref="D3">
+<g class="part led later" data-ref="D3">
 <rect class="hit" x="101.79" y="26.58" width="4.42" height="4.84" rx="0.6"/>
 <g class="body"><line x1="105.166" y1="27.5" x2="102.834" y2="27.5"/><path d="M105.166 27.5A1.9 1.9 0 1 1 102.834 27.5"/><circle cx="104" cy="29" r="1.5"/></g>
 <circle class="drill" cx="104" cy="27.73" r="0.45"/>
@@ -261,7 +280,7 @@ table.codes tr.on td{background:var(--hl)}
 <text class="ref" x="104" y="29.6" text-anchor="middle">D3</text>
 <text class="val" x="104" y="31.4" text-anchor="middle">LED</text>
 </g>
-<g class="part term" data-ref="J8">
+<g class="part term later" data-ref="J8">
 <rect class="hit" x="2.25" y="18.8" width="8.25" height="12.9" rx="0.6"/>
 <g class="body"><line x1="2.25" y1="31.7" x2="2.25" y2="29.7"/><line x1="3.5" y1="31.7" x2="2.25" y2="31.7"/><polygon points="2.75,31.2 10,31.2 10,19.3 2.75,19.3"/></g>
 <circle class="drill" cx="7" cy="28.75" r="0.6"/>
@@ -270,7 +289,7 @@ table.codes tr.on td{background:var(--hl)}
 <circle class="drill" cx="7" cy="21.75" r="0.6"/>
 <text class="ref" x="6.125" y="26.1" text-anchor="middle">J8</text>
 </g>
-<g class="part zener" data-ref="D2">
+<g class="part zener later" data-ref="D2">
 <rect class="hit" x="17.39" y="27.25" width="9.72" height="2.5" rx="0.6"/>
 <g class="body"><line x1="18.44" y1="28.5" x2="20.25" y2="28.5"/><line x1="23.55" y1="29.5" x2="23.55" y2="27.5"/><line x1="23.65" y1="29.5" x2="23.65" y2="27.5"/><line x1="23.75" y1="29.5" x2="23.75" y2="27.5"/><line x1="26.06" y1="28.5" x2="24.25" y2="28.5"/><polygon points="24.25,29.5 20.25,29.5 20.25,27.5 24.25,27.5"/></g>
 <circle class="drill" cx="26.06" cy="28.5" r="0.4"/>
@@ -278,7 +297,7 @@ table.codes tr.on td{background:var(--hl)}
 <circle class="drill" cx="18.44" cy="28.5" r="0.4"/>
 <text class="ref rs" x="27.36" y="29" text-anchor="start">D2  zener</text>
 </g>
-<g class="part res" data-ref="R14">
+<g class="part res later" data-ref="R14">
 <rect class="hit" x="78.33" y="34.24" width="12.26" height="3" rx="0.6"/>
 <g class="body"><line x1="79.38" y1="35.74" x2="81.31" y2="35.74"/><line x1="89.54" y1="35.74" x2="87.61" y2="35.74"/><polygon points="81.31,34.49 87.61,34.49 87.61,36.99 81.31,36.99"/></g>
 <circle class="drill" cx="79.38" cy="35.74" r="0.4"/>
@@ -302,7 +321,7 @@ table.codes tr.on td{background:var(--hl)}
 <circle class="drill" cx="34.326" cy="43.122" r="0.375"/>
 <text class="ref rs" x="34.826" y="40.622" text-anchor="middle" transform="rotate(-90 34.826 40.622)">C12</text>
 </g>
-<g class="part res" data-ref="R10">
+<g class="part res later" data-ref="R10">
 <rect class="hit" x="14.87" y="20" width="12.26" height="3" rx="0.6"/>
 <g class="body"><line x1="15.92" y1="21.5" x2="17.85" y2="21.5"/><line x1="26.08" y1="21.5" x2="24.15" y2="21.5"/><polygon points="24.15,22.75 17.85,22.75 17.85,20.25 24.15,20.25"/></g>
 <circle class="drill" cx="26.08" cy="21.5" r="0.4"/>
@@ -310,14 +329,14 @@ table.codes tr.on td{background:var(--hl)}
 <circle class="drill" cx="15.92" cy="21.5" r="0.4"/>
 <text class="ref rs" x="27.38" y="22" text-anchor="start">R10  1 kΩ</text>
 </g>
-<g class="part pin" data-ref="J13">
+<g class="part pin later" data-ref="J13">
 <rect class="hit" x="83.5" y="5.45" width="4.5" height="3.6" rx="0.6"/>
 <g class="body"><line x1="84" y1="6.95" x2="87.5" y2="6.95"/><line x1="84" y1="7.55" x2="84" y2="6.95"/><line x1="87.5" y1="6.95" x2="87.5" y2="7.55"/><line x1="87.5" y1="7.55" x2="84" y2="7.55"/></g>
 <circle class="drill" cx="85.75" cy="7.25" r="0.65"/>
 <text class="ref" x="85.75" y="9.75" text-anchor="middle">J13</text>
 <text class="pin" x="85.75" y="11.35" text-anchor="middle">VCC</text>
 </g>
-<g class="part res" data-ref="R11">
+<g class="part res later" data-ref="R11">
 <rect class="hit" x="22.62" y="11.25" width="12.26" height="3" rx="0.6"/>
 <g class="body"><line x1="23.67" y1="12.75" x2="25.6" y2="12.75"/><line x1="33.83" y1="12.75" x2="31.9" y2="12.75"/><polygon points="31.9,14 25.6,14 25.6,11.5 31.9,11.5"/></g>
 <circle class="drill" cx="33.83" cy="12.75" r="0.4"/>
@@ -349,7 +368,7 @@ table.codes tr.on td{background:var(--hl)}
 <text class="ref" x="25.826" y="40.222" text-anchor="middle">U4</text>
 <text class="val" x="25.826" y="42.022" text-anchor="middle">OP07</text>
 </g>
-<g class="part term" data-ref="J10">
+<g class="part term later" data-ref="J10">
 <rect class="hit" x="2.358" y="2.567" width="8.25" height="9.401" rx="0.6"/>
 <g class="body"><line x1="9.358" y1="2.567" x2="10.608" y2="2.567"/><line x1="10.608" y1="2.567" x2="10.608" y2="4.567"/><polygon points="10.108,3.067 2.858,3.067 2.858,11.468 10.108,11.468"/></g>
 <circle class="drill" cx="5.858" cy="5.517" r="0.6"/>
@@ -357,7 +376,7 @@ table.codes tr.on td{background:var(--hl)}
 <circle class="drill" cx="5.858" cy="9.017" r="0.6"/>
 <text class="ref" x="6.733" y="7.617" text-anchor="middle">J10</text>
 </g>
-<g class="part led" data-ref="D4">
+<g class="part led later" data-ref="D4">
 <rect class="hit" x="107.04" y="26.58" width="4.42" height="4.84" rx="0.6"/>
 <g class="body"><line x1="110.416" y1="27.5" x2="108.084" y2="27.5"/><path d="M110.416 27.5A1.9 1.9 0 1 1 108.084 27.5"/><circle cx="109.25" cy="29" r="1.5"/></g>
 <circle class="drill" cx="109.25" cy="27.73" r="0.45"/>
@@ -366,14 +385,14 @@ table.codes tr.on td{background:var(--hl)}
 <text class="ref" x="109.25" y="29.6" text-anchor="middle">D4</text>
 <text class="val" x="109.25" y="31.4" text-anchor="middle">LED</text>
 </g>
-<g class="part pin" data-ref="J15">
+<g class="part pin later" data-ref="J15">
 <rect class="hit" x="43.5" y="5.45" width="4.5" height="3.6" rx="0.6"/>
 <g class="body"><line x1="44" y1="6.95" x2="47.5" y2="6.95"/><line x1="44" y1="7.55" x2="44" y2="6.95"/><line x1="47.5" y1="6.95" x2="47.5" y2="7.55"/><line x1="47.5" y1="7.55" x2="44" y2="7.55"/></g>
 <circle class="drill" cx="45.75" cy="7.25" r="0.65"/>
 <text class="ref" x="45.75" y="9.75" text-anchor="middle">J15</text>
 <text class="pin" x="45.75" y="11.35" text-anchor="middle">U6 IN</text>
 </g>
-<g class="part res" data-ref="R15">
+<g class="part res later" data-ref="R15">
 <rect class="hit" x="65.33" y="34.24" width="12.26" height="3" rx="0.6"/>
 <g class="body"><line x1="66.38" y1="35.74" x2="68.31" y2="35.74"/><line x1="76.54" y1="35.74" x2="74.61" y2="35.74"/><polygon points="68.31,34.49 74.61,34.49 74.61,36.99 68.31,36.99"/></g>
 <circle class="drill" cx="66.38" cy="35.74" r="0.4"/>
@@ -397,14 +416,14 @@ table.codes tr.on td{background:var(--hl)}
 <circle class="drill" cx="58.076" cy="46.122" r="0.375"/>
 <text class="ref rs" x="58.576" y="43.622" text-anchor="middle" transform="rotate(-90 58.576 43.622)">C3</text>
 </g>
-<g class="part pin" data-ref="J16">
+<g class="part pin later" data-ref="J16">
 <rect class="hit" x="83.5" y="23.45" width="4.5" height="3.6" rx="0.6"/>
 <g class="body"><line x1="84" y1="24.95" x2="87.5" y2="24.95"/><line x1="84" y1="25.55" x2="84" y2="24.95"/><line x1="87.5" y1="24.95" x2="87.5" y2="25.55"/><line x1="87.5" y1="25.55" x2="84" y2="25.55"/></g>
 <circle class="drill" cx="85.75" cy="25.25" r="0.65"/>
 <text class="ref" x="85.75" y="27.75" text-anchor="middle">J16</text>
 <text class="pin" x="85.75" y="29.35" text-anchor="middle">GND</text>
 </g>
-<g class="part reg" data-ref="U6">
+<g class="part reg later" data-ref="U6">
 <rect class="hit" x="28.75" y="3.85" width="10.5" height="4.9" rx="0.6"/>
 <g class="body"><line x1="29" y1="5.37" x2="39" y2="5.37"/><line x1="32.15" y1="4.1" x2="32.15" y2="5.37"/><line x1="35.85" y1="4.1" x2="35.85" y2="5.37"/><polygon points="29,4.1 39,4.1 39,8.5 29,8.5"/></g>
 <circle class="drill" cx="31.46" cy="7.25" r="0.55"/>
@@ -437,7 +456,7 @@ table.codes tr.on td{background:var(--hl)}
 <circle class="drill" cx="38.656" cy="45.962" r="0.4"/>
 <text class="ref rs" x="41" y="51.04" text-anchor="middle" transform="rotate(-90 41 51.04)">R2  10 kΩ</text>
 </g>
-<g class="part res" data-ref="R12">
+<g class="part res later" data-ref="R12">
 <rect class="hit" x="4.87" y="13.5" width="12.26" height="3" rx="0.6"/>
 <g class="body"><line x1="5.92" y1="15" x2="7.85" y2="15"/><line x1="16.08" y1="15" x2="14.15" y2="15"/><polygon points="7.85,13.75 14.15,13.75 14.15,16.25 7.85,16.25"/></g>
 <circle class="drill" cx="5.92" cy="15" r="0.4"/>
@@ -495,7 +514,7 @@ table.codes tr.on td{background:var(--hl)}
 <circle class="drill" cx="113" cy="12" r="0.6"/>
 <text class="ref" x="112.125" y="16.35" text-anchor="middle">J3</text>
 </g>
-<g class="part res" data-ref="R9">
+<g class="part res later" data-ref="R9">
 <rect class="hit" x="14.87" y="23.75" width="12.26" height="3" rx="0.6"/>
 <g class="body"><line x1="15.92" y1="25.25" x2="17.85" y2="25.25"/><line x1="26.08" y1="25.25" x2="24.15" y2="25.25"/><polygon points="17.85,24 24.15,24 24.15,26.5 17.85,26.5"/></g>
 <circle class="drill" cx="15.92" cy="25.25" r="0.4"/>
@@ -520,7 +539,7 @@ table.codes tr.on td{background:var(--hl)}
 <text class="ref" x="95.75" y="13.6" text-anchor="middle">C8</text>
 <text class="val" x="95.75" y="15.4" text-anchor="middle">1µF</text>
 </g>
-<g class="part led" data-ref="D5">
+<g class="part led later" data-ref="D5">
 <rect class="hit" x="112.29" y="26.58" width="4.42" height="4.84" rx="0.6"/>
 <g class="body"><line x1="115.666" y1="27.5" x2="113.334" y2="27.5"/><path d="M115.666 27.5A1.9 1.9 0 1 1 113.334 27.5"/><circle cx="114.5" cy="29" r="1.5"/></g>
 <circle class="drill" cx="114.5" cy="27.73" r="0.45"/>
@@ -537,50 +556,72 @@ table.codes tr.on td{background:var(--hl)}
 <circle class="drill" cx="17.826" cy="48.622" r="0.4"/>
 <text class="ref rs" x="20.576" y="43.542" text-anchor="middle" transform="rotate(-90 20.576 43.542)">R5  1 kΩ</text>
 </g>
+<g class="mk">
 <rect class="band" x="34.176" y="55.472" width="2.3" height="0.6" fill="#7a4a24"/>
 <rect class="band" x="34.176" y="54.472" width="2.3" height="0.6" fill="#1a1a1a"/>
 <rect class="band" x="34.176" y="53.472" width="2.3" height="0.6" fill="#f08a24"/>
 <rect class="band" x="34.176" y="51.072" width="2.3" height="0.6" fill="#c9a13b"/>
+</g>
+<g class="mk">
 <rect class="band" x="49.426" y="52.972" width="0.6" height="2.3" fill="#7a4a24"/>
 <rect class="band" x="48.426" y="52.972" width="0.6" height="2.3" fill="#1a1a1a"/>
 <rect class="band" x="47.426" y="52.972" width="0.6" height="2.3" fill="#f08a24"/>
 <rect class="band" x="45.026" y="52.972" width="0.6" height="2.3" fill="#c9a13b"/>
+</g>
+<g class="mk later">
 <rect class="band" x="22.85" y="20.35" width="0.6" height="2.3" fill="#7a4a24"/>
 <rect class="band" x="21.85" y="20.35" width="0.6" height="2.3" fill="#1a1a1a"/>
 <rect class="band" x="20.85" y="20.35" width="0.6" height="2.3" fill="#d22d2d"/>
 <rect class="band" x="18.45" y="20.35" width="0.6" height="2.3" fill="#c9a13b"/>
+</g>
+<g class="mk later">
 <rect class="band" x="30.6" y="11.6" width="0.6" height="2.3" fill="#f08a24"/>
 <rect class="band" x="29.6" y="11.6" width="0.6" height="2.3" fill="#f08a24"/>
 <rect class="band" x="28.6" y="11.6" width="0.6" height="2.3" fill="#7a4a24"/>
 <rect class="band" x="26.2" y="11.6" width="0.6" height="2.3" fill="#c9a13b"/>
+</g>
+<g class="mk">
 <rect class="band" x="41.256" y="42.672" width="2.3" height="0.6" fill="#7a4a24"/>
 <rect class="band" x="41.256" y="43.672" width="2.3" height="0.6" fill="#1a1a1a"/>
 <rect class="band" x="41.256" y="44.672" width="2.3" height="0.6" fill="#f08a24"/>
 <rect class="band" x="41.256" y="47.072" width="2.3" height="0.6" fill="#c9a13b"/>
+</g>
+<g class="mk">
 <rect class="band" x="37.506" y="52.892" width="2.3" height="0.6" fill="#7a4a24"/>
 <rect class="band" x="37.506" y="51.892" width="2.3" height="0.6" fill="#1a1a1a"/>
 <rect class="band" x="37.506" y="50.892" width="2.3" height="0.6" fill="#f08a24"/>
 <rect class="band" x="37.506" y="48.492" width="2.3" height="0.6" fill="#c9a13b"/>
+</g>
+<g class="mk later">
 <rect class="band" x="8.55" y="13.85" width="0.6" height="2.3" fill="#d22d2d"/>
 <rect class="band" x="9.55" y="13.85" width="0.6" height="2.3" fill="#d22d2d"/>
 <rect class="band" x="10.55" y="13.85" width="0.6" height="2.3" fill="#f2d22e"/>
 <rect class="band" x="12.95" y="13.85" width="0.6" height="2.3" fill="#c9a13b"/>
+</g>
+<g class="mk">
 <rect class="band" x="27.596" y="30.472" width="0.6" height="2.3" fill="#7a4a24"/>
 <rect class="band" x="26.596" y="30.472" width="0.6" height="2.3" fill="#1a1a1a"/>
 <rect class="band" x="25.596" y="30.472" width="0.6" height="2.3" fill="#f2d22e"/>
 <rect class="band" x="23.196" y="30.472" width="0.6" height="2.3" fill="#c9a13b"/>
+</g>
+<g class="mk later">
 <rect class="band" x="18.55" y="24.1" width="0.6" height="2.3" fill="#d22d2d"/>
 <rect class="band" x="19.55" y="24.1" width="0.6" height="2.3" fill="#2f62c9"/>
 <rect class="band" x="20.55" y="24.1" width="0.6" height="2.3" fill="#d22d2d"/>
 <rect class="band" x="22.95" y="24.1" width="0.6" height="2.3" fill="#c9a13b"/>
+</g>
+<g class="mk">
 <rect class="band" x="16.676" y="55.922" width="2.3" height="0.6" fill="#7a4a24"/>
 <rect class="band" x="16.676" y="56.922" width="2.3" height="0.6" fill="#1a1a1a"/>
 <rect class="band" x="16.676" y="57.922" width="2.3" height="0.6" fill="#f2d22e"/>
 <rect class="band" x="16.676" y="60.322" width="2.3" height="0.6" fill="#c9a13b"/>
+</g>
+<g class="mk">
 <rect class="band" x="16.676" y="41.092" width="2.3" height="0.6" fill="#7a4a24"/>
 <rect class="band" x="16.676" y="42.092" width="2.3" height="0.6" fill="#1a1a1a"/>
 <rect class="band" x="16.676" y="43.092" width="2.3" height="0.6" fill="#d22d2d"/>
 <rect class="band" x="16.676" y="45.492" width="2.3" height="0.6" fill="#c9a13b"/>
+</g>
 <path class="mark" d="M24.726 34.562a1.1 1.1 0 0 0 2.2 0"/>
 <path class="mark" d="M49.806 36.812a1.1 1.1 0 0 0 2.2 0"/>
 <path class="mark" d="M24.536 49.752a1.1 1.1 0 0 0 2.2 0"/>
@@ -588,35 +629,44 @@ table.codes tr.on td{background:var(--hl)}
 <text class="pol" x="101.4" y="17.155" text-anchor="middle" font-size="2">−</text>
 <text class="pol" x="94.15" y="12.45" text-anchor="middle" font-size="2">+</text>
 <text class="pol" x="94.15" y="14.95" text-anchor="middle" font-size="2">−</text>
-<text class="pol" x="105.9" y="28.23" text-anchor="start" font-size="1.4">K</text>
-<text class="pol" x="111.15" y="28.23" text-anchor="start" font-size="1.4">K</text>
-<text class="pol" x="116.4" y="28.23" text-anchor="start" font-size="1.4">K</text>
-<text class="pol" x="54.5" y="49.49" text-anchor="end" font-size="1.4">K</text>
-<text class="pol" x="24.86" y="29" text-anchor="end" font-size="1.4">K</text>
-<text class="note" x="34" y="3.6" text-anchor="middle">metal tab</text>
-<text class="pol" x="113.59" y="50.12" text-anchor="middle" font-size="1.4">USB</text>
+<g class="mk later"><text class="pol" x="105.9" y="28.23" text-anchor="start" font-size="1.4">K</text></g>
+<g class="mk later"><text class="pol" x="111.15" y="28.23" text-anchor="start" font-size="1.4">K</text></g>
+<g class="mk later"><text class="pol" x="116.4" y="28.23" text-anchor="start" font-size="1.4">K</text></g>
+<g class="mk later"><text class="pol" x="54.5" y="49.49" text-anchor="end" font-size="1.4">K</text></g>
+<g class="mk later"><text class="pol" x="24.86" y="29" text-anchor="end" font-size="1.4">K</text></g>
+<g class="mk later"><text class="note" x="34" y="3.6" text-anchor="middle">metal tab</text>
+<text class="pol" x="113.59" y="50.12" text-anchor="middle" font-size="1.4">USB</text></g>
+<g class="part outp" data-ref="OUT"><text class="outl" x="57.3" y="49.49" text-anchor="start">OUT</text><text class="outl" x="57.3" y="57.11" text-anchor="start">GND</text></g>
+<g class="mk">
 <text class="pin" x="116.6" y="19.5" text-anchor="start">GND</text>
 <text class="pin" x="116.6" y="16" text-anchor="start">VSS −V</text>
 <text class="pin" x="116.6" y="12.5" text-anchor="start">VCC +V</text>
 <text class="term-title" x="124.1" y="15.5" text-anchor="middle" transform="rotate(90 124.1 15.5)">POWER IN</text>
+</g>
+<g class="mk">
 <text class="pin" x="10.426" y="52.75" text-anchor="start">GND</text>
 <text class="pin" x="10.426" y="49.25" text-anchor="start">SIG→U5</text>
 <text class="pin" x="10.426" y="45.75" text-anchor="start">SIG→U4</text>
 <text class="pin" x="10.426" y="42.25" text-anchor="start">VCC</text>
 <text class="term-title" x="-1.6" y="47" text-anchor="middle" transform="rotate(-90 -1.6 47)">LOAD CELL</text>
+</g>
+<g class="mk later">
 <text class="pin" x="10.6" y="29.25" text-anchor="start">VCC</text>
 <text class="pin" x="10.6" y="25.75" text-anchor="start">SIG</text>
 <text class="pin" x="10.6" y="22.25" text-anchor="start">GND</text>
 <text class="term-title" x="-1.6" y="25.25" text-anchor="middle" transform="rotate(-90 -1.6 25.25)">PROXIMITY</text>
+</g>
+<g class="mk later">
 <text class="pin" x="9.458" y="6.017" text-anchor="start">SIG</text>
 <text class="pin" x="9.458" y="9.517" text-anchor="start">GND</text>
 <text class="term-title" x="-1.6" y="7.267" text-anchor="middle" transform="rotate(-90 -1.6 7.267)">ACCEL</text>
+</g>
 <g class="part jmp" data-ref="W1"><path class="wire-hit" d="M98.855 16.455L98.4 16.91L98.4 24L96.2 24L88.4 31.8L62.2 31.8L58 36L44.8 36L44.6 36.2L44.6 45.682"/><path class="wire" d="M98.855 16.455L98.4 16.91L98.4 24L96.2 24L88.4 31.8L62.2 31.8L58 36L44.8 36L44.6 36.2L44.6 45.682"/>
 <circle class="jend" cx="98.855" cy="16.455" r="0.7"/>
 <circle class="jend" cx="44.6" cy="45.682" r="0.7"/>
 <text class="jref" x="75.3" y="31.1" text-anchor="middle">W1</text>
 </g>
-<g class="part jmp" data-ref="W2"><path class="wire-hit" d="M104.2 48.1L62.2 48.1L62.2 48"/><path class="wire" d="M104.2 48.1L62.2 48.1L62.2 48"/>
+<g class="part jmp later" data-ref="W2"><path class="wire-hit" d="M104.2 48.1L62.2 48.1L62.2 48"/><path class="wire" d="M104.2 48.1L62.2 48.1L62.2 48"/>
 <circle class="jend" cx="104.2" cy="48.1" r="0.7"/>
 <circle class="jend" cx="62.2" cy="48" r="0.7"/>
 <text class="jref" x="83.2" y="47.4" text-anchor="middle">W2</text>
@@ -635,7 +685,7 @@ table.codes tr.on td{background:var(--hl)}
 </figure>
 <figure>
   <figcaption><h2>2 · Copper side (where you solder)</h2>
-  <p>Turn the board over left-to-right. Everything is mirrored compared to drawing 1. Every pad gets solder; dark pads are the solder points. Green dashed rings are the jumper holes.</p></figcaption>
+  <p>Turn the board over left-to-right. Everything is mirrored compared to drawing 1. Every pad gets solder; dark pads are the solder points. Green dashed rings are the jumper holes. The red line is the extra wire W5 (part 1).</p></figcaption>
   <div class="svgbox"><svg class="board copper-view" viewBox="-7 -7 135.5 82" role="img" aria-label="Copper side of the Impulse board, flipped left to right">
 <rect class="edge" x="0" y="0" width="121.5" height="68" rx="0.4"/>
 <g transform="translate(121.5 0) scale(-1 1)">
@@ -935,7 +985,7 @@ table.codes tr.on td{background:var(--hl)}
 <circle class="pad" cx="9.076" cy="58.872" r="0.75"/>
 <circle class="hole" cx="9.076" cy="58.872" r="0.375"/>
 </g>
-<g class="part mcu" data-ref="U7">
+<g class="part mcu later" data-ref="U7">
 <rect class="pad" x="113.37" y="41.15" width="1.7" height="1.7" rx="0"/>
 <circle class="hole" cx="114.22" cy="42" r="0.5"/>
 <circle class="pad" cx="111.68" cy="42" r="0.85"/>
@@ -1017,7 +1067,7 @@ table.codes tr.on td{background:var(--hl)}
 <circle class="pad" cx="114.22" cy="57.24" r="0.85"/>
 <circle class="hole" cx="114.22" cy="57.24" r="0.5"/>
 </g>
-<g class="part cap" data-ref="C9">
+<g class="part cap later" data-ref="C9">
 <circle class="pad" cx="23.5" cy="4.75" r="1"/>
 <circle class="hole" cx="23.5" cy="4.75" r="0.5"/>
 <circle class="pad" cx="16" cy="4.75" r="1"/>
@@ -1033,11 +1083,11 @@ table.codes tr.on td{background:var(--hl)}
 <rect class="pad" x="5.026" y="40.85" width="3.6" height="1.8" rx="0.9"/>
 <circle class="hole" cx="6.826" cy="41.75" r="0.6"/>
 </g>
-<g class="part pin" data-ref="J14">
+<g class="part pin later" data-ref="J14">
 <circle class="pad" cx="45.75" cy="25.25" r="1.3"/>
 <circle class="hole" cx="45.75" cy="25.25" r="0.65"/>
 </g>
-<g class="part zener" data-ref="D1">
+<g class="part zener later" data-ref="D1">
 <rect class="pad" x="54.9" y="48.19" width="1.6" height="1.6" rx="0.8"/>
 <circle class="hole" cx="55.7" cy="48.99" r="0.4"/>
 <circle class="pad" cx="55.7" cy="56.61" r="0.8"/>
@@ -1055,7 +1105,7 @@ table.codes tr.on td{background:var(--hl)}
 <circle class="pad" cx="35.326" cy="48.542" r="0.8"/>
 <circle class="hole" cx="35.326" cy="48.542" r="0.4"/>
 </g>
-<g class="part res" data-ref="R13">
+<g class="part res later" data-ref="R13">
 <circle class="pad" cx="92.3" cy="36.24" r="0.8"/>
 <circle class="hole" cx="92.3" cy="36.24" r="0.4"/>
 <circle class="pad" cx="102.46" cy="36.24" r="0.8"/>
@@ -1067,13 +1117,13 @@ table.codes tr.on td{background:var(--hl)}
 <circle class="pad" cx="51.076" cy="49.872" r="0.75"/>
 <circle class="hole" cx="51.076" cy="49.872" r="0.375"/>
 </g>
-<g class="part led" data-ref="D3">
+<g class="part led later" data-ref="D3">
 <rect class="pad" x="103.1" y="26.83" width="1.8" height="1.8" rx="0"/>
 <circle class="hole" cx="104" cy="27.73" r="0.45"/>
 <circle class="pad" cx="104" cy="30.27" r="0.9"/>
 <circle class="hole" cx="104" cy="30.27" r="0.45"/>
 </g>
-<g class="part term" data-ref="J8">
+<g class="part term later" data-ref="J8">
 <rect class="pad" x="5.2" y="27.85" width="3.6" height="1.8" rx="0.9"/>
 <circle class="hole" cx="7" cy="28.75" r="0.6"/>
 <rect class="pad" x="5.2" y="24.35" width="3.6" height="1.8" rx="0.9"/>
@@ -1081,13 +1131,13 @@ table.codes tr.on td{background:var(--hl)}
 <rect class="pad" x="5.2" y="20.85" width="3.6" height="1.8" rx="0.9"/>
 <circle class="hole" cx="7" cy="21.75" r="0.6"/>
 </g>
-<g class="part zener" data-ref="D2">
+<g class="part zener later" data-ref="D2">
 <rect class="pad" x="25.26" y="27.7" width="1.6" height="1.6" rx="0.8"/>
 <circle class="hole" cx="26.06" cy="28.5" r="0.4"/>
 <circle class="pad" cx="18.44" cy="28.5" r="0.8"/>
 <circle class="hole" cx="18.44" cy="28.5" r="0.4"/>
 </g>
-<g class="part res" data-ref="R14">
+<g class="part res later" data-ref="R14">
 <circle class="pad" cx="79.38" cy="35.74" r="0.8"/>
 <circle class="hole" cx="79.38" cy="35.74" r="0.4"/>
 <circle class="pad" cx="89.54" cy="35.74" r="0.8"/>
@@ -1105,17 +1155,17 @@ table.codes tr.on td{background:var(--hl)}
 <circle class="pad" cx="34.326" cy="43.122" r="0.75"/>
 <circle class="hole" cx="34.326" cy="43.122" r="0.375"/>
 </g>
-<g class="part res" data-ref="R10">
+<g class="part res later" data-ref="R10">
 <circle class="pad" cx="26.08" cy="21.5" r="0.8"/>
 <circle class="hole" cx="26.08" cy="21.5" r="0.4"/>
 <circle class="pad" cx="15.92" cy="21.5" r="0.8"/>
 <circle class="hole" cx="15.92" cy="21.5" r="0.4"/>
 </g>
-<g class="part pin" data-ref="J13">
+<g class="part pin later" data-ref="J13">
 <circle class="pad" cx="85.75" cy="7.25" r="1.3"/>
 <circle class="hole" cx="85.75" cy="7.25" r="0.65"/>
 </g>
-<g class="part res" data-ref="R11">
+<g class="part res later" data-ref="R11">
 <circle class="pad" cx="33.83" cy="12.75" r="0.8"/>
 <circle class="hole" cx="33.83" cy="12.75" r="0.4"/>
 <circle class="pad" cx="23.67" cy="12.75" r="0.8"/>
@@ -1145,23 +1195,23 @@ table.codes tr.on td{background:var(--hl)}
 <circle class="pad" cx="29.636" cy="35.812" r="0.8"/>
 <circle class="hole" cx="29.636" cy="35.812" r="0.4"/>
 </g>
-<g class="part term" data-ref="J10">
+<g class="part term later" data-ref="J10">
 <rect class="pad" x="4.058" y="4.618" width="3.6" height="1.8" rx="0.9"/>
 <circle class="hole" cx="5.858" cy="5.517" r="0.6"/>
 <rect class="pad" x="4.058" y="8.118" width="3.6" height="1.8" rx="0.9"/>
 <circle class="hole" cx="5.858" cy="9.017" r="0.6"/>
 </g>
-<g class="part led" data-ref="D4">
+<g class="part led later" data-ref="D4">
 <rect class="pad" x="108.35" y="26.83" width="1.8" height="1.8" rx="0"/>
 <circle class="hole" cx="109.25" cy="27.73" r="0.45"/>
 <circle class="pad" cx="109.25" cy="30.27" r="0.9"/>
 <circle class="hole" cx="109.25" cy="30.27" r="0.45"/>
 </g>
-<g class="part pin" data-ref="J15">
+<g class="part pin later" data-ref="J15">
 <circle class="pad" cx="45.75" cy="7.25" r="1.3"/>
 <circle class="hole" cx="45.75" cy="7.25" r="0.65"/>
 </g>
-<g class="part res" data-ref="R15">
+<g class="part res later" data-ref="R15">
 <circle class="pad" cx="66.38" cy="35.74" r="0.8"/>
 <circle class="hole" cx="66.38" cy="35.74" r="0.4"/>
 <circle class="pad" cx="76.54" cy="35.74" r="0.8"/>
@@ -1179,11 +1229,11 @@ table.codes tr.on td{background:var(--hl)}
 <circle class="pad" cx="58.076" cy="46.122" r="0.75"/>
 <circle class="hole" cx="58.076" cy="46.122" r="0.375"/>
 </g>
-<g class="part pin" data-ref="J16">
+<g class="part pin later" data-ref="J16">
 <circle class="pad" cx="85.75" cy="25.25" r="1.3"/>
 <circle class="hole" cx="85.75" cy="25.25" r="0.65"/>
 </g>
-<g class="part reg" data-ref="U6">
+<g class="part reg later" data-ref="U6">
 <rect class="pad" x="30.507" y="6.25" width="1.905" height="2" rx="0"/>
 <circle class="hole" cx="31.46" cy="7.25" r="0.55"/>
 <rect class="pad" x="33.047" y="6.25" width="1.905" height="2" rx="0.953"/>
@@ -1215,7 +1265,7 @@ table.codes tr.on td{background:var(--hl)}
 <circle class="pad" cx="38.656" cy="45.962" r="0.8"/>
 <circle class="hole" cx="38.656" cy="45.962" r="0.4"/>
 </g>
-<g class="part res" data-ref="R12">
+<g class="part res later" data-ref="R12">
 <circle class="pad" cx="5.92" cy="15" r="0.8"/>
 <circle class="hole" cx="5.92" cy="15" r="0.4"/>
 <circle class="pad" cx="16.08" cy="15" r="0.8"/>
@@ -1267,7 +1317,7 @@ table.codes tr.on td{background:var(--hl)}
 <rect class="pad" x="111.2" y="11.1" width="3.6" height="1.8" rx="0.9"/>
 <circle class="hole" cx="113" cy="12" r="0.6"/>
 </g>
-<g class="part res" data-ref="R9">
+<g class="part res later" data-ref="R9">
 <circle class="pad" cx="15.92" cy="25.25" r="0.8"/>
 <circle class="hole" cx="15.92" cy="25.25" r="0.4"/>
 <circle class="pad" cx="26.08" cy="25.25" r="0.8"/>
@@ -1285,7 +1335,7 @@ table.codes tr.on td{background:var(--hl)}
 <circle class="pad" cx="95.75" cy="14.25" r="0.8"/>
 <circle class="hole" cx="95.75" cy="14.25" r="0.4"/>
 </g>
-<g class="part led" data-ref="D5">
+<g class="part led later" data-ref="D5">
 <rect class="pad" x="113.6" y="26.83" width="1.8" height="1.8" rx="0"/>
 <circle class="hole" cx="114.5" cy="27.73" r="0.45"/>
 <circle class="pad" cx="114.5" cy="30.27" r="0.9"/>
@@ -1305,7 +1355,7 @@ table.codes tr.on td{background:var(--hl)}
 <circle class="hole" cx="44.6" cy="45.682" r="0.15"/>
 <circle class="jring" cx="44.6" cy="45.682" r="1.1"/>
 </g>
-<g class="part jmp" data-ref="W2">
+<g class="part jmp later" data-ref="W2">
 <circle class="pad" cx="104.2" cy="48.1" r="0.3"/>
 <circle class="hole" cx="104.2" cy="48.1" r="0.15"/>
 <circle class="jring" cx="104.2" cy="48.1" r="1.1"/>
@@ -1329,61 +1379,63 @@ table.codes tr.on td{background:var(--hl)}
 <circle class="hole" cx="30" cy="45.4" r="0.15"/>
 <circle class="jring" cx="30" cy="45.4" r="1.1"/>
 </g>
+<g class="part jmp bodge" data-ref="W5"><path class="wire-hit" d="M29.446 53.542L31.646 52.242L31.836 39.652L29.636 38.352"/><path class="bwire" d="M29.446 53.542L31.646 52.242L31.836 39.652L29.636 38.352"/><circle class="bend" cx="29.446" cy="53.542" r="1.2"/><circle class="bend" cx="29.636" cy="38.352" r="1.2"/></g>
 </g>
+<g class="part jmp bodge" data-ref="W5"><text class="bref" x="88.954" y="47.447" text-anchor="middle" transform="rotate(-90 88.954 47.447)">W5</text></g>
 <g class="part" data-ref="C11"><text class="ref cu-ref" x="109.924" y="57.572" text-anchor="middle">C11</text></g>
-<g class="part" data-ref="U7"><text class="ref cu-ref" x="31.41" y="50.32" text-anchor="middle">U7</text></g>
-<g class="part" data-ref="C9"><text class="ref cu-ref" x="101.75" y="3.45" text-anchor="middle">C9</text></g>
+<g class="part later" data-ref="U7"><text class="ref cu-ref" x="31.41" y="50.32" text-anchor="middle">U7</text></g>
+<g class="part later" data-ref="C9"><text class="ref cu-ref" x="101.75" y="3.45" text-anchor="middle">C9</text></g>
 <g class="part" data-ref="J9"><text class="ref cu-ref" x="116.574" y="47" text-anchor="middle" transform="rotate(-90 116.574 47)">J9</text></g>
-<g class="part" data-ref="J14"><text class="ref cu-ref" x="75.75" y="27.85" text-anchor="middle">J14</text></g>
-<g class="part" data-ref="D1"><text class="ref cu-ref" x="67.7" y="52.8" text-anchor="middle" transform="rotate(-90 67.7 52.8)">D1</text></g>
+<g class="part later" data-ref="J14"><text class="ref cu-ref" x="75.75" y="27.85" text-anchor="middle">J14</text></g>
+<g class="part later" data-ref="D1"><text class="ref cu-ref" x="67.7" y="52.8" text-anchor="middle" transform="rotate(-90 67.7 52.8)">D1</text></g>
 <g class="part" data-ref="C4"><text class="ref cu-ref" x="96.924" y="45.822" text-anchor="middle">C4</text></g>
 <g class="part" data-ref="R6"><text class="ref cu-ref" x="88.074" y="53.622" text-anchor="middle" transform="rotate(-90 88.074 53.622)">R6</text></g>
-<g class="part" data-ref="R13"><text class="ref cu-ref" x="24.12" y="34.94" text-anchor="middle">R13</text></g>
+<g class="part later" data-ref="R13"><text class="ref cu-ref" x="24.12" y="34.94" text-anchor="middle">R13</text></g>
 <g class="part" data-ref="C13"><text class="ref cu-ref" x="72.924" y="48.572" text-anchor="middle">C13</text></g>
-<g class="part" data-ref="D3"><text class="ref cu-ref" x="19.4" y="29" text-anchor="middle" transform="rotate(-90 19.4 29)">D3</text></g>
-<g class="part" data-ref="J8"><text class="ref cu-ref" x="116.4" y="25.25" text-anchor="middle" transform="rotate(-90 116.4 25.25)">J8</text></g>
-<g class="part" data-ref="D2"><text class="ref cu-ref" x="99.25" y="27.2" text-anchor="middle">D2</text></g>
-<g class="part" data-ref="R14"><text class="ref cu-ref" x="37.04" y="34.44" text-anchor="middle">R14</text></g>
+<g class="part later" data-ref="D3"><text class="ref cu-ref" x="19.4" y="29" text-anchor="middle" transform="rotate(-90 19.4 29)">D3</text></g>
+<g class="part later" data-ref="J8"><text class="ref cu-ref" x="116.4" y="25.25" text-anchor="middle" transform="rotate(-90 116.4 25.25)">J8</text></g>
+<g class="part later" data-ref="D2"><text class="ref cu-ref" x="99.25" y="27.2" text-anchor="middle">D2</text></g>
+<g class="part later" data-ref="R14"><text class="ref cu-ref" x="37.04" y="34.44" text-anchor="middle">R14</text></g>
 <g class="part" data-ref="R8"><text class="ref cu-ref" x="73.924" y="52.822" text-anchor="middle">R8</text></g>
 <g class="part" data-ref="C12"><text class="ref cu-ref" x="89.074" y="40.622" text-anchor="middle" transform="rotate(-90 89.074 40.622)">C12</text></g>
-<g class="part" data-ref="R10"><text class="ref cu-ref" x="100.5" y="20.2" text-anchor="middle">R10</text></g>
-<g class="part" data-ref="J13"><text class="ref cu-ref" x="35.75" y="9.85" text-anchor="middle">J13</text></g>
-<g class="part" data-ref="R11"><text class="ref cu-ref" x="92.75" y="11.45" text-anchor="middle">R11</text></g>
+<g class="part later" data-ref="R10"><text class="ref cu-ref" x="100.5" y="20.2" text-anchor="middle">R10</text></g>
+<g class="part later" data-ref="J13"><text class="ref cu-ref" x="35.75" y="9.85" text-anchor="middle">J13</text></g>
+<g class="part later" data-ref="R11"><text class="ref cu-ref" x="92.75" y="11.45" text-anchor="middle">R11</text></g>
 <g class="part" data-ref="C7"><text class="ref cu-ref" x="20.4" y="17.705" text-anchor="middle" transform="rotate(-90 20.4 17.705)">C7</text></g>
 <g class="part" data-ref="U4"><text class="ref cu-ref" x="95.674" y="40.322" text-anchor="middle">U4</text></g>
-<g class="part" data-ref="J10"><text class="ref cu-ref" x="117.542" y="7.267" text-anchor="middle" transform="rotate(-90 117.542 7.267)">J10</text></g>
-<g class="part" data-ref="D4"><text class="ref cu-ref" x="14.15" y="29" text-anchor="middle" transform="rotate(-90 14.15 29)">D4</text></g>
-<g class="part" data-ref="J15"><text class="ref cu-ref" x="75.75" y="9.85" text-anchor="middle">J15</text></g>
-<g class="part" data-ref="R15"><text class="ref cu-ref" x="50.04" y="34.44" text-anchor="middle">R15</text></g>
+<g class="part later" data-ref="J10"><text class="ref cu-ref" x="117.542" y="7.267" text-anchor="middle" transform="rotate(-90 117.542 7.267)">J10</text></g>
+<g class="part later" data-ref="D4"><text class="ref cu-ref" x="14.15" y="29" text-anchor="middle" transform="rotate(-90 14.15 29)">D4</text></g>
+<g class="part later" data-ref="J15"><text class="ref cu-ref" x="75.75" y="9.85" text-anchor="middle">J15</text></g>
+<g class="part later" data-ref="R15"><text class="ref cu-ref" x="50.04" y="34.44" text-anchor="middle">R15</text></g>
 <g class="part" data-ref="R3"><text class="ref cu-ref" x="80.994" y="45.122" text-anchor="middle" transform="rotate(-90 80.994 45.122)">R3</text></g>
 <g class="part" data-ref="C3"><text class="ref cu-ref" x="65.324" y="43.622" text-anchor="middle" transform="rotate(-90 65.324 43.622)">C3</text></g>
-<g class="part" data-ref="J16"><text class="ref cu-ref" x="35.75" y="27.85" text-anchor="middle">J16</text></g>
-<g class="part" data-ref="U6"><text class="ref cu-ref" x="87.5" y="5.95" text-anchor="middle">U6</text></g>
+<g class="part later" data-ref="J16"><text class="ref cu-ref" x="35.75" y="27.85" text-anchor="middle">J16</text></g>
+<g class="part later" data-ref="U6"><text class="ref cu-ref" x="87.5" y="5.95" text-anchor="middle">U6</text></g>
 <g class="part" data-ref="U1"><text class="ref cu-ref" x="70.594" y="42.572" text-anchor="middle">U1</text></g>
 <g class="part" data-ref="R2"><text class="ref cu-ref" x="84.744" y="51.042" text-anchor="middle" transform="rotate(-90 84.744 51.042)">R2</text></g>
-<g class="part" data-ref="R12"><text class="ref cu-ref" x="110.5" y="13.7" text-anchor="middle">R12</text></g>
+<g class="part later" data-ref="R12"><text class="ref cu-ref" x="110.5" y="13.7" text-anchor="middle">R12</text></g>
 <g class="part" data-ref="C10"><text class="ref cu-ref" x="91.074" y="56.372" text-anchor="middle" transform="rotate(-90 91.074 56.372)">C10</text></g>
 <g class="part" data-ref="U5"><text class="ref cu-ref" x="95.864" y="55.512" text-anchor="middle">U5</text></g>
 <g class="part" data-ref="R1"><text class="ref cu-ref" x="70.674" y="31.072" text-anchor="middle">R1</text></g>
 <g class="part" data-ref="R4"><text class="ref cu-ref" x="95.754" y="30.322" text-anchor="middle">R4</text></g>
 <g class="part" data-ref="J3"><text class="ref cu-ref" x="10.4" y="15.5" text-anchor="middle" transform="rotate(-90 10.4 15.5)">J3</text></g>
-<g class="part" data-ref="R9"><text class="ref cu-ref" x="100.5" y="23.95" text-anchor="middle">R9</text></g>
+<g class="part later" data-ref="R9"><text class="ref cu-ref" x="100.5" y="23.95" text-anchor="middle">R9</text></g>
 <g class="part" data-ref="R7"><text class="ref cu-ref" x="105.574" y="58.372" text-anchor="middle" transform="rotate(-90 105.574 58.372)">R7</text></g>
 <g class="part" data-ref="C8"><text class="ref cu-ref" x="27.65" y="13" text-anchor="middle" transform="rotate(-90 27.65 13)">C8</text></g>
-<g class="part" data-ref="D5"><text class="ref cu-ref" x="8.9" y="29" text-anchor="middle" transform="rotate(-90 8.9 29)">D5</text></g>
+<g class="part later" data-ref="D5"><text class="ref cu-ref" x="8.9" y="29" text-anchor="middle" transform="rotate(-90 8.9 29)">D5</text></g>
 <g class="part" data-ref="R5"><text class="ref cu-ref" x="105.574" y="43.542" text-anchor="middle" transform="rotate(-90 105.574 43.542)">R5</text></g>
 <g class="part jmp" data-ref="W1"><text class="jref cu-ref" x="22.645" y="14.955" text-anchor="middle">W1</text></g>
 <g class="part jmp" data-ref="W1"><text class="jref cu-ref" x="76.9" y="44.182" text-anchor="middle">W1</text></g>
-<g class="part jmp" data-ref="W2"><text class="jref cu-ref" x="17.3" y="46.6" text-anchor="middle">W2</text></g>
-<g class="part jmp" data-ref="W2"><text class="jref cu-ref" x="59.3" y="46.5" text-anchor="middle">W2</text></g>
+<g class="part jmp later" data-ref="W2"><text class="jref cu-ref" x="17.3" y="46.6" text-anchor="middle">W2</text></g>
+<g class="part jmp later" data-ref="W2"><text class="jref cu-ref" x="59.3" y="46.5" text-anchor="middle">W2</text></g>
 <g class="part jmp" data-ref="W3"><text class="jref cu-ref" x="62.722" y="29.122" text-anchor="middle">W3</text></g>
 <g class="part jmp" data-ref="W3"><text class="jref cu-ref" x="43.8" y="5.8" text-anchor="middle">W3</text></g>
 <g class="part jmp" data-ref="W4"><text class="jref cu-ref" x="101.174" y="45.622" text-anchor="middle">W4</text></g>
 <g class="part jmp" data-ref="W4"><text class="jref cu-ref" x="91.5" y="43.9" text-anchor="middle">W4</text></g>
-<text class="pinno" x="8.68" y="40.7" text-anchor="start">1</text>
-<text class="pinno" x="100.884" y="34.512" text-anchor="start">1</text>
-<text class="pinno" x="75.804" y="36.762" text-anchor="start">1</text>
-<text class="pinno" x="101.074" y="49.702" text-anchor="start">1</text>
+<g class="mk later"><text class="pinno" x="8.68" y="40.7" text-anchor="start">1</text></g>
+<g class="mk"><text class="pinno" x="100.884" y="34.512" text-anchor="start">1</text></g>
+<g class="mk"><text class="pinno" x="75.804" y="36.762" text-anchor="start">1</text></g>
+<g class="mk"><text class="pinno" x="101.074" y="49.702" text-anchor="start">1</text></g>
 <text class="note" x="60.75" y="-2.2" text-anchor="middle">board flipped left-to-right: the power header J3 is now on the LEFT</text>
 </svg></div>
 </figure>
@@ -1393,34 +1445,41 @@ table.codes tr.on td{background:var(--hl)}
 <section>
   <h2>Build order</h2>
   <p class="lead">Wire jumpers first, then the lowest parts, so the board lies flat while you solder. Tick each step; the ticks stay in this browser only.</p>
+  <h3 class="phase">Part 1 · op-amp section (now)</h3>
   <ol class="steps">
 <li class="step" data-ref="W1"><input type="checkbox" id="s1"><label for="s1"><span class="sref">W1</span><span class="swhat">Wire jumper VSS (−V), about 82 mm</span><span class="snote">Insulated solid wire on the component side. Lay it flat along the dashed route in drawing 1, push both ends through the jumper holes and solder them on the copper side.</span></label></li>
-<li class="step" data-ref="W2"><input type="checkbox" id="s2"><label for="s2"><span class="sref">W2</span><span class="swhat">Wire jumper 5V_Prox_out, about 48 mm</span><span class="snote">Insulated solid wire on the component side. Lay it flat along the dashed route in drawing 1, push both ends through the jumper holes and solder them on the copper side. It runs under the Blue Pill (U7), so it must be insulated and lie flat.</span></label></li>
-<li class="step" data-ref="W3"><input type="checkbox" id="s3"><label for="s3"><span class="sref">W3</span><span class="swhat">Wire jumper VCC (+V), about 43 mm</span><span class="snote">Insulated solid wire on the component side. Lay it flat along the dashed route in drawing 1, push both ends through the jumper holes and solder them on the copper side.</span></label></li>
-<li class="step" data-ref="W4"><input type="checkbox" id="s4"><label for="s4"><span class="sref">W4</span><span class="swhat">Wire jumper GND, about 20 mm</span><span class="snote">Insulated solid wire on the component side. Lay it flat along the dashed route in drawing 1, push both ends through the jumper holes and solder them on the copper side.</span></label></li>
-<li class="step" data-ref="R11"><input type="checkbox" id="s5"><label for="s5"><span class="sref">R11</span><span class="swhat">Resistor 330 Ω</span><span class="snote">No polarity.</span><span class="rcode"><span class="rrow"><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="orange orange brown gold"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#d8c39a"/><rect x="27" y="3" width="4.5" height="18" fill="#f08a24"/><rect x="35" y="3" width="4.5" height="18" fill="#f08a24"/><rect x="43" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="66" y="3" width="4.5" height="18" fill="#c9a13b"/></svg><span class="rtxt">orange · orange · brown · gold</span><span class="rkind">4-band 5 %</span></span><span class="rrow"><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="orange orange black black brown"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#7fa7c8"/><rect x="26" y="3" width="4.5" height="18" fill="#f08a24"/><rect x="33" y="3" width="4.5" height="18" fill="#f08a24"/><rect x="40" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="47" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="66" y="3" width="4.5" height="18" fill="#7a4a24"/></svg><span class="rtxt">orange · orange · black · black · brown</span><span class="rkind">5-band 1 %</span></span></span></label></li>
-<li class="step" data-ref="R5 R10"><input type="checkbox" id="s6"><label for="s6"><span class="sref">R5, R10</span><span class="swhat">Resistor 1 kΩ × 2</span><span class="snote">No polarity.</span><span class="rcode"><span class="rrow"><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="brown black red gold"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#d8c39a"/><rect x="27" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="35" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="43" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="66" y="3" width="4.5" height="18" fill="#c9a13b"/></svg><span class="rtxt">brown · black · red · gold</span><span class="rkind">4-band 5 %</span></span><span class="rrow"><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="brown black black brown brown"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#7fa7c8"/><rect x="26" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="33" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="40" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="47" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="66" y="3" width="4.5" height="18" fill="#7a4a24"/></svg><span class="rtxt">brown · black · black · brown · brown</span><span class="rkind">5-band 1 %</span></span></span></label></li>
-<li class="step" data-ref="R9"><input type="checkbox" id="s7"><label for="s7"><span class="sref">R9</span><span class="swhat">Resistor 2.6 kΩ</span><span class="snote">No polarity. 2.6 kΩ is not a standard value; the nearest 1 % part is 2.61 kΩ. Measure it before you solder.</span><span class="rcode"><span class="rrow"><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="red blue red gold"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#d8c39a"/><rect x="27" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="35" y="3" width="4.5" height="18" fill="#2f62c9"/><rect x="43" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="66" y="3" width="4.5" height="18" fill="#c9a13b"/></svg><span class="rtxt">red · blue · red · gold</span><span class="rkind">4-band 5 %</span></span><span class="rrow"><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="red blue black brown brown"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#7fa7c8"/><rect x="26" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="33" y="3" width="4.5" height="18" fill="#2f62c9"/><rect x="40" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="47" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="66" y="3" width="4.5" height="18" fill="#7a4a24"/></svg><span class="rtxt">red · blue · black · brown · brown</span><span class="rkind">5-band 1 %</span></span></span></label></li>
-<li class="step" data-ref="R2 R3 R6 R8"><input type="checkbox" id="s8"><label for="s8"><span class="sref">R2…R8</span><span class="swhat">Resistor 10 kΩ × 4</span><span class="snote">No polarity. <span class="mono">(R2, R3, R6, R8)</span></span><span class="rcode"><span class="rrow"><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="brown black orange gold"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#d8c39a"/><rect x="27" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="35" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="43" y="3" width="4.5" height="18" fill="#f08a24"/><rect x="66" y="3" width="4.5" height="18" fill="#c9a13b"/></svg><span class="rtxt">brown · black · orange · gold</span><span class="rkind">4-band 5 %</span></span><span class="rrow"><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="brown black black red brown"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#7fa7c8"/><rect x="26" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="33" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="40" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="47" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="66" y="3" width="4.5" height="18" fill="#7a4a24"/></svg><span class="rtxt">brown · black · black · red · brown</span><span class="rkind">5-band 1 %</span></span></span></label></li>
-<li class="step" data-ref="R4 R7"><input type="checkbox" id="s9"><label for="s9"><span class="sref">R4, R7</span><span class="swhat">Resistor 100 kΩ × 2</span><span class="snote">No polarity.</span><span class="rcode"><span class="rrow"><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="brown black yellow gold"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#d8c39a"/><rect x="27" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="35" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="43" y="3" width="4.5" height="18" fill="#f2d22e"/><rect x="66" y="3" width="4.5" height="18" fill="#c9a13b"/></svg><span class="rtxt">brown · black · yellow · gold</span><span class="rkind">4-band 5 %</span></span><span class="rrow"><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="brown black black orange brown"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#7fa7c8"/><rect x="26" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="33" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="40" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="47" y="3" width="4.5" height="18" fill="#f08a24"/><rect x="66" y="3" width="4.5" height="18" fill="#7a4a24"/></svg><span class="rtxt">brown · black · black · orange · brown</span><span class="rkind">5-band 1 %</span></span></span></label></li>
-<li class="step" data-ref="R12"><input type="checkbox" id="s10"><label for="s10"><span class="sref">R12</span><span class="swhat">Resistor 220 kΩ</span><span class="snote">No polarity.</span><span class="rcode"><span class="rrow"><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="red red yellow gold"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#d8c39a"/><rect x="27" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="35" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="43" y="3" width="4.5" height="18" fill="#f2d22e"/><rect x="66" y="3" width="4.5" height="18" fill="#c9a13b"/></svg><span class="rtxt">red · red · yellow · gold</span><span class="rkind">4-band 5 %</span></span><span class="rrow"><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="red red black orange brown"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#7fa7c8"/><rect x="26" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="33" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="40" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="47" y="3" width="4.5" height="18" fill="#f08a24"/><rect x="66" y="3" width="4.5" height="18" fill="#7a4a24"/></svg><span class="rtxt">red · red · black · orange · brown</span><span class="rkind">5-band 1 %</span></span></span></label></li>
-<li class="step pol-row" data-ref="R13 R14 R15"><input type="checkbox" id="s11"><label for="s11"><span class="sref">R13, R14, R15</span><span class="swhat">LED resistor, value not set</span><span class="snote">The KiCad file has no value for these (&quot;R&quot;). Ask for the value before you solder them. No polarity.</span></label></li>
-<li class="step pol-row" data-ref="D1 D2"><input type="checkbox" id="s12"><label for="s12"><span class="sref">D1, D2</span><span class="swhat">Zener diode, DO-35 × 2</span><span class="snote">POLARIZED. Cathode band (K) at the hole with the orange ring (pad 1). D1: upper hole. D2: right hole. The zener voltage is not set in the KiCad file; ask which one to use.</span></label></li>
-<li class="step" data-ref="C3 C4 C10 C11 C12 C13"><input type="checkbox" id="s13"><label for="s13"><span class="sref">C3…C13</span><span class="swhat">Capacitor 100 nF × 6</span><span class="snote">No polarity. 5 mm lead spacing. <span class="mono">(C3, C4, C10, C11, C12, C13)</span></span></label></li>
-<li class="step pol-row" data-ref="U1 U4 U5"><input type="checkbox" id="s14"><label for="s14"><span class="sref">U1, U4, U5</span><span class="swhat">8-pin DIP socket × 3 (for OP07)</span><span class="snote">Solder the sockets, not the chips. Notch points up, toward the top board edge. Pin 1 is the top-left hole (orange ring).</span></label></li>
-<li class="step pol-row" data-ref="D3 D4 D5"><input type="checkbox" id="s15"><label for="s15"><span class="sref">D3, D4, D5</span><span class="swhat">LED 3 mm × 3</span><span class="snote">POLARIZED. Cathode (K, short lead, flat side) in the UPPER hole (square pad, orange ring). Anode (long lead) in the lower hole.</span></label></li>
-<li class="step" data-ref="C9"><input type="checkbox" id="s16"><label for="s16"><span class="sref">C9</span><span class="swhat">Capacitor 47 µF, 7.5 mm pitch</span><span class="snote">No polarity in the design (box-type footprint, 10 × 4 mm).</span></label></li>
-<li class="step pol-row" data-ref="C7"><input type="checkbox" id="s17"><label for="s17"><span class="sref">C7</span><span class="swhat">Electrolytic capacitor 1 µF</span><span class="snote">POLARIZED. Long lead (+) in the LOWER hole (to GND). Stripe (−) in the upper hole (to VSS, the negative rail).</span></label></li>
-<li class="step pol-row" data-ref="C8"><input type="checkbox" id="s18"><label for="s18"><span class="sref">C8</span><span class="swhat">Electrolytic capacitor 1 µF</span><span class="snote">POLARIZED. Long lead (+) in the UPPER hole (to VCC). Stripe (−) in the lower hole (to GND). C8 is the other way round from C7.</span></label></li>
-<li class="step pol-row" data-ref="R1"><input type="checkbox" id="s19"><label for="s19"><span class="sref">R1</span><span class="swhat">Trimmer 1 kΩ, Bourns 3296W</span><span class="snote">Adjustment screw at the left, over pin 1 (orange ring). This trimmer sets the U1 offset (OP07 pins 1 and 8).</span></label></li>
-<li class="step" data-ref="J13 J14 J15 J16"><input type="checkbox" id="s20"><label for="s20"><span class="sref">J13…J16</span><span class="swhat">Single pins Ø1.3 mm × 4</span><span class="snote">J13 = VCC, J16 = GND, J15 = U6 (LM317) input, J14 = GND. The four pins form a 40 × 18 mm rectangle. <span class="mono">(J13, J14, J15, J16)</span></span></label></li>
-<li class="step pol-row" data-ref="U6"><input type="checkbox" id="s21"><label for="s21"><span class="sref">U6</span><span class="swhat">LM317, TO-220 upright</span><span class="snote">Metal tab toward the TOP board edge, printed face toward the board centre. Pin 1 (ADJ) is the left hole.</span></label></li>
-<li class="step" data-ref="J3"><input type="checkbox" id="s22"><label for="s22"><span class="sref">J3</span><span class="swhat">Pluggable header 3-pin, 3.5 mm (power in)</span><span class="snote">Phoenix MCV 1,5 or similar. Match the body outline in drawing 1: the wider side of the body faces LEFT. Pins: 1 GND, 2 VSS −V, 3 VCC +V.</span></label></li>
-<li class="step" data-ref="J9"><input type="checkbox" id="s23"><label for="s23"><span class="sref">J9</span><span class="swhat">Pluggable header 4-pin, 3.5 mm (load cell)</span><span class="snote">Phoenix MCV 1,5 or similar. Match the body outline in drawing 1: the wider side of the body faces LEFT. Pins: 1 GND, 2 SIG→U5, 3 SIG→U4, 4 VCC.</span></label></li>
-<li class="step" data-ref="J8"><input type="checkbox" id="s24"><label for="s24"><span class="sref">J8</span><span class="swhat">Pluggable header 3-pin, 3.5 mm (proximity)</span><span class="snote">Phoenix MCV 1,5 or similar. Match the body outline in drawing 1: the wider side of the body faces LEFT. Pins: 1 VCC, 2 SIG, 3 GND.</span></label></li>
-<li class="step" data-ref="J10"><input type="checkbox" id="s25"><label for="s25"><span class="sref">J10</span><span class="swhat">Pluggable header 2-pin, 3.5 mm (accel)</span><span class="snote">Phoenix MCV 1,5 or similar. Match the body outline in drawing 1: the wider side of the body faces RIGHT. Pins: 1 SIG, 2 GND.</span></label></li>
-<li class="step pol-row" data-ref="U7"><input type="checkbox" id="s26"><label for="s26"><span class="sref">U7</span><span class="swhat">Blue Pill (STM32F103), on 2 × 20 female headers</span><span class="snote">USB connector at the RIGHT end, toward the board edge. Solder the female headers to the board and plug the Blue Pill in. Jumper W2 runs under it.</span></label></li>
-<li class="step pol-row" data-ref="U1 U4 U5"><input type="checkbox" id="s27"><label for="s27"><span class="sref">U1, U4, U5</span><span class="swhat">OP07 × 3, into the sockets</span><span class="snote">Do this last, after the checks. Notch up, same as the sockets. Pin 1 dot at top left.</span></label></li>
+<li class="step" data-ref="W3"><input type="checkbox" id="s2"><label for="s2"><span class="sref">W3</span><span class="swhat">Wire jumper VCC (+V), about 43 mm</span><span class="snote">Insulated solid wire on the component side. Lay it flat along the dashed route in drawing 1, push both ends through the jumper holes and solder them on the copper side.</span></label></li>
+<li class="step" data-ref="W4"><input type="checkbox" id="s3"><label for="s3"><span class="sref">W4</span><span class="swhat">Wire jumper GND, about 20 mm</span><span class="snote">Insulated solid wire on the component side. Lay it flat along the dashed route in drawing 1, push both ends through the jumper holes and solder them on the copper side.</span></label></li>
+<li class="step" data-ref="R5"><input type="checkbox" id="s4"><label for="s4"><span class="sref">R5</span><span class="swhat">Resistor 1 kΩ</span><span class="snote">No polarity.</span><span class="rcode"><span class="rrow"><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="brown black red gold"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#d8c39a"/><rect x="27" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="35" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="43" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="66" y="3" width="4.5" height="18" fill="#c9a13b"/></svg><span class="rtxt">brown · black · red · gold</span><span class="rkind">4-band 5 %</span></span><span class="rrow"><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="brown black black brown brown"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#7fa7c8"/><rect x="26" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="33" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="40" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="47" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="66" y="3" width="4.5" height="18" fill="#7a4a24"/></svg><span class="rtxt">brown · black · black · brown · brown</span><span class="rkind">5-band 1 %</span></span></span></label></li>
+<li class="step" data-ref="R2 R3 R6 R8"><input type="checkbox" id="s5"><label for="s5"><span class="sref">R2…R8</span><span class="swhat">Resistor 10 kΩ × 4</span><span class="snote">No polarity. <span class="mono">(R2, R3, R6, R8)</span></span><span class="rcode"><span class="rrow"><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="brown black orange gold"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#d8c39a"/><rect x="27" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="35" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="43" y="3" width="4.5" height="18" fill="#f08a24"/><rect x="66" y="3" width="4.5" height="18" fill="#c9a13b"/></svg><span class="rtxt">brown · black · orange · gold</span><span class="rkind">4-band 5 %</span></span><span class="rrow"><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="brown black black red brown"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#7fa7c8"/><rect x="26" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="33" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="40" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="47" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="66" y="3" width="4.5" height="18" fill="#7a4a24"/></svg><span class="rtxt">brown · black · black · red · brown</span><span class="rkind">5-band 1 %</span></span></span></label></li>
+<li class="step" data-ref="R4 R7"><input type="checkbox" id="s6"><label for="s6"><span class="sref">R4, R7</span><span class="swhat">Resistor 100 kΩ × 2</span><span class="snote">No polarity.</span><span class="rcode"><span class="rrow"><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="brown black yellow gold"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#d8c39a"/><rect x="27" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="35" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="43" y="3" width="4.5" height="18" fill="#f2d22e"/><rect x="66" y="3" width="4.5" height="18" fill="#c9a13b"/></svg><span class="rtxt">brown · black · yellow · gold</span><span class="rkind">4-band 5 %</span></span><span class="rrow"><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="brown black black orange brown"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#7fa7c8"/><rect x="26" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="33" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="40" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="47" y="3" width="4.5" height="18" fill="#f08a24"/><rect x="66" y="3" width="4.5" height="18" fill="#7a4a24"/></svg><span class="rtxt">brown · black · black · orange · brown</span><span class="rkind">5-band 1 %</span></span></span></label></li>
+<li class="step" data-ref="C3 C4 C10 C11 C12 C13"><input type="checkbox" id="s7"><label for="s7"><span class="sref">C3…C13</span><span class="swhat">Capacitor 100 nF × 6</span><span class="snote">No polarity. 5 mm lead spacing. These decouple the 3 OP07s. <span class="mono">(C3, C4, C10, C11, C12, C13)</span></span></label></li>
+<li class="step pol-row" data-ref="U1 U4 U5"><input type="checkbox" id="s8"><label for="s8"><span class="sref">U1, U4, U5</span><span class="swhat">8-pin DIP socket × 3 (for OP07)</span><span class="snote">Solder the sockets, not the chips. Notch points up, toward the top board edge. Pin 1 is the top-left hole (orange ring).</span></label></li>
+<li class="step pol-row" data-ref="W5"><input type="checkbox" id="s9"><label for="s9"><span class="sref">W5</span><span class="swhat">Extra wire W5: U5 pin 7 to U4 pin 7 (copper side)</span><span class="snote">NOT IN THE KICAD DESIGN, but needed: on this board U5 pin 7 (VCC) has no copper track (KiCad DRC: 1 missing connection). Solder a short insulated wire on the copper side from the U5 pin 7 pad to the U4 pin 7 pad (red line in drawing 2). Keep it clear of the pads in between.</span></label></li>
+<li class="step pol-row" data-ref="C7"><input type="checkbox" id="s10"><label for="s10"><span class="sref">C7</span><span class="swhat">Electrolytic capacitor 1 µF</span><span class="snote">POLARIZED. Long lead (+) in the LOWER hole (to GND). Stripe (−) in the upper hole (to VSS, the negative rail).</span></label></li>
+<li class="step pol-row" data-ref="C8"><input type="checkbox" id="s11"><label for="s11"><span class="sref">C8</span><span class="swhat">Electrolytic capacitor 1 µF</span><span class="snote">POLARIZED. Long lead (+) in the UPPER hole (to VCC). Stripe (−) in the lower hole (to GND). C8 is the other way round from C7.</span></label></li>
+<li class="step pol-row" data-ref="R1"><input type="checkbox" id="s12"><label for="s12"><span class="sref">R1</span><span class="swhat">Trimmer 1 kΩ, Bourns 3296W</span><span class="snote">Adjustment screw at the left, over pin 1 (orange ring). This trimmer nulls the U1 offset (OP07 pins 1 and 8).</span></label></li>
+<li class="step" data-ref="J3"><input type="checkbox" id="s13"><label for="s13"><span class="sref">J3</span><span class="swhat">Pluggable header 3-pin, 3.5 mm (power in)</span><span class="snote">Phoenix MCV 1,5 or similar. Match the body outline in drawing 1: the wider side of the body faces LEFT. Pins: 1 GND, 2 VSS −V, 3 VCC +V.</span></label></li>
+<li class="step" data-ref="J9"><input type="checkbox" id="s14"><label for="s14"><span class="sref">J9</span><span class="swhat">Pluggable header 4-pin, 3.5 mm (load cell)</span><span class="snote">Phoenix MCV 1,5 or similar. Match the body outline in drawing 1: the wider side of the body faces LEFT. Pins: 1 GND, 2 SIG→U5, 3 SIG→U4, 4 VCC.</span></label></li>
+<li class="step" data-ref="OUT"><input type="checkbox" id="s15"><label for="s15"><span class="sref">OUT</span><span class="swhat">Output wires in the empty D1 holes</span><span class="snote">D1 is not fitted yet. Its holes are the output: upper hole = OUT, lower hole = GND. Solder 2 short wires there, or measure there with probes. Remove the wires before you fit D1 in part 2.</span></label></li>
+<li class="step pol-row" data-ref="U1 U4 U5"><input type="checkbox" id="s16"><label for="s16"><span class="sref">U1, U4, U5</span><span class="swhat">OP07 × 3, into the sockets</span><span class="snote">Do this last, after the part 1 checks. Notch up, same as the sockets. Pin 1 dot at top left.</span></label></li>
+  </ol>
+  <h3 class="phase">Part 2 · rest of the board (later)</h3>
+  <ol class="steps">
+<li class="step" data-ref="W2"><input type="checkbox" id="s17"><label for="s17"><span class="sref">W2</span><span class="swhat">Wire jumper 5V_Prox_out, about 48 mm</span><span class="snote">Insulated solid wire on the component side. Lay it flat along the dashed route in drawing 1, push both ends through the jumper holes and solder them on the copper side. It runs under the Blue Pill (U7), so it must be insulated and lie flat.</span></label></li>
+<li class="step" data-ref="R11"><input type="checkbox" id="s18"><label for="s18"><span class="sref">R11</span><span class="swhat">Resistor 330 Ω</span><span class="snote">No polarity.</span><span class="rcode"><span class="rrow"><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="orange orange brown gold"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#d8c39a"/><rect x="27" y="3" width="4.5" height="18" fill="#f08a24"/><rect x="35" y="3" width="4.5" height="18" fill="#f08a24"/><rect x="43" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="66" y="3" width="4.5" height="18" fill="#c9a13b"/></svg><span class="rtxt">orange · orange · brown · gold</span><span class="rkind">4-band 5 %</span></span><span class="rrow"><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="orange orange black black brown"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#7fa7c8"/><rect x="26" y="3" width="4.5" height="18" fill="#f08a24"/><rect x="33" y="3" width="4.5" height="18" fill="#f08a24"/><rect x="40" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="47" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="66" y="3" width="4.5" height="18" fill="#7a4a24"/></svg><span class="rtxt">orange · orange · black · black · brown</span><span class="rkind">5-band 1 %</span></span></span></label></li>
+<li class="step" data-ref="R10"><input type="checkbox" id="s19"><label for="s19"><span class="sref">R10</span><span class="swhat">Resistor 1 kΩ</span><span class="snote">No polarity.</span><span class="rcode"><span class="rrow"><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="brown black red gold"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#d8c39a"/><rect x="27" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="35" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="43" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="66" y="3" width="4.5" height="18" fill="#c9a13b"/></svg><span class="rtxt">brown · black · red · gold</span><span class="rkind">4-band 5 %</span></span><span class="rrow"><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="brown black black brown brown"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#7fa7c8"/><rect x="26" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="33" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="40" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="47" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="66" y="3" width="4.5" height="18" fill="#7a4a24"/></svg><span class="rtxt">brown · black · black · brown · brown</span><span class="rkind">5-band 1 %</span></span></span></label></li>
+<li class="step" data-ref="R9"><input type="checkbox" id="s20"><label for="s20"><span class="sref">R9</span><span class="swhat">Resistor 2.6 kΩ</span><span class="snote">No polarity. 2.6 kΩ is not a standard value; the nearest 1 % part is 2.61 kΩ. Measure it before you solder.</span><span class="rcode"><span class="rrow"><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="red blue red gold"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#d8c39a"/><rect x="27" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="35" y="3" width="4.5" height="18" fill="#2f62c9"/><rect x="43" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="66" y="3" width="4.5" height="18" fill="#c9a13b"/></svg><span class="rtxt">red · blue · red · gold</span><span class="rkind">4-band 5 %</span></span><span class="rrow"><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="red blue black brown brown"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#7fa7c8"/><rect x="26" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="33" y="3" width="4.5" height="18" fill="#2f62c9"/><rect x="40" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="47" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="66" y="3" width="4.5" height="18" fill="#7a4a24"/></svg><span class="rtxt">red · blue · black · brown · brown</span><span class="rkind">5-band 1 %</span></span></span></label></li>
+<li class="step" data-ref="R12"><input type="checkbox" id="s21"><label for="s21"><span class="sref">R12</span><span class="swhat">Resistor 220 kΩ</span><span class="snote">No polarity.</span><span class="rcode"><span class="rrow"><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="red red yellow gold"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#d8c39a"/><rect x="27" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="35" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="43" y="3" width="4.5" height="18" fill="#f2d22e"/><rect x="66" y="3" width="4.5" height="18" fill="#c9a13b"/></svg><span class="rtxt">red · red · yellow · gold</span><span class="rkind">4-band 5 %</span></span><span class="rrow"><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="red red black orange brown"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#7fa7c8"/><rect x="26" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="33" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="40" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="47" y="3" width="4.5" height="18" fill="#f08a24"/><rect x="66" y="3" width="4.5" height="18" fill="#7a4a24"/></svg><span class="rtxt">red · red · black · orange · brown</span><span class="rkind">5-band 1 %</span></span></span></label></li>
+<li class="step pol-row" data-ref="R13 R14 R15"><input type="checkbox" id="s22"><label for="s22"><span class="sref">R13, R14, R15</span><span class="swhat">LED resistor, value not set</span><span class="snote">The KiCad file has no value for these (&quot;R&quot;). Ask for the value before you solder them. No polarity.</span></label></li>
+<li class="step pol-row" data-ref="D1 D2"><input type="checkbox" id="s23"><label for="s23"><span class="sref">D1, D2</span><span class="swhat">Zener diode, DO-35 × 2</span><span class="snote">Remove the part 1 output wires from the D1 holes first. POLARIZED. Cathode band (K) at the hole with the orange ring (pad 1). D1: upper hole. D2: right hole. The zener voltage is not set in the KiCad file; ask which one to use.</span></label></li>
+<li class="step pol-row" data-ref="D3 D4 D5"><input type="checkbox" id="s24"><label for="s24"><span class="sref">D3, D4, D5</span><span class="swhat">LED 3 mm × 3</span><span class="snote">POLARIZED. Cathode (K, short lead, flat side) in the UPPER hole (square pad, orange ring). Anode (long lead) in the lower hole.</span></label></li>
+<li class="step" data-ref="C9"><input type="checkbox" id="s25"><label for="s25"><span class="sref">C9</span><span class="swhat">Capacitor 47 µF, 7.5 mm pitch</span><span class="snote">No polarity in the design (box-type footprint, 10 × 4 mm).</span></label></li>
+<li class="step" data-ref="J13 J14 J15 J16"><input type="checkbox" id="s26"><label for="s26"><span class="sref">J13…J16</span><span class="swhat">Single pins Ø1.3 mm × 4</span><span class="snote">J13 = VCC, J16 = GND, J15 = U6 (LM317) input, J14 = GND. The four pins form a 40 × 18 mm rectangle. <span class="mono">(J13, J14, J15, J16)</span></span></label></li>
+<li class="step pol-row" data-ref="U6"><input type="checkbox" id="s27"><label for="s27"><span class="sref">U6</span><span class="swhat">LM317, TO-220 upright</span><span class="snote">Metal tab toward the TOP board edge, printed face toward the board centre. Pin 1 (ADJ) is the left hole.</span></label></li>
+<li class="step" data-ref="J8"><input type="checkbox" id="s28"><label for="s28"><span class="sref">J8</span><span class="swhat">Pluggable header 3-pin, 3.5 mm (proximity)</span><span class="snote">Phoenix MCV 1,5 or similar. Match the body outline in drawing 1: the wider side of the body faces LEFT. Pins: 1 VCC, 2 SIG, 3 GND.</span></label></li>
+<li class="step" data-ref="J10"><input type="checkbox" id="s29"><label for="s29"><span class="sref">J10</span><span class="swhat">Pluggable header 2-pin, 3.5 mm (accel)</span><span class="snote">Phoenix MCV 1,5 or similar. Match the body outline in drawing 1: the wider side of the body faces RIGHT. Pins: 1 SIG, 2 GND.</span></label></li>
+<li class="step pol-row" data-ref="U7"><input type="checkbox" id="s30"><label for="s30"><span class="sref">U7</span><span class="swhat">Blue Pill (STM32F103), on 2 × 20 female headers</span><span class="snote">USB connector at the RIGHT end, toward the board edge. Solder the female headers to the board and plug the Blue Pill in. Jumper W2 runs under it.</span></label></li>
   </ol>
 </section>
 <div style="display:grid;gap:20px;min-width:0">
@@ -1428,33 +1487,46 @@ table.codes tr.on td{background:var(--hl)}
   <h2>Milled-board rules</h2>
   <ul class="list">
     <li>The holes have <b>no plating</b>. Solder each lead on the copper side only. Nothing gets soldered on the top.</li>
-    <li>The 4 wire jumpers replace the top-side copper. Use insulated wire, and solder both ends on the copper side.</li>
+    <li>The wire jumpers replace the top-side copper. Use insulated wire, and solder both ends on the copper side.</li>
     <li>Pads lift easily. Use about 330 °C, keep each joint under 3 s, and do not lever on a lead after soldering.</li>
     <li>Bend the leads slightly on the copper side before you solder, so the part stays in place and pulls less on the pad.</li>
     <li>Most of the copper side is a ground fill. Look for solder bridges between a pad and the fill around it.</li>
   </ul>
 </section>
 <section>
-  <h2>Checks before power</h2>
+  <h2>Part 1 checks, then use</h2>
   <ul class="list">
-    <li>Do these with the 3 OP07s <b>not</b> in their sockets and the Blue Pill unplugged.</li>
-    <li>Check each jumper W1–W4 end to end: it must beep. Then check each jumper end to the ground fill: only W4 (GND) may beep.</li>
+    <li>Do the checks with the 3 OP07s <b>not</b> in their sockets.</li>
+    <li>Check W1, W3 and W4 end to end: each must beep. From the ends of W1 and W3 to the ground fill: no beep.</li>
+    <li>Check W5: U5 pin 7 to U4 pin 7 must beep. U5 pin 7 to U5 pins 6 and 8: no beep.</li>
     <li>On J3, measure <span class="mono">VCC</span>–<span class="mono">GND</span>, <span class="mono">VSS</span>–<span class="mono">GND</span> and <span class="mono">VCC</span>–<span class="mono">VSS</span>. None must beep. C7 and C8 charging can show a short rise; that is normal.</li>
-    <li>Check the polarity of C7 and C8 (they are opposite), the diode bands and the LED flats.</li>
-    <li>Apply the dual supply on J3. At each empty DIP socket, pin 7 must read VCC and pin 4 must read VSS.</li>
-    <li>Remove power. Insert the OP07s, notch up, and plug in the Blue Pill, USB to the right.</li>
+    <li>Check the polarity of C7 and C8. They point opposite ways.</li>
+    <li>Apply the dual supply on J3. At each empty DIP socket (U1, U4 <b>and U5</b>), pin 7 must read VCC and pin 4 must read VSS.</li>
+    <li>Remove power. Insert the OP07s, notch up.</li>
+    <li>Connect the load cell to J9 and power J3. Measure OUT against GND at the D1 holes.</li>
+    <li>With no load on the cell, turn R1 until OUT is close to 0 V.</li>
+    <li>If OUT goes negative when you press the cell, swap the two signal wires on J9 pins 2 and 3.</li>
+  </ul>
+</section>
+<section>
+  <h2>Part 2 checks</h2>
+  <ul class="list">
+    <li>Remove the part 1 output wires before you fit D1.</li>
+    <li>Check W2 end to end, and from its ends to the ground fill (no beep).</li>
+    <li>Check the diode bands and the LED flats.</li>
     <li class="warn">The Blue Pill gets its power from its own USB cable. Its 5V pin is not connected on this board.</li>
   </ul>
 </section>
 <section>
   <h2>Connectors</h2>
   <div class="tbl"><table>
-    <tr><th>Ref</th><th>Use</th><th>Pin 1 → last</th></tr>
-    <tr data-ref="J3"><td class="mono">J3</td><td>Dual supply in</td><td class="mono">GND, VSS (−V), VCC (+V)</td></tr>
-    <tr data-ref="J9"><td class="mono">J9</td><td>Load cell</td><td class="mono">GND, SIG→U5, SIG→U4, VCC</td></tr>
-    <tr data-ref="J8"><td class="mono">J8</td><td>Proximity sensor</td><td class="mono">VCC, SIG, GND</td></tr>
-    <tr data-ref="J10"><td class="mono">J10</td><td>Accelerometer</td><td class="mono">SIG, GND</td></tr>
-    <tr data-ref="J13 J14 J15 J16"><td class="mono">J13–J16</td><td>Single pins</td><td class="mono">J13 VCC, J16 GND, J15 U6 IN, J14 GND</td></tr>
+    <tr><th>Part</th><th>Ref</th><th>Use</th><th>Pin 1 → last</th></tr>
+    <tr data-ref="J3"><td class="mono">1</td><td class="mono">J3</td><td>Dual supply in</td><td class="mono">GND, VSS (−V), VCC (+V)</td></tr>
+    <tr data-ref="J9"><td class="mono">1</td><td class="mono">J9</td><td>Load cell</td><td class="mono">GND, SIG→U5, SIG→U4, VCC</td></tr>
+    <tr data-ref="OUT"><td class="mono">1</td><td class="mono">D1 holes</td><td>Amplifier output (until D1 is fitted)</td><td class="mono">upper OUT, lower GND</td></tr>
+    <tr data-ref="J8" class="ph2"><td class="mono">2</td><td class="mono">J8</td><td>Proximity sensor</td><td class="mono">VCC, SIG, GND</td></tr>
+    <tr data-ref="J10" class="ph2"><td class="mono">2</td><td class="mono">J10</td><td>Accelerometer</td><td class="mono">SIG, GND</td></tr>
+    <tr data-ref="J13 J14 J15 J16" class="ph2"><td class="mono">2</td><td class="mono">J13–J16</td><td>Single pins</td><td class="mono">J13 VCC, J16 GND, J15 U6 IN, J14 GND</td></tr>
   </table></div>
 </section>
 </div>
@@ -1464,36 +1536,39 @@ table.codes tr.on td{background:var(--hl)}
   <h2>Resistor color codes</h2>
   <p class="lead">Find each resistor by its bands. Hold it so the gold (5 %) or the wider-spaced brown (1 %) band is on the right, then read from the left. If you are not sure, measure it with a multimeter before you solder.</p>
   <div class="tbl"><table class="codes">
-    <tr><th>Ref</th><th>Value</th><th>4-band, 5 % (beige body)</th><th>5-band, 1 % (often blue body)</th></tr>
-<tr data-ref="R11"><td class="mono">R11</td><td class="mono">330 Ω</td><td><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="orange orange brown gold"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#d8c39a"/><rect x="27" y="3" width="4.5" height="18" fill="#f08a24"/><rect x="35" y="3" width="4.5" height="18" fill="#f08a24"/><rect x="43" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="66" y="3" width="4.5" height="18" fill="#c9a13b"/></svg><div class="rtxt">orange · orange · brown · gold</div></td><td><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="orange orange black black brown"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#7fa7c8"/><rect x="26" y="3" width="4.5" height="18" fill="#f08a24"/><rect x="33" y="3" width="4.5" height="18" fill="#f08a24"/><rect x="40" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="47" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="66" y="3" width="4.5" height="18" fill="#7a4a24"/></svg><div class="rtxt">orange · orange · black · black · brown</div></td></tr>
-<tr data-ref="R5 R10"><td class="mono">R5, R10</td><td class="mono">1 kΩ</td><td><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="brown black red gold"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#d8c39a"/><rect x="27" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="35" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="43" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="66" y="3" width="4.5" height="18" fill="#c9a13b"/></svg><div class="rtxt">brown · black · red · gold</div></td><td><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="brown black black brown brown"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#7fa7c8"/><rect x="26" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="33" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="40" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="47" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="66" y="3" width="4.5" height="18" fill="#7a4a24"/></svg><div class="rtxt">brown · black · black · brown · brown</div></td></tr>
-<tr data-ref="R9"><td class="mono">R9</td><td class="mono">2.6 kΩ</td><td><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="red blue red gold"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#d8c39a"/><rect x="27" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="35" y="3" width="4.5" height="18" fill="#2f62c9"/><rect x="43" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="66" y="3" width="4.5" height="18" fill="#c9a13b"/></svg><div class="rtxt">red · blue · red · gold</div></td><td><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="red blue black brown brown"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#7fa7c8"/><rect x="26" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="33" y="3" width="4.5" height="18" fill="#2f62c9"/><rect x="40" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="47" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="66" y="3" width="4.5" height="18" fill="#7a4a24"/></svg><div class="rtxt">red · blue · black · brown · brown</div></td></tr>
-<tr data-ref="R2 R3 R6 R8"><td class="mono">R2, R3, R6, R8</td><td class="mono">10 kΩ</td><td><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="brown black orange gold"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#d8c39a"/><rect x="27" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="35" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="43" y="3" width="4.5" height="18" fill="#f08a24"/><rect x="66" y="3" width="4.5" height="18" fill="#c9a13b"/></svg><div class="rtxt">brown · black · orange · gold</div></td><td><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="brown black black red brown"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#7fa7c8"/><rect x="26" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="33" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="40" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="47" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="66" y="3" width="4.5" height="18" fill="#7a4a24"/></svg><div class="rtxt">brown · black · black · red · brown</div></td></tr>
-<tr data-ref="R4 R7"><td class="mono">R4, R7</td><td class="mono">100 kΩ</td><td><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="brown black yellow gold"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#d8c39a"/><rect x="27" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="35" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="43" y="3" width="4.5" height="18" fill="#f2d22e"/><rect x="66" y="3" width="4.5" height="18" fill="#c9a13b"/></svg><div class="rtxt">brown · black · yellow · gold</div></td><td><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="brown black black orange brown"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#7fa7c8"/><rect x="26" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="33" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="40" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="47" y="3" width="4.5" height="18" fill="#f08a24"/><rect x="66" y="3" width="4.5" height="18" fill="#7a4a24"/></svg><div class="rtxt">brown · black · black · orange · brown</div></td></tr>
-<tr data-ref="R12"><td class="mono">R12</td><td class="mono">220 kΩ</td><td><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="red red yellow gold"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#d8c39a"/><rect x="27" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="35" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="43" y="3" width="4.5" height="18" fill="#f2d22e"/><rect x="66" y="3" width="4.5" height="18" fill="#c9a13b"/></svg><div class="rtxt">red · red · yellow · gold</div></td><td><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="red red black orange brown"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#7fa7c8"/><rect x="26" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="33" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="40" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="47" y="3" width="4.5" height="18" fill="#f08a24"/><rect x="66" y="3" width="4.5" height="18" fill="#7a4a24"/></svg><div class="rtxt">red · red · black · orange · brown</div></td></tr>
-<tr data-ref="R13 R14 R15"><td class="mono">R13, R14, R15</td><td class="mono">not set</td><td colspan="2">Value missing in the design. Ask before you solder.</td></tr>
+    <tr><th>Ref</th><th>Value</th><th>4-band, 5 % (beige body)</th><th>5-band, 1 % (often blue body)</th><th>Part</th></tr>
+<tr data-ref="R11"><td class="mono">R11</td><td class="mono">330 Ω</td><td><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="orange orange brown gold"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#d8c39a"/><rect x="27" y="3" width="4.5" height="18" fill="#f08a24"/><rect x="35" y="3" width="4.5" height="18" fill="#f08a24"/><rect x="43" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="66" y="3" width="4.5" height="18" fill="#c9a13b"/></svg><div class="rtxt">orange · orange · brown · gold</div></td><td><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="orange orange black black brown"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#7fa7c8"/><rect x="26" y="3" width="4.5" height="18" fill="#f08a24"/><rect x="33" y="3" width="4.5" height="18" fill="#f08a24"/><rect x="40" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="47" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="66" y="3" width="4.5" height="18" fill="#7a4a24"/></svg><div class="rtxt">orange · orange · black · black · brown</div></td><td class="mono">2</td></tr>
+<tr data-ref="R5 R10"><td class="mono">R5, R10</td><td class="mono">1 kΩ</td><td><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="brown black red gold"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#d8c39a"/><rect x="27" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="35" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="43" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="66" y="3" width="4.5" height="18" fill="#c9a13b"/></svg><div class="rtxt">brown · black · red · gold</div></td><td><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="brown black black brown brown"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#7fa7c8"/><rect x="26" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="33" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="40" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="47" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="66" y="3" width="4.5" height="18" fill="#7a4a24"/></svg><div class="rtxt">brown · black · black · brown · brown</div></td><td class="mono">1 + 2</td></tr>
+<tr data-ref="R9"><td class="mono">R9</td><td class="mono">2.6 kΩ</td><td><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="red blue red gold"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#d8c39a"/><rect x="27" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="35" y="3" width="4.5" height="18" fill="#2f62c9"/><rect x="43" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="66" y="3" width="4.5" height="18" fill="#c9a13b"/></svg><div class="rtxt">red · blue · red · gold</div></td><td><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="red blue black brown brown"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#7fa7c8"/><rect x="26" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="33" y="3" width="4.5" height="18" fill="#2f62c9"/><rect x="40" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="47" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="66" y="3" width="4.5" height="18" fill="#7a4a24"/></svg><div class="rtxt">red · blue · black · brown · brown</div></td><td class="mono">2</td></tr>
+<tr data-ref="R2 R3 R6 R8"><td class="mono">R2, R3, R6, R8</td><td class="mono">10 kΩ</td><td><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="brown black orange gold"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#d8c39a"/><rect x="27" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="35" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="43" y="3" width="4.5" height="18" fill="#f08a24"/><rect x="66" y="3" width="4.5" height="18" fill="#c9a13b"/></svg><div class="rtxt">brown · black · orange · gold</div></td><td><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="brown black black red brown"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#7fa7c8"/><rect x="26" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="33" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="40" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="47" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="66" y="3" width="4.5" height="18" fill="#7a4a24"/></svg><div class="rtxt">brown · black · black · red · brown</div></td><td class="mono">1</td></tr>
+<tr data-ref="R4 R7"><td class="mono">R4, R7</td><td class="mono">100 kΩ</td><td><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="brown black yellow gold"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#d8c39a"/><rect x="27" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="35" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="43" y="3" width="4.5" height="18" fill="#f2d22e"/><rect x="66" y="3" width="4.5" height="18" fill="#c9a13b"/></svg><div class="rtxt">brown · black · yellow · gold</div></td><td><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="brown black black orange brown"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#7fa7c8"/><rect x="26" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="33" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="40" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="47" y="3" width="4.5" height="18" fill="#f08a24"/><rect x="66" y="3" width="4.5" height="18" fill="#7a4a24"/></svg><div class="rtxt">brown · black · black · orange · brown</div></td><td class="mono">1</td></tr>
+<tr data-ref="R12"><td class="mono">R12</td><td class="mono">220 kΩ</td><td><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="red red yellow gold"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#d8c39a"/><rect x="27" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="35" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="43" y="3" width="4.5" height="18" fill="#f2d22e"/><rect x="66" y="3" width="4.5" height="18" fill="#c9a13b"/></svg><div class="rtxt">red · red · yellow · gold</div></td><td><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="red red black orange brown"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#7fa7c8"/><rect x="26" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="33" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="40" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="47" y="3" width="4.5" height="18" fill="#f08a24"/><rect x="66" y="3" width="4.5" height="18" fill="#7a4a24"/></svg><div class="rtxt">red · red · black · orange · brown</div></td><td class="mono">2</td></tr>
+<tr data-ref="R13 R14 R15"><td class="mono">R13, R14, R15</td><td class="mono">not set</td><td colspan="2">Value missing in the design. Ask before you solder.</td><td class="mono">2</td></tr>
   </table></div>
 </section>
 
 <section>
   <h2>Parts list</h2>
   <div class="tbl"><table>
-    <tr><th>Ref</th><th>Part</th><th>Value</th><th>Footprint</th><th>Qty</th></tr>
-<tr><td>U1, U4, U5</td><td>Op-amp OP07, DIP-8 + 8-pin DIP socket</td><td class="mono">OP07</td><td class="mono">DIP-8, 7.62 mm</td><td>3</td></tr>
-<tr><td>U7</td><td>Blue Pill STM32F103 board + 2 × 20 female headers</td><td class="mono">—</td><td class="mono">2 × 20, 2.54 mm, rows 15.24 mm apart</td><td>1</td></tr>
-<tr><td>U6</td><td>Adjustable regulator LM317, TO-220</td><td class="mono">LM317</td><td class="mono">TO-220 upright</td><td>1</td></tr>
-<tr><td>R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13, R14, R15</td><td>Resistor 0.25 W, axial</td><td class="mono">330 Ω / 1 kΩ / 2.6 kΩ / 10 kΩ / 100 kΩ / 220 kΩ / LED: not set</td><td class="mono">10.16 mm pitch</td><td>14</td></tr>
-<tr><td>R1</td><td>Trimmer, multi-turn, Bourns 3296W</td><td class="mono">1 kΩ</td><td class="mono">3 pins, 2.54 mm</td><td>1</td></tr>
-<tr><td>D1, D2</td><td>Zener diode, DO-35</td><td class="mono">voltage not set</td><td class="mono">7.62 mm pitch</td><td>2</td></tr>
-<tr><td>D3, D4, D5</td><td>LED 3 mm</td><td class="mono">—</td><td class="mono">2.54 mm</td><td>3</td></tr>
-<tr><td>C3, C4, C10, C11, C12, C13</td><td>Capacitor, box or ceramic</td><td class="mono">100 nF</td><td class="mono">5.00 mm pitch</td><td>6</td></tr>
-<tr><td>C9</td><td>Capacitor, box type 10 × 4 mm</td><td class="mono">47 µF</td><td class="mono">7.50 mm pitch</td><td>1</td></tr>
-<tr><td>C7, C8</td><td>Electrolytic capacitor, Ø5 mm</td><td class="mono">1 µF</td><td class="mono">2.50 mm pitch</td><td>2</td></tr>
-<tr><td>J3, J8</td><td>Pluggable header 3-pin + plug (Phoenix MCV 1,5/3-G-3.5)</td><td class="mono">—</td><td class="mono">3.5 mm pitch</td><td>2</td></tr>
-<tr><td>J9</td><td>Pluggable header 4-pin + plug (Phoenix MCV 1,5/4-G-3.5)</td><td class="mono">—</td><td class="mono">3.5 mm pitch</td><td>1</td></tr>
-<tr><td>J10</td><td>Pluggable header 2-pin + plug (Phoenix MCV 1,5/2-G-3.5)</td><td class="mono">—</td><td class="mono">3.5 mm pitch</td><td>1</td></tr>
-<tr><td>J13–J16</td><td>Single pin, Ø1.3 mm</td><td class="mono">—</td><td class="mono">1.3 mm hole</td><td>4</td></tr>
-<tr><td>W1–W4</td><td>Insulated solid wire for the jumpers</td><td class="mono">—</td><td class="mono">about 193 mm in total</td><td>4</td></tr>
+    <tr><th>Part</th><th>Ref</th><th>Item</th><th>Value</th><th>Footprint</th><th>Qty</th></tr>
+<tr class="ph1"><td class="mono">1</td><td>U1, U4, U5</td><td>Op-amp OP07, DIP-8 + 8-pin DIP socket</td><td class="mono">OP07</td><td class="mono">DIP-8, 7.62 mm</td><td>3</td></tr>
+<tr class="ph1"><td class="mono">1</td><td>R2, R3, R4, R5, R6, R7, R8</td><td>Resistor 0.25 W, axial</td><td class="mono">1 kΩ / 10 kΩ / 100 kΩ</td><td class="mono">10.16 mm pitch</td><td>7</td></tr>
+<tr class="ph1"><td class="mono">1</td><td>R1</td><td>Trimmer, multi-turn, Bourns 3296W</td><td class="mono">1 kΩ</td><td class="mono">3 pins, 2.54 mm</td><td>1</td></tr>
+<tr class="ph1"><td class="mono">1</td><td>C3, C4, C10, C11, C12, C13</td><td>Capacitor, box or ceramic</td><td class="mono">100 nF</td><td class="mono">5.00 mm pitch</td><td>6</td></tr>
+<tr class="ph1"><td class="mono">1</td><td>C7, C8</td><td>Electrolytic capacitor, Ø5 mm</td><td class="mono">1 µF</td><td class="mono">2.50 mm pitch</td><td>2</td></tr>
+<tr class="ph1"><td class="mono">1</td><td>J3</td><td>Pluggable header 3-pin + plug (Phoenix MCV 1,5/3-G-3.5)</td><td class="mono">—</td><td class="mono">3.5 mm pitch</td><td>1</td></tr>
+<tr class="ph1"><td class="mono">1</td><td>J9</td><td>Pluggable header 4-pin + plug (Phoenix MCV 1,5/4-G-3.5)</td><td class="mono">—</td><td class="mono">3.5 mm pitch</td><td>1</td></tr>
+<tr class="ph1"><td class="mono">1</td><td>W1, W3, W4, W5</td><td>Insulated solid wire (jumpers + extra wire W5)</td><td class="mono">—</td><td class="mono">about 165 mm in total</td><td>4</td></tr>
+<tr class="ph2"><td class="mono">2</td><td>R9, R10, R11, R12, R13, R14, R15</td><td>Resistor 0.25 W, axial</td><td class="mono">330 Ω / 1 kΩ / 2.6 kΩ / 220 kΩ / LED: not set</td><td class="mono">10.16 mm pitch</td><td>7</td></tr>
+<tr class="ph2"><td class="mono">2</td><td>U7</td><td>Blue Pill STM32F103 board + 2 × 20 female headers</td><td class="mono">—</td><td class="mono">2 × 20, 2.54 mm, rows 15.24 mm apart</td><td>1</td></tr>
+<tr class="ph2"><td class="mono">2</td><td>U6</td><td>Adjustable regulator LM317, TO-220</td><td class="mono">LM317</td><td class="mono">TO-220 upright</td><td>1</td></tr>
+<tr class="ph2"><td class="mono">2</td><td>D1, D2</td><td>Zener diode, DO-35</td><td class="mono">voltage not set</td><td class="mono">7.62 mm pitch</td><td>2</td></tr>
+<tr class="ph2"><td class="mono">2</td><td>D3, D4, D5</td><td>LED 3 mm</td><td class="mono">—</td><td class="mono">2.54 mm</td><td>3</td></tr>
+<tr class="ph2"><td class="mono">2</td><td>C9</td><td>Capacitor, box type 10 × 4 mm</td><td class="mono">47 µF</td><td class="mono">7.50 mm pitch</td><td>1</td></tr>
+<tr class="ph2"><td class="mono">2</td><td>J8</td><td>Pluggable header 3-pin + plug (Phoenix MCV 1,5/3-G-3.5)</td><td class="mono">—</td><td class="mono">3.5 mm pitch</td><td>1</td></tr>
+<tr class="ph2"><td class="mono">2</td><td>J10</td><td>Pluggable header 2-pin + plug (Phoenix MCV 1,5/2-G-3.5)</td><td class="mono">—</td><td class="mono">3.5 mm pitch</td><td>1</td></tr>
+<tr class="ph2"><td class="mono">2</td><td>J13–J16</td><td>Single pin, Ø1.3 mm</td><td class="mono">—</td><td class="mono">1.3 mm hole</td><td>4</td></tr>
+<tr class="ph2"><td class="mono">2</td><td>W2</td><td>Insulated solid wire for the jumper</td><td class="mono">—</td><td class="mono">about 48 mm</td><td>1</td></tr>
   </table></div>
 </section>
 </div>
@@ -1507,7 +1582,7 @@ table.codes tr.on td{background:var(--hl)}
     el.addEventListener('mouseleave',function(){hl(r,false)});
     el.addEventListener('click',function(){var was=el.classList.contains('on');document.querySelectorAll('.on').forEach(function(e){e.classList.remove('on')});if(!was)hl(r,true)});
   });
-  var KEY='impulse-solder-steps';
+  var KEY='impulse-solder-steps-v2';
   var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
   document.querySelectorAll('.step input').forEach(function(cb){
     cb.checked=!!saved[cb.id];
