@@ -521,7 +521,7 @@ table.codes tr.on td{background:var(--hl)}
 <li class="step" data-ref="R4"><input type="checkbox" id="s4"><label for="s4"><span class="sref">R4</span><span class="swhat">Resistor 2.2 kΩ</span><span class="snote">No polarity. Same socket option as R1.</span><span class="rcode"><span class="rrow"><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="red red red gold"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#d8c39a"/><rect x="27" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="35" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="43" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="66" y="3" width="4.5" height="18" fill="#c9a13b"/></svg><span class="rtxt">red · red · red · gold</span><span class="rkind">4-band 5 %</span></span><span class="rrow"><svg class="rpic" viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="red red black brown brown"><line x1="0" y1="12" x2="96" y2="12" class="lead"/><rect x="18" y="3" width="60" height="18" rx="7" fill="#7fa7c8"/><rect x="26" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="33" y="3" width="4.5" height="18" fill="#d22d2d"/><rect x="40" y="3" width="4.5" height="18" fill="#1a1a1a"/><rect x="47" y="3" width="4.5" height="18" fill="#7a4a24"/><rect x="66" y="3" width="4.5" height="18" fill="#7a4a24"/></svg><span class="rtxt">red · red · black · brown · brown</span><span class="rkind">5-band 1 %</span></span></span></label></li>
 <li class="step" data-ref="C1"><input type="checkbox" id="s5"><label for="s5"><span class="sref">C1</span><span class="swhat">Ceramic capacitor 100 nF</span><span class="snote">No polarity. 5 mm lead spacing.</span></label></li>
 <li class="step pol-row" data-ref="U1"><input type="checkbox" id="s6"><label for="s6"><span class="sref">U1</span><span class="swhat">14-pin DIP socket (for LM324N)</span><span class="snote">Solder the socket, not the chip. Notch points up, toward the top board edge. Pin 1 is the top-left hole (orange ring).</span></label></li>
-<li class="step pol-row" data-ref="SW1"><input type="checkbox" id="s7"><label for="s7"><span class="sref">SW1</span><span class="swhat">4-way DIP switch</span><span class="snote">Pin 1 corner of the switch goes in the top-left hole (orange ring). Switch 1 is then at the top.</span></label></li>
+<li class="step pol-row" data-ref="SW1"><input type="checkbox" id="s7"><label for="s7"><span class="sref">SW1</span><span class="swhat">4-way DIP switch</span><span class="snote">Pin 1 corner of the switch goes in the top-left hole (orange ring). Switch 1 is then at the top. No DIP switch? Use wire links instead: see &quot;Testing without SW1&quot;.</span></label></li>
 <li class="step pol-row" data-ref="C2"><input type="checkbox" id="s8"><label for="s8"><span class="sref">C2</span><span class="swhat">Electrolytic capacitor 10 µF</span><span class="snote">POLARIZED. Long lead (+) in the LOWER hole, level with the top hole of C1. Stripe (−) in the upper hole, facing the top edge.</span></label></li>
 <li class="step" data-ref="J3"><input type="checkbox" id="s9"><label for="s9"><span class="sref">J3</span><span class="swhat">Terminal block 2-pin, 5.08 mm</span><span class="snote">Wire openings face the left board edge.</span></label></li>
 <li class="step" data-ref="J1"><input type="checkbox" id="s10"><label for="s10"><span class="sref">J1</span><span class="swhat">Terminal block 2-pin, 5.08 mm</span><span class="snote">Wire openings face the left board edge.</span></label></li>
@@ -547,7 +547,7 @@ table.codes tr.on td{background:var(--hl)}
     <li>Measure <span class="mono">+5V</span> to <span class="mono">GND</span> on J1. It must <b>not</b> beep. C2 charging can show a short rise; that is normal.</li>
     <li>Check that C2's stripe (−) is in the upper hole.</li>
     <li>Then insert the LM324N, notch up, and power with 5 V.</li>
-    <li class="warn">Keep at least one SW1 switch ON. With all switches OFF the amplifier has no feedback and the output goes to the rail.</li>
+    <li class="warn">Keep at least one SW1 switch ON (or one wire link in the SW1 holes). With no connection the amplifier has no feedback and the output goes to the rail.</li>
   </ul>
 </section>
 <section>
@@ -560,6 +560,29 @@ table.codes tr.on td{background:var(--hl)}
     <tr><td class="mono">4</td><td>R4</td><td class="mono">2.2 kΩ</td></tr>
   </table></div>
   <p class="lead">Several switches ON put those resistors in parallel. Vo = Voff · (1 + Rf / Rs).</p>
+</section>
+<section>
+  <h2>Testing without SW1</h2>
+  <p class="lead">Use this when no DIP switch is available. A wire link across one row of the SW1 holes does the same job as one switch in the ON position.</p>
+  <ul class="list">
+    <li>Leave SW1 out. Solder all other parts as usual.</li>
+    <li>Look at the 8 SW1 holes from the component side (drawing 1). They are in 2 columns of 4, 7.62 mm apart.</li>
+    <li>The 4 <b>left</b> holes all connect to the op-amp input. The 4 <b>right</b> holes go to R1–R4, from top to bottom.</li>
+    <li>Choose the Rf you want in the table below. Bridge the left and right hole of that row with a wire link.</li>
+    <li>For the link, use a cut resistor lead. Bend it into a U with legs 7.62 mm apart (3 steps of 2.54 mm). Put it in from the component side and solder both ends on the copper side.</li>
+    <li>The component side has no copper, so a bare link on top cannot short to anything.</li>
+    <li>To change Rf, desolder the link and move it to another row. To test many values, solder an 8-pin DIP socket (7.62 mm) in the SW1 place instead. Then push the U-links into the socket. No soldering is needed to change them.</li>
+    <li>Two links at the same time put those resistors in parallel, the same as two switches ON.</li>
+    <li class="warn">Always fit at least one link before power. With no link the output goes to the rail.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Row (from top)</th><th>Bridges</th><th>Same as</th><th>Rf</th></tr>
+    <tr><td class="mono">1</td><td>SW1 pin 1 ↔ pin 8</td><td>Switch 1 ON</td><td class="mono">200 Ω (R1)</td></tr>
+    <tr><td class="mono">2</td><td>SW1 pin 2 ↔ pin 7</td><td>Switch 2 ON</td><td class="mono">470 Ω (R2)</td></tr>
+    <tr><td class="mono">3</td><td>SW1 pin 3 ↔ pin 6</td><td>Switch 3 ON</td><td class="mono">1 kΩ (R3)</td></tr>
+    <tr><td class="mono">4</td><td>SW1 pin 4 ↔ pin 5</td><td>Switch 4 ON</td><td class="mono">2.2 kΩ (R4)</td></tr>
+  </table></div>
+  <p class="lead">Check after soldering: with the LM324N out, the multimeter must beep between the two ends of the link.</p>
 </section>
 </div>
 </div>
