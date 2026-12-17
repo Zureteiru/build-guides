@@ -2,6 +2,9 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>(function(){var d=false;try{var s=localStorage.getItem("zure_theme");if(s==="dark"||s==="light")d=s==="dark";else if(window.matchMedia)d=window.matchMedia("(prefers-color-scheme: dark)").matches;}catch(_){if(window.matchMedia)d=window.matchMedia("(prefers-color-scheme: dark)").matches;}document.documentElement.setAttribute("data-theme",d?"dark":"light");})();</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <title>Micro-Manipulator Assembly</title>
 <meta name="description" content="Step-by-step 3D assembly guide for the open-source MicroManipulatorStepper v4, built from the original FreeCAD assembly.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -91,9 +94,11 @@ th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:up
 td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 footer{font-size:13px;color:var(--muted);display:grid;gap:6px}
 </style>
+<link rel="stylesheet" href="../theme.css">
 <div class="wrap">
+<nav class="topbar" aria-label="Navigation"><a href="../" class="back-link">← All build guides</a><button type="button" class="theme-btn" id="theme-btn" aria-label="Toggle color theme" aria-pressed="false">Dark mode</button></nav>
 <header>
-  <div class="eyebrow"><a href="../">Build guides</a> · Mechanical · 3-DOF parallel stage</div>
+  <div class="eyebrow">Mechanical · 3-DOF parallel stage</div>
   <h1>Micro-manipulator assembly</h1>
   <p class="lead">A step-by-step 3D assembly of the open-source <a href="https://github.com/0x23/MicroManipulatorStepper">MicroManipulatorStepper v4</a>. Every part and every position comes from the designer's FreeCAD model. You build one unit first, then repeat it.</p>
 </header>
@@ -590,4 +595,5 @@ loadAssembly()
   .then(async()=>{ tools.ready=true; await showTools(rodStage) })
   .catch(err=>{const l=document.getElementById("load"); if(l) l.textContent="Could not load the 3D model. "+err.message; console.error(err)});
 </script>
+<script src="../theme.js"></script>
 </html>
