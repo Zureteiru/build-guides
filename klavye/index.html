@@ -2,108 +2,133 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>(function(){var d=false;try{var s=localStorage.getItem("zure_theme");if(s==="dark"||s==="light")d=s==="dark";else if(window.matchMedia)d=window.matchMedia("(prefers-color-scheme: dark)").matches;}catch(_){if(window.matchMedia)d=window.matchMedia("(prefers-color-scheme: dark)").matches;}document.documentElement.setAttribute("data-theme",d?"dark":"light");})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Klavye solder guide</title>
+<title>Klavye soldering guide</title>
 <meta name="claude:search" content="A bench guide for soldering two milled, single-sided split keyboard boards, L4 and R4. It shows diode orientation on a drawing of each board, per-key checklists you tap as you go, and short step cards for wire bridges, resistors, the J2 link wires, the controller and the switches. Similar to a kit assembly manual or build guide.">
+<meta name="color-scheme" content="light dark">
+<script>(function(){var d=false;try{var s=localStorage.getItem("zure_theme");if(s==="dark"||s==="light")d=s==="dark";else if(window.matchMedia)d=window.matchMedia("(prefers-color-scheme: dark)").matches;}catch(_){if(window.matchMedia)d=window.matchMedia("(prefers-color-scheme: dark)").matches;}document.documentElement.setAttribute("data-theme",d?"dark":"light");})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0d1518);--ink:light-dark(#142b36,#e4eef0);--mut:light-dark(#4a616c,#9db2ba);
---card:light-dark(#f2f6f7,#132127);--line:light-dark(#d3dde1,#26383f);
---teal:light-dark(#147975,#3fb8ae);--tealbg:light-dark(#dcefed,#123a38);--band:#06191f;
---fr4:light-dark(#eef2f4,#16242a);--trk:light-dark(#a7b8bf,#38505a);--hole:light-dark(#ffffff,#0d1518);
---onteal:light-dark(#ffffff,#06191f);--red:light-dark(#c8382e,#ff6b5e);--amb:light-dark(#c77716,#eaa33c);--warn:light-dark(#fff1dc,#33260f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Same tokens as build-guides/theme.css: white / OLED black, one green accent, hairlines, no radius. */
+:root,:root[data-theme="light"]{color-scheme:light;
+--bg:#ffffff;--ink:#191919;--mut:#6b6b6b;--faint:#9a9a9a;--line:#e6e6e6;--line-strong:#d0d0d0;--stage:#f6f6f6;--hi:#f5f5f5;
+--shu:#2e6b45;--shubg:#e9f1ec;--onshu:#ffffff;--red:#b3261e;--halo:rgba(0,0,0,.16);
+--fr4:#f6f6f6;--trk:#cfcfcf;--hole:#ffffff;--band:#191919;--sel-bg:#191919;--sel-ink:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+--bg:#000000;--ink:#ececec;--mut:#9a9a9a;--faint:#666666;--line:#222222;--line-strong:#333333;--stage:#000000;--hi:#111111;
+--shu:#4f8a62;--shubg:#0e1a12;--onshu:#000000;--red:#ff8a80;--halo:rgba(255,255,255,.22);
+--fr4:#0b0b0b;--trk:#333333;--hole:#000000;--band:#ececec;--sel-bg:#ececec;--sel-ink:#000000}}
+:root[data-theme="dark"]{color-scheme:dark;
+--bg:#000000;--ink:#ececec;--mut:#9a9a9a;--faint:#666666;--line:#222222;--line-strong:#333333;--stage:#000000;--hi:#111111;
+--shu:#4f8a62;--shubg:#0e1a12;--onshu:#000000;--red:#ff8a80;--halo:rgba(255,255,255,.22);
+--fr4:#0b0b0b;--trk:#333333;--hole:#000000;--band:#ececec;--sel-bg:#ececec;--sel-ink:#000000}
+:root{--serif:"Newsreader",Georgia,serif;--sans-ui:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+--teal:var(--shu);--tealbg:var(--shubg);--onteal:var(--onshu);--amb:var(--mut)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(20px,4vw,48px) max(4vw,16px)}
+html{scroll-padding-top:56px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--sel-bg);color:var(--sel-ink)}
+a{color:inherit}
 .wrap{max-width:1100px;margin:0 auto}
-header.band{background:var(--teal);color:var(--onteal);padding-bottom:20px}
-header h1{font-size:clamp(34px,6vw,50px);line-height:1.05;margin:0 0 8px}
-header p{margin:0;max-width:60ch;font-size:18px}
-nav{background:var(--ink);padding:0 max(4vw,16px)}
-nav .scroll{display:flex;gap:4px;max-width:1100px;margin:0 auto;overflow-x:auto}
-nav a{flex:none;color:var(--bg);text-decoration:none;padding:12px 12px;font-weight:700;font-size:16px;white-space:nowrap}
-nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
-@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
-h2{font-size:clamp(30px,5vw,42px);line-height:1.05;margin:0 0 6px}
-h3{font-size:23px;line-height:1.2;margin:0 0 10px}
-.lead{color:var(--mut);margin:0 0 18px;max-width:62ch}
-section{border-top:6px solid var(--ink)}
-.card{background:var(--card);border-radius:14px;padding:18px;margin:0 0 16px}
+.band{padding:28px max(28px,env(safe-area-inset-left,0px)) 36px max(28px,env(safe-area-inset-right,0px))}
+.top{padding:22px max(28px,env(safe-area-inset-left,0px)) 8px max(28px,env(safe-area-inset-right,0px))}
+.topbar{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.back-link{font-family:var(--mono);font-size:12.5px;color:var(--mut);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:4px}
+.back-link:hover{color:var(--ink);text-decoration-color:var(--ink)}
+.theme-btn{background:none;cursor:pointer;font-family:var(--sans-ui);font-size:12.5px;color:var(--ink);border:1px solid var(--line);padding:3px 10px;line-height:1.4;border-radius:0}
+.theme-btn:hover{border-color:var(--ink)}
+header.head{display:grid;gap:8px;padding-top:24px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+h1,h2,h3{font-family:var(--serif);letter-spacing:-.01em;text-wrap:balance}
+h1{font-weight:400;font-size:clamp(32px,5vw,44px);line-height:1.1;margin:0;padding-bottom:10px;border-bottom:1px solid var(--line)}
+header.head p{margin:0;max-width:66ch;color:var(--mut)}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(28px,env(safe-area-inset-left,0px))}
+nav.toc .scroll{display:flex;gap:2px 18px;max-width:1100px;margin:0 auto;overflow-x:auto}
+nav.toc a{flex:none;color:var(--mut);text-decoration:none;padding:12px 0;font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+nav.toc a:hover{color:var(--ink)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+h2{font-weight:500;font-size:clamp(26px,4vw,32px);line-height:1.15;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-weight:600;font-size:20px;line-height:1.25;margin:0 0 8px}
+.lead{color:var(--mut);margin:0 0 20px;max-width:66ch}
+section{border-top:0}
+.card{border:1px solid var(--line);padding:18px 20px;margin:0 0 16px;border-radius:0}
 .card p{margin:0 0 10px}.card p:last-child{margin-bottom:0}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
-.warn{background:var(--warn)}
+.warn{border-left:2px solid var(--red)}
 ol.steps{margin:0;padding-left:1.3em}ol.steps li{margin:0 0 8px}
-b.k{color:var(--teal)}
-.tag{display:inline-block;font-weight:700;border-radius:6px;padding:0 6px;background:var(--tealbg);color:var(--teal)}
-.red{color:var(--red);font-weight:700}.amb{color:var(--amb);font-weight:700}
+b.k{color:var(--shu);font-family:var(--mono);font-weight:500}
+.tag{display:inline-block;font-family:var(--mono);font-size:.82em;padding:0 5px;border:1px solid var(--shu);color:var(--shu)}
+.red{color:var(--red);font-weight:600}.amb{color:var(--ink);font-weight:600}
 .small{font-size:15px;color:var(--mut)}
 svg{display:block;width:100%;height:auto}
-.key-svg{max-height:340px;background:var(--fr4);border-radius:12px}
-.bd-svg{background:var(--bg);border-radius:12px}
-.ol{fill:var(--fr4);stroke:var(--ink);stroke-width:.3}
+svg text{font-family:var(--sans-ui)}
+.key-svg{max-height:340px;background:var(--fr4);border:1px solid var(--line)}
+.bd-svg{background:var(--bg)}
+.ol{fill:var(--fr4);stroke:var(--ink);stroke-width:.25}
 .tk{stroke:var(--trk);stroke-width:.6;stroke-linecap:round;fill:none}
-.ch{fill:var(--hole);stroke:var(--ink);stroke-width:.3}
-.pd circle{fill:var(--hole);stroke:var(--ink);stroke-width:.45}
+.ch{fill:var(--hole);stroke:var(--ink);stroke-width:.25}
+.pd circle{fill:var(--hole);stroke:var(--ink);stroke-width:.4}
 .om{stroke:var(--red);stroke-width:.4;fill:none}
-.lb{fill:var(--ink);font-size:3px;font-weight:700;text-anchor:middle}.lb.sm{font-size:2.6px}
+.lb{fill:var(--ink);font-size:3px;font-weight:500;text-anchor:middle}.lb.sm{font-size:2.6px}
 .br{stroke:var(--red);stroke-width:1;stroke-linecap:round}
-.jg.done .br{stroke-width:.5;opacity:.45}.jg .hl{stroke:var(--amb);stroke-width:3.6;stroke-linecap:round;opacity:0}.jg.on .hl{opacity:.75}
-.jl{fill:var(--red);font-size:2.4px;font-weight:700;dominant-baseline:central}
+.jg.done .br{stroke-width:.5;opacity:.45}.jg .hl{stroke:var(--halo);stroke-width:3.6;stroke-linecap:round;opacity:0}.jg.on .hl{opacity:1}
+.jl{fill:var(--red);font-size:2.4px;font-weight:500;dominant-baseline:central}
 .pl{fill:var(--mut);font-size:1.5px;dominant-baseline:central}
-.bw{overflow-x:auto;border-radius:12px}.bw svg{min-width:720px}
-.rs line{stroke:var(--amb);stroke-width:.5}.rs .rb{stroke-width:1.9;stroke-linecap:round}
+.bw{overflow-x:auto;border:1px solid var(--line)}.bw svg{min-width:720px}
+.rs line{stroke:var(--ink);stroke-width:.5}.rs .rb{stroke-width:1.9;stroke-linecap:round}
 .j2 circle{fill:none;stroke:var(--red);stroke-width:.5}
-.dg .lg{stroke:var(--teal);stroke-width:.5}
-.dg .db{stroke:var(--teal);stroke-width:1.9;stroke-linecap:round;opacity:.35}
+.dg .lg{stroke:var(--shu);stroke-width:.5}
+.dg .db{stroke:var(--shu);stroke-width:1.9;stroke-linecap:round;opacity:.35}
 .dg .bd{stroke:var(--band);stroke-width:2.05;opacity:.4}
-.dg .hl{stroke:var(--amb);stroke-width:4.6;stroke-linecap:round;opacity:0}
-.dg .kc{fill:var(--bg);stroke:var(--ink);stroke-width:.3}
-.dg .kn{fill:var(--ink);font-size:3.2px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.dg .hl{stroke:var(--halo);stroke-width:4.6;stroke-linecap:round;opacity:0}
+.dg .kc{fill:var(--bg);stroke:var(--ink);stroke-width:.25}
+.dg .kn{fill:var(--ink);font-size:3.2px;font-weight:500;text-anchor:middle;dominant-baseline:central}
 .dg.s1 .db,.dg.s2 .db,.dg.s1 .bd,.dg.s2 .bd{opacity:1}
-.dg.s2 .kc{fill:var(--teal);stroke:var(--teal)}.dg.s2 .kn{fill:var(--onteal)}
-.dg.on .hl{opacity:.75}
+.dg.s2 .kc{fill:var(--shu);stroke:var(--shu)}.dg.s2 .kn{fill:var(--onshu)}
+.dg.on .hl{opacity:1}
 .kf{fill:none;stroke:var(--mut);stroke-width:.3;stroke-dasharray:1 .6}
 .pdk{fill:var(--hole);stroke:var(--ink);stroke-width:.4}
-.lgk{stroke:var(--teal);stroke-width:.5}
-.dbk{stroke:var(--teal);stroke-width:2.2;stroke-linecap:round}
+.lgk{stroke:var(--shu);stroke-width:.5}
+.dbk{stroke:var(--shu);stroke-width:2.2;stroke-linecap:round}
 .bdk{stroke:var(--band);stroke-width:2.3}
-.ann{fill:var(--ink);font-size:1.9px;font-weight:700}.ann.sm{font-size:1.45px;font-weight:400;fill:var(--mut)}
-.arw{stroke:var(--ink);stroke-width:.35;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin:12px 0 0}
-.grid button{min-height:58px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 22px/1 inherit;padding:6px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-.grid button small{font-size:13px;font-weight:400;color:var(--mut)}
-.grid button.s1{border-color:var(--teal);background:var(--tealbg)}
-.grid button.s2{border-color:var(--teal);background:var(--teal);color:var(--onteal)}.grid button.s2 small{color:inherit}
-.grid button.sel{outline:3px solid var(--amb);outline-offset:1px}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;margin:0 0 6px}
-.cnt{font-weight:700;font-size:20px;color:var(--teal)}
-.clr{min-height:44px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--mut);font:16px inherit;padding:0 14px;cursor:pointer}
+.ann{fill:var(--ink);font-size:1.9px;font-weight:500}.ann.sm{font-size:1.45px;font-weight:400;fill:var(--mut)}
+.arw{stroke:var(--ink);stroke-width:.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:12px 0 0}
+.grid button{min-height:58px;border-radius:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 20px/1 var(--mono);padding:6px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.grid button:hover{border-color:var(--ink)}
+.grid button small{font-size:11.5px;font-weight:400;color:var(--mut)}
+.grid button.s1{border-color:var(--shu);background:var(--shubg)}
+.grid button.s2{border-color:var(--shu);background:var(--shu);color:var(--onshu)}.grid button.s2 small{color:inherit}
+.grid button.sel{outline:1px solid var(--ink);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;justify-content:space-between;margin:0 0 6px}
+.cnt{font-family:var(--mono);font-weight:500;font-size:16px;color:var(--shu);font-variant-numeric:tabular-nums}
+.clr{min-height:40px;border-radius:0;border:1px solid var(--line);background:transparent;color:var(--mut);font:12.5px var(--mono);padding:0 14px;cursor:pointer}
+.clr:hover{border-color:var(--ink);color:var(--ink)}
 label.step{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
 label.step:first-of-type{border-top:0}
-label.step input{width:26px;height:26px;flex:none;margin:2px 0 0;accent-color:var(--teal)}
+label.step input{width:22px;height:22px;flex:none;margin:4px 0 0;accent-color:var(--shu)}
 label.step:has(input:checked) span{color:var(--mut);text-decoration:line-through;text-decoration-thickness:1px}
 .tw{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:16px}
-th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:15px;color:var(--mut)}
-footer{color:var(--mut);font-size:15px}
-@media(max-width:600px){table{font-size:14px}th,td{padding:6px}}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:400}
+footer{color:var(--mut);font-family:var(--mono);font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:640px){.band,.top{padding-left:18px;padding-right:18px}nav.toc{padding:0 18px}table{font-size:14px}th,td{padding:6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<nav style="padding:10px max(16px,env(safe-area-inset-left,0px));font:500 14px/1.4 system-ui,sans-serif"><a href="../" style="color:inherit">&larr; All build guides</a></nav>
-<header class="band"><div class="wrap">
-<h1>Klavye solder guide</h1>
+<div class="top"><div class="wrap">
+<nav class="topbar" aria-label="Navigation"><a href="../" class="back-link">← All build guides</a><button type="button" class="theme-btn" id="theme-btn" aria-label="Toggle color theme" aria-pressed="false">Dark mode</button></nav>
+<header class="head">
+<div class="eyebrow">Split keyboard · L4 + R4 · single-sided milled boards · LPKF E44</div>
+<h1>Klavye soldering guide</h1>
 <p>L4 and R4 are milled and fixed. Copper is on the bottom only: no plated holes, no vias. Put every part on the <b>switch side (top)</b>. Solder on the <b>copper side (bottom)</b>. Trim every lead to <b>less than 2 mm</b>, because a silicone sheet goes under the board.</p>
-</div></header>
-<nav><div class="scroll">
+</header>
+</div></div>
+<nav class="toc" aria-label="Sections"><div class="scroll">
 <a href="#diodes">1 Diodes</a><a href="#bridges">2 Bridges</a><a href="#resistors">3 R1/R2</a><a href="#j2">4 J2</a><a href="#u1">5 U1</a><a href="#switches">6 Switches</a><a href="#checks">7 Checks</a>
 </div></nav>
 
@@ -352,5 +377,9 @@ build();
 H?.ready?.(d=>{if(!had&&d&&typeof d=='object'&&Object.keys(d).length){S=d;build()}});
 }
 </script>
+<script>(function(){var K="zure_theme",b=document.getElementById("theme-btn"),c="light";
+function a(t,p){c=t==="dark"?"dark":"light";document.documentElement.setAttribute("data-theme",c);if(b){b.textContent=c==="dark"?"Light mode":"Dark mode";b.setAttribute("aria-pressed",c==="dark"?"true":"false")}if(p){try{localStorage.setItem(K,c)}catch(_){}}}
+if(b)b.addEventListener("click",function(){a(c==="dark"?"light":"dark",true)});
+a(document.documentElement.getAttribute("data-theme")||"light",false)})();</script>
 </body>
 </html>
