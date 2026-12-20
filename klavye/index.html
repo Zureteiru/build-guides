@@ -57,7 +57,7 @@ section{border-top:0}
 .card p{margin:0 0 10px}.card p:last-child{margin-bottom:0}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
 .warn{border-left:2px solid var(--red)}
-ol.steps{margin:0;padding-left:1.3em}ol.steps li{margin:0 0 8px}
+ol.steps,ul.steps{margin:0;padding-left:1.3em}ol.steps li,ul.steps li{margin:0 0 8px}
 b.k{color:var(--shu);font-family:var(--mono);font-weight:500}
 .tag{display:inline-block;font-family:var(--mono);font-size:.82em;padding:0 5px;border:1px solid var(--shu);color:var(--shu)}
 .red{color:var(--red);font-weight:600}.amb{color:var(--ink);font-weight:600}
@@ -308,24 +308,48 @@ ol.order{margin:0;padding-left:1.4em;display:grid;gap:6px}
 
 <section id="u1" class="band"><div class="wrap">
 <h2>5 · U1 controller</h2>
-<p class="lead">One nRF52840 Pro Micro style board per half. Fit it only after R1, R2 and the J2 pigtail.</p>
+<p class="lead">One SuperMini nRF52840 per half (nice!nano v2 pinout; ZMK board <code>nice_nano_v2</code>). Fit it only after R1, R2 and the J2 pigtail.</p>
 <div class="card">
-<ol class="steps">
-<li>Component side down, USB toward the top edge. It hangs below the copper.</li>
-<li>Seen from the switch side, W is the left header and E is the right header on <b>both</b> boards. Position 0 is nearest the USB.</li>
-<li>Check the real pin labels on your controller against the table. Extra battery pads on clones do not count toward the 12 positions.</li>
-<li>Insulate the bottom traces from controller pads that have no pin.</li>
-<li>Battery wires go directly to the controller's own B+ and GND.</li>
-<li>Check the controller and battery stack with a dummy cell before the final solder.</li>
-</ol>
+<h3>Your board: SuperMini nRF52840</h3>
+<ul class="steps">
+<li>It has <b>13 pads per side</b>. The top row, next to the USB-C, is an extra <b>B−</b> / <b>B+</b> row. It is not part of the 12 footprint positions. Position 0 is the pad below it: <b>006</b> on one side, <b>RAW</b> on the other.</li>
+<li><b>B+ = RAW = battery +</b>. <b>B− = GND</b>. Connect the battery to B+ and B−.</li>
+<li>The extra row and the USB-C go about <b>1.2 mm</b> past the USB end of the U1 pocket (estimate from a photo). Check the case wall and the USB opening at that end.</li>
+<li><b>BOOST</b> jumper (back face): leave it open (100 mA charge). Bridge it only for a cell of 500 mAh or more.</li>
+<li>The B− / B+ row, the 3 middle pads (P1.01, P1.02, P1.07) and the SWD pads get no pins.</li>
+</ul>
+</div>
+<div class="card tw">
+<h3>Header strips: cut to length</h3>
+<p class="small">Not every hole is drilled, so the strips are shorter than 12. Count from the USB end. Labels are the SuperMini silkscreen.</p>
+<table>
+<thead><tr><th>Half</th><th>W column (RAW side)</th><th>E column (006 side)</th></tr></thead>
+<tbody>
+<tr><td>L4</td><td><b>10 pins</b>, W2–W11: RST, VCC, 031, 029, 002, 115, 113, 111, 010, 009</td><td><b>12 pins</b>, E0–E11: 006, 008, GND, GND, 017, 020, 022, 024, 100, 011, 104, 106</td></tr>
+<tr><td>R4</td><td><b>11 pins</b>, W1–W11: GND, RST, VCC, 031 … 009</td><td><b>8 pins</b>, E4–E11: 017, 020, 022, 024, 100, 011, 104, 106</td></tr>
+</tbody></table>
+<p class="small">Not drilled: L4 <span class="red">W0, W1</span>. R4 <span class="red">W0, E0, E1, E2, E3</span>. Red crosses on the drawing.</p>
 </div>
 <div class="card warn">
-<h3>Plan the header joints first</h3>
-<p>U1 hangs under the copper face. So its header joints sit between the board and the controller. The README does not give a method for this. Decide how you reach these joints before you start. The R1, R2 and J2 joints under U1 must also stay flat.</p>
+<h3>Header joints sit between the board and the controller</h3>
+<p>U1 hangs under the copper face, so solder the headers to the PCB <b>first</b>, with no controller fitted. The R1, R2 and J2 joints under U1 must also stay flat.</p>
 </div>
-<div class="two">
-<div class="card"><h3>L4 omitted pins</h3><p><span class="red">W0, W1</span> are not drilled (red crosses on the drawing). W3 VCC is present.</p></div>
-<div class="card"><h3>R4 omitted pins</h3><p><span class="red">W0, E0, E1, E2, E3</span> are not drilled.</p></div>
+<div class="card">
+<h3>Fitting steps</h3>
+<ol class="steps">
+<li>Put the PCB copper side up. Push the <b>short</b> pin ends down through the holes from the copper side.</li>
+<li>Slide the black plastic up the pins about 2 mm, so you can reach the pads.</li>
+<li>Push the controller onto the long ends with no solder, to check the pins line up. Remove it.</li>
+<li>The holes are 1.5 mm, so the pins move. Tack 2 pins per strip, make them vertical, then solder the rest. Keep the joints small and low.</li>
+<li>Cut the short ends flush on the switch side.</li>
+<li>Pull the plastic spacers off. They would sit on the joints and make the gap too large. The case is made for a <b>2.5 mm</b> gap.</li>
+<li>Solder the battery wires to B+ and B− from the component (outer) face. Cut the joints flush on the back face.</li>
+<li>Put Kapton tape on the controller's back face (the face toward the PCB): over the B− / B+ row, the 3 middle pads and the SWD pads. Columns C0–C3 run 0–2 mm from the B+ pad.</li>
+<li>Put the controller on the pins: component side down, USB toward the top edge. Put a 2.5 mm shim (a printed strip) between the PCB and the controller.</li>
+<li>Solder on the outer face. Cut the pins flush. Remove the shim.</li>
+<li>Check: each header pin to its label in the table beeps. B+ to GND does not beep.</li>
+<li>Check the controller and battery stack with a dummy cell before you close the case.</li>
+</ol>
 </div>
 <div class="card tw">
 <table>
@@ -401,7 +425,7 @@ ol.order{margin:0;padding-left:1.4em;display:grid;gap:6px}
 <tr><td>SW1–SW28</td><td>MX switch, 3-pin</td><td>—</td><td>MX plate mount</td><td>28</td></tr>
 <tr><td>D1–D28</td><td>Diode</td><td>1N4148</td><td>Axial, 7.62 mm</td><td>28</td></tr>
 <tr><td>R1, R2</td><td>Resistor, 1/4 W</td><td>2.2 kΩ (1 kΩ also works)</td><td>Axial</td><td>2</td></tr>
-<tr><td>U1</td><td>nRF52840 Pro Micro style controller</td><td>—</td><td>2 × 12 header, 15.24 mm rows</td><td>1</td></tr>
+<tr><td>U1</td><td>SuperMini nRF52840 (nice!nano v2 pinout)</td><td>—</td><td>Headers cut to length, 15.24 mm rows</td><td>1</td></tr>
 <tr><td>JP1–JP18</td><td>Top wire bridge</td><td>—</td><td>5.08 mm</td><td>18</td></tr>
 <tr><td>J1</td><td>Roller wire pads</td><td>GND, A, B, PUSH</td><td>4 pads</td><td>1</td></tr>
 <tr><td>J2</td><td>Split link wire pads</td><td>D+, D−, G</td><td>3 pads</td><td>1</td></tr>
