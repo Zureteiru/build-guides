@@ -3,6 +3,12 @@
   var btn = document.getElementById("theme-btn");
   var current = "light";
 
+  // The visible text names the action, so screen readers must read that text.
+  if (btn) {
+    btn.removeAttribute("aria-label");
+    btn.removeAttribute("aria-pressed");
+  }
+
   function loadTheme() {
     try {
       var saved = window.localStorage.getItem(THEME_KEY);
@@ -17,10 +23,7 @@
   function applyTheme(theme, persist) {
     current = theme === "dark" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", current);
-    if (btn) {
-      btn.textContent = current === "dark" ? "Light mode" : "Dark mode";
-      btn.setAttribute("aria-pressed", current === "dark" ? "true" : "false");
-    }
+    if (btn) btn.textContent = current === "dark" ? "Light mode" : "Dark mode";
     if (persist) {
       try {
         window.localStorage.setItem(THEME_KEY, current);

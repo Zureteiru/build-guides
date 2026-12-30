@@ -44,7 +44,7 @@ code{font-family:var(--mono);font-size:.9em}
 @media (max-width:900px){.guide{grid-template-columns:minmax(0,1fr)}}
 .viewer{display:grid;gap:10px;position:sticky;top:12px}
 @media (max-width:900px){.viewer{position:static}}
-.stage{position:relative;background:var(--stage);border:1px solid var(--line);border-radius:6px;overflow:hidden;aspect-ratio:4/3;min-height:280px;touch-action:none}
+.stage{position:relative;width:100%;background:var(--stage);border:1px solid var(--line);border-radius:6px;overflow:hidden;aspect-ratio:4/3;min-height:280px;touch-action:none}
 .stage canvas{display:block;width:100%;height:100%}
 .load{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:13px;color:var(--muted)}
 .cap{position:absolute;left:12px;right:12px;top:10px;display:flex;gap:8px;align-items:flex-start;pointer-events:none;flex-wrap:wrap}
@@ -57,8 +57,8 @@ code{font-family:var(--mono);font-size:.9em}
 button{font:600 13px var(--sans);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:6px 12px;cursor:pointer;min-height:36px;min-width:40px}
 button:hover{border-color:var(--accent)}
 button:focus-visible,input:focus-visible,li:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-input[type=range]{width:100%;accent-color:var(--accent);min-width:0}
-label.auto{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted);white-space:nowrap}
+input[type=range]{width:100%;height:28px;accent-color:var(--accent);min-width:0}
+label.auto{min-height:36px;display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted);white-space:nowrap}
 .hint{font-size:13px;color:var(--muted)}
 
 ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:s}
@@ -93,10 +93,11 @@ td,th{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid var(--line);
 th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:400}
 td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 footer{font-size:13px;color:var(--muted);display:grid;gap:6px}
+footer p:last-child a{padding-block:8px}
 </style>
 <link rel="stylesheet" href="../theme.css">
 <div class="wrap">
-<nav class="topbar" aria-label="Navigation"><a href="../" class="back-link">← All build guides</a><button type="button" class="theme-btn" id="theme-btn" aria-label="Toggle color theme" aria-pressed="false">Dark mode</button></nav>
+<nav class="topbar" aria-label="Navigation"><a href="../" class="back-link">← All build guides</a><button type="button" class="theme-btn" id="theme-btn">Dark mode</button></nav>
 <header>
   <div class="eyebrow">Mechanical · 3-DOF parallel stage</div>
   <h1>Micro-manipulator assembly</h1>
